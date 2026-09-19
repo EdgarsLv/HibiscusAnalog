@@ -1,6 +1,7 @@
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.System;
 import Toybox.WatchUi;
 
@@ -23,29 +24,47 @@ class FlowerView extends WatchUi.WatchFace {
 
     // Update the view
     function onUpdate(dc as Dc) as Void {
-        // Get the current time and format it correctly
-        var timeFormat = "$1$:$2$";
-        var clockTime = System.getClockTime();
-        var hours = clockTime.hour;
-        if (!System.getDeviceSettings().is24Hour) {
-            if (hours > 12) {
-                hours = hours - 12;
-            }
-        } else {
-            if (Application.Properties.getValue("UseMilitaryFormat")) {
-                timeFormat = "$1$$2$";
-                hours = hours.format("%02d");
-            }
-        }
-        var timeString = Lang.format(timeFormat, [hours, clockTime.min.format("%02d")]);
-
-        // Update the view
-        var view = View.findDrawableById("TimeLabel") as Text;
-        view.setColor(Application.Properties.getValue("ForegroundColor") as Number);
-        view.setText(timeString);
-
-        // Call the parent onUpdate function to redraw the layout
+        // Call the parent onUpdate function to redraw the layout (background)
         View.onUpdate(dc);
+
+        drawAnalogHands(dc);
+    }
+
+    private function drawAnalogHands(dc as Dc) as Void {
+        var clockTime = System.getClockTime();
+        var hours = clockTime.hour % 12;
+        var minutes = clockTime.min;
+        var seconds = clockTime.sec;
+
+        var centerX = dc.getWidth() / 2;
+        var centerY = dc.getHeight() / 2;
+        var clockRadius = centerX < centerY ? centerX : centerY;
+
+        var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
+        var minuteAngle = (minutes + seconds / 60.0) * (2 * Math.PI / 60);
+        var secondAngle = seconds * (2 * Math.PI / 60);
+
+        var foregroundColor = Application.Properties.getValue("ForegroundColor") as Number;
+
+        dc.setColor(foregroundColor, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(6);
+        drawHand(dc, centerX, centerY, hourAngle, clockRadius * 0.5);
+
+        dc.setPenWidth(4);
+        drawHand(dc, centerX, centerY, minuteAngle, clockRadius * 0.75);
+
+        dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        drawHand(dc, centerX, centerY, secondAngle, clockRadius * 0.85);
+
+        dc.setColor(foregroundColor, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(centerX, centerY, 5);
+    }
+
+    private function drawHand(dc as Dc, centerX as Number, centerY as Number, angle as Float, length as Float) as Void {
+        var endX = centerX + length * Math.sin(angle);
+        var endY = centerY - length * Math.cos(angle);
+        dc.drawLine(centerX, centerY, endX, endY);
     }
 
     // Called when this View is removed from the screen. Save the
