@@ -56,6 +56,7 @@ class FlowerView extends WatchUi.WatchFace {
         var clockTime = System.getClockTime();
         var hours = clockTime.hour % 12;
         var minutes = clockTime.min;
+        var seconds = clockTime.sec;
 
         var centerX = dc.getWidth() / 2;
         var centerY = dc.getHeight() / 2;
@@ -63,11 +64,22 @@ class FlowerView extends WatchUi.WatchFace {
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
         var minuteAngle = minutes * (2 * Math.PI / 60);
+        var secondAngle = seconds * (2 * Math.PI / 60);
 
         drawHand(dc, centerX, centerY, hourAngle, (clockRadius * 0.45) / HAND_TIP_LENGTH);
         drawHand(dc, centerX, centerY, minuteAngle, (clockRadius * 0.78) / HAND_TIP_LENGTH);
 
+        var secondLength = clockRadius * 0.85;
+        var secondTail = 20.0;
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        dc.drawLine(
+            centerX - secondTail * Math.sin(secondAngle),
+            centerY + secondTail * Math.cos(secondAngle),
+            centerX + secondLength * Math.sin(secondAngle),
+            centerY - secondLength * Math.cos(secondAngle)
+        );
+
         dc.fillCircle(centerX, centerY, 8);
     }
 
@@ -84,7 +96,7 @@ class FlowerView extends WatchUi.WatchFace {
         dc.fillPolygon(transformPoints(HAND_CORE_POINTS, centerX, centerY, angle, scale));
     }
 
-    private function transformPoints(localPoints as Array, centerX as Number, centerY as Number, angle as Float, scale as Float) as Array {
+    private function transformPoints(localPoints as Array<Array<Numeric> >, centerX as Number, centerY as Number, angle as Float, scale as Float) as Array {
         var cosA = Math.cos(angle);
         var sinA = Math.sin(angle);
 
