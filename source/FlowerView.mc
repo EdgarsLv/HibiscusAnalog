@@ -30,7 +30,27 @@ class FlowerView extends WatchUi.WatchFace {
         drawAnalogHands(dc);
     }
 
-    private const HAND_OUTLINE_WIDTH = 3.0;
+    // Hand shape traced from resources/drawables/garmin_lance_clock_hand.svg
+    // (pivot at local origin, tip pointing up at y=-120, tail at y=49).
+    private const HAND_TIP_LENGTH = 120.0;
+
+    private const HAND_OUTER_POINTS = [
+        [0, -120], [6, -112], [9, -101], [9.5, -88], [8.5, -70], [7, -48], [5, -25], [3, -5],
+        [5, 12], [8, 25], [9, 34], [6, 42], [0, 49], [-6, 42], [-9, 34], [-8, 25],
+        [-5, 12], [-3, -5], [-5, -25], [-7, -48], [-8.5, -70], [-9.5, -88], [-9, -101], [-6, -112],
+    ];
+
+    private const HAND_WHITE_POINTS = [
+        [0, -117], [5, -110], [7.5, -100], [8, -88], [7, -70], [5.8, -48], [4, -25], [2, -5],
+        [4, 12], [6.5, 25], [7.5, 33], [5, 40], [0, 46], [-5, 40], [-7.5, 33], [-6.5, 25],
+        [-4, 12], [-2, -5], [-4, -25], [-5.8, -48], [-7, -70], [-8, -88], [-7.5, -100], [-5, -110],
+    ];
+
+    private const HAND_CORE_POINTS = [
+        [0, -114], [4, -108], [6, -99], [6.5, -88], [5.7, -70], [4.5, -48], [3, -25], [1, -5],
+        [3, 12], [5, 25], [6, 32], [4, 38], [0, 43], [-4, 38], [-6, 32], [-5, 25],
+        [-3, 12], [-1, -5], [-3, -25], [-4.5, -48], [-5.7, -70], [-6.5, -88], [-6, -99], [-4, -108],
+    ];
 
     private function drawAnalogHands(dc as Dc) as Void {
         var clockTime = System.getClockTime();
@@ -44,41 +64,34 @@ class FlowerView extends WatchUi.WatchFace {
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
         var minuteAngle = minutes * (2 * Math.PI / 60);
 
-        drawBladeHand(dc, centerX, centerY, hourAngle, clockRadius * 0.45, 14.0, 8.0);
-        drawBladeHand(dc, centerX, centerY, minuteAngle, clockRadius * 0.78, 16.0, 6.0);
+        drawHand(dc, centerX, centerY, hourAngle, (clockRadius * 0.45) / HAND_TIP_LENGTH);
+        drawHand(dc, centerX, centerY, minuteAngle, (clockRadius * 0.78) / HAND_TIP_LENGTH);
 
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(centerX, centerY, 8);
     }
 
-    // Draws a thin dagger-shaped hand (black fill, white outline, pointed tip
-    // and a short pointed tail behind the pivot) to match the hands painted
-    // into the background artwork.
-    private function drawBladeHand(dc as Dc, centerX as Number, centerY as Number, angle as Float, length as Float, tailLength as Float, halfWidth as Float) as Void {
+    // Draws the traced hand shape (black outer rim, white ring, black core)
+    // rotated to `angle` and scaled from its native size by `scale`.
+    private function drawHand(dc as Dc, centerX as Number, centerY as Number, angle as Float, scale as Float) as Void {
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(transformPoints(HAND_OUTER_POINTS, centerX, centerY, angle, scale));
+
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(bladePoints(centerX, centerY, angle, length + HAND_OUTLINE_WIDTH, tailLength + HAND_OUTLINE_WIDTH, halfWidth + HAND_OUTLINE_WIDTH));
+        dc.fillPolygon(transformPoints(HAND_WHITE_POINTS, centerX, centerY, angle, scale));
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(bladePoints(centerX, centerY, angle, length, tailLength, halfWidth));
+        dc.fillPolygon(transformPoints(HAND_CORE_POINTS, centerX, centerY, angle, scale));
     }
 
-    private function bladePoints(centerX as Number, centerY as Number, angle as Float, length as Float, tailLength as Float, halfWidth as Float) as Array {
+    private function transformPoints(localPoints as Array, centerX as Number, centerY as Number, angle as Float, scale as Float) as Array {
         var cosA = Math.cos(angle);
         var sinA = Math.sin(angle);
 
-        var localPoints = [
-            [0.0, -length],
-            [halfWidth, -length * 0.88],
-            [halfWidth, tailLength * 0.4],
-            [0.0, tailLength],
-            [-halfWidth, tailLength * 0.4],
-            [-halfWidth, -length * 0.88],
-        ];
-
         var points = new [localPoints.size()];
         for (var i = 0; i < localPoints.size(); i++) {
-            var lx = localPoints[i][0];
-            var ly = localPoints[i][1];
+            var lx = localPoints[i][0] * scale;
+            var ly = localPoints[i][1] * scale;
             points[i] = [
                 centerX + lx * cosA - ly * sinA,
                 centerY + lx * sinA + ly * cosA,
