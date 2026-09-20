@@ -9,6 +9,35 @@ class FlowerView extends WatchUi.WatchFace {
 
     private var _scale as UiScale?;
 
+    // ---- Colors ----
+    private const COLOR_DARK = Graphics.COLOR_BLACK;
+    private const COLOR_LIGHT = Graphics.COLOR_WHITE;
+    private const COLOR_ACCENT = Graphics.COLOR_RED;
+
+    // ---- Layout: hour/minute hands ----
+    // Hand shape traced from resources/drawables/garmin_lance_clock_hand.svg
+    // (pivot at local origin, tip pointing up at y=-120, tail at y=49); all
+    // px values below are at the 416px reference resolution (see UiScale).
+    private const HAND_TIP_LENGTH = 120.0; // native tip-to-pivot length of the traced points
+    private const HOUR_HAND_LENGTH_RATIO = 0.55; // fraction of clockRadius
+    private const MINUTE_HAND_LENGTH_RATIO = 0.78; // fraction of clockRadius
+    private const MINUTE_HAND_WIDTH_RATIO = 0.8; // relative to the hour hand's width scale
+
+    // ---- Layout: second hand ----
+    private const SECOND_HAND_LENGTH_RATIO = 0.85; // fraction of clockRadius
+    private const SECOND_HAND_TAIL_LENGTH = 20; // px, behind the pivot
+    private const SECOND_HAND_WIDTH = 2; // px
+
+    // ---- Layout: center hub ----
+    private const HUB_OUTER_RADIUS = 10; // px, black ring
+    private const HUB_INNER_RADIUS = 5; // px, red center
+
+    // ---- Layout: hour ticks ----
+    private const TICK_LENGTH = 15; // px
+    private const TICK_EDGE_INSET = 8; // px inward from the clock radius
+    private const TICK_WIDTH_ACCENT = 5; // px, cardinal hours (12/3/6/9)
+    private const TICK_WIDTH_NORMAL = 3; // px, all other hours
+
     function initialize() {
         WatchFace.initialize();
     }
@@ -32,10 +61,6 @@ class FlowerView extends WatchUi.WatchFace {
 
         drawAnalogHands(dc);
     }
-
-    // Hand shape traced from resources/drawables/garmin_lance_clock_hand.svg
-    // (pivot at local origin, tip pointing up at y=-120, tail at y=49).
-    private const HAND_TIP_LENGTH = 120.0;
 
     private const HAND_OUTER_POINTS = [
         [0, -120], [6, -112], [9, -101], [9.5, -88], [8.5, -70], [7, -48], [5, -25], [3, -5],
@@ -64,20 +89,24 @@ class FlowerView extends WatchUi.WatchFace {
         var centerX = dc.getWidth() / 2;
         var centerY = dc.getHeight() / 2;
         var clockRadius = centerX < centerY ? centerX : centerY;
+        var scale = _scale as UiScale;
+
+        drawHourTicks(dc, centerX, centerY, clockRadius, scale);
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
         var minuteAngle = minutes * (2 * Math.PI / 60);
         var secondAngle = seconds * (2 * Math.PI / 60);
 
-        drawHand(dc, centerX, centerY, hourAngle, (clockRadius * 0.45) / HAND_TIP_LENGTH);
-        drawHand(dc, centerX, centerY, minuteAngle, (clockRadius * 0.78) / HAND_TIP_LENGTH);
+        var hourLengthScale = (clockRadius * HOUR_HAND_LENGTH_RATIO) / HAND_TIP_LENGTH;
+        var minuteLengthScale = (clockRadius * MINUTE_HAND_LENGTH_RATIO) / HAND_TIP_LENGTH;
 
-        var scale = _scale as UiScale;
+        drawHand(dc, centerX, centerY, hourAngle, hourLengthScale, hourLengthScale);
+        drawHand(dc, centerX, centerY, minuteAngle, minuteLengthScale, hourLengthScale * MINUTE_HAND_WIDTH_RATIO);
 
-        var secondLength = clockRadius * 0.85;
-        var secondTail = scale.x(20);
-        dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(scale.x(2).toNumber());
+        var secondLength = clockRadius * SECOND_HAND_LENGTH_RATIO;
+        var secondTail = scale.x(SECOND_HAND_TAIL_LENGTH);
+        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(scale.x(SECOND_HAND_WIDTH).toNumber());
         dc.drawLine(
             centerX - secondTail * Math.sin(secondAngle),
             centerY + secondTail * Math.cos(secondAngle),
@@ -85,34 +114,73 @@ class FlowerView extends WatchUi.WatchFace {
             centerY - secondLength * Math.cos(secondAngle)
         );
 
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(centerX, centerY, scale.x(10));
+        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(centerX, centerY, scale.x(HUB_OUTER_RADIUS));
 
-        dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(centerX, centerY, scale.x(5));
+        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(centerX, centerY, scale.x(HUB_INNER_RADIUS));
+    }
+
+    // Short hour marks around the rim: red at the cardinal hours (12/3/6/9),
+    // otherwise black on the white half (1/2/4/5) and white on the black half
+    // (7/8/10/11), matching the background artwork's split coloring.
+    private function drawHourTicks(dc as Dc, centerX as Number, centerY as Number, clockRadius as Number, scale as UiScale) as Void {
+        var tickLength = scale.x(TICK_LENGTH);
+        var outerRadius = clockRadius - scale.x(TICK_EDGE_INSET);
+        var innerRadius = outerRadius - tickLength;
+
+        for (var hour = 1; hour <= 12; hour++) {
+            var color;
+            var penWidth;
+
+            if (hour == 12 || hour == 3 || hour == 6 || hour == 9) {
+                color = COLOR_ACCENT;
+                penWidth = scale.x(TICK_WIDTH_ACCENT).toNumber();
+            } else if (hour == 1 || hour == 2 || hour == 4 || hour == 5) {
+                color = COLOR_DARK;
+                penWidth = scale.x(TICK_WIDTH_NORMAL).toNumber();
+            } else {
+                color = COLOR_LIGHT;
+                penWidth = scale.x(TICK_WIDTH_NORMAL).toNumber();
+            }
+
+            var angle = hour * (2 * Math.PI / 12);
+            var sinA = Math.sin(angle);
+            var cosA = Math.cos(angle);
+
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(penWidth);
+            dc.drawLine(
+                centerX + innerRadius * sinA,
+                centerY - innerRadius * cosA,
+                centerX + outerRadius * sinA,
+                centerY - outerRadius * cosA
+            );
+        }
     }
 
     // Draws the traced hand shape (black outer rim, white ring, black core)
-    // rotated to `angle` and scaled from its native size by `scale`.
-    private function drawHand(dc as Dc, centerX as Number, centerY as Number, angle as Float, scale as Float) as Void {
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(transformPoints(HAND_OUTER_POINTS, centerX, centerY, angle, scale));
+    // rotated to `angle`, scaled lengthwise by `lengthScale` and crosswise by
+    // `widthScale` (kept independent so a longer hand isn't also wider).
+    private function drawHand(dc as Dc, centerX as Number, centerY as Number, angle as Float, lengthScale as Float, widthScale as Float) as Void {
+        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(transformPoints(HAND_OUTER_POINTS, centerX, centerY, angle, lengthScale, widthScale));
 
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(transformPoints(HAND_WHITE_POINTS, centerX, centerY, angle, scale));
+        dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(transformPoints(HAND_WHITE_POINTS, centerX, centerY, angle, lengthScale, widthScale));
 
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(transformPoints(HAND_CORE_POINTS, centerX, centerY, angle, scale));
+        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(transformPoints(HAND_CORE_POINTS, centerX, centerY, angle, lengthScale, widthScale));
     }
 
-    private function transformPoints(localPoints as Array<Array<Numeric> >, centerX as Number, centerY as Number, angle as Float, scale as Float) as Array {
+    private function transformPoints(localPoints as Array<Array<Numeric> >, centerX as Number, centerY as Number, angle as Float, lengthScale as Float, widthScale as Float) as Array {
         var cosA = Math.cos(angle);
         var sinA = Math.sin(angle);
 
         var points = new [localPoints.size()];
         for (var i = 0; i < localPoints.size(); i++) {
-            var lx = localPoints[i][0] * scale;
-            var ly = localPoints[i][1] * scale;
+            var lx = localPoints[i][0] * widthScale;
+            var ly = localPoints[i][1] * lengthScale;
             points[i] = [
                 centerX + lx * cosA - ly * sinA,
                 centerY + lx * sinA + ly * cosA,

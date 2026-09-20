@@ -3,5 +3,5 @@
   xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
 >
   <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
-  <bitmap id="BackgroundImage" filename="Flower.png" />
+  <bitmap id="BackgroundImage" filename="Flower1.png" />
 </drawables>
