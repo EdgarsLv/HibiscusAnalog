@@ -1,7 +1,9 @@
+import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
+import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
@@ -31,8 +33,8 @@ class FlowerView extends WatchUi.WatchFace {
     private const SECOND_HAND_WIDTH = 2; // px
 
     // ---- Layout: center hub ----
-    private const HUB_OUTER_RADIUS = 10; // px, black ring
-    private const HUB_INNER_RADIUS = 5; // px, red center
+    private const HUB_OUTER_RADIUS = 8; // px, black ring
+    private const HUB_INNER_RADIUS = 4; // px, red center
 
     // ---- Layout: hour ticks ----
     private const TICK_LENGTH = 15; // px
@@ -42,8 +44,19 @@ class FlowerView extends WatchUi.WatchFace {
 
     // ---- Layout: date ----
     private const DATE_X_OFFSET = -120; // px, horizontal offset from center
-    private const DATE_Y_OFFSET = 50; // px, vertical offset from center for "SAT 26" line
-    private const DATE_LINE_SPACING = 32; // px between the "SAT 26" and "APR" lines
+    private const DATE_Y_OFFSET = -30; // px, vertical offset from center for "SAT 26" line
+    private const DATE_LINE_SPACING = 24; // px between the "SAT 26" and "APR" lines
+
+    // ---- Layout: metrics (heart rate / steps / calories) ----
+    // Each metric is drawn as value on top, label below, then (except after
+    // the last metric) a separator line before the next value/label pair.
+    private const METRICS_X_OFFSET = 120; // px, horizontal offset from center
+    private const METRICS_Y_OFFSET = -108;// px, vertical offset from center for the first value line
+    private const METRICS_VALUE_LABEL_SPACING = 24; // px, value line to label line
+    private const METRICS_LABEL_SEPARATOR_SPACING = 45; // px, label line to separator
+    private const METRICS_SEPARATOR_NEXT_SPACING = 10; // px, separator to next value line
+    private const METRICS_SEPARATOR_LENGTH = 50; // px, width of the separator line
+    private const METRICS_SEPARATOR_WIDTH = 2; // px, separator line thickness
 
     function initialize() {
         WatchFace.initialize();
@@ -100,6 +113,7 @@ class FlowerView extends WatchUi.WatchFace {
 
         drawHourTicks(dc, centerX, centerY, clockRadius, scale);
         drawDate(dc, centerX, centerY, scale);
+        drawMetrics(dc, centerX, centerY, scale);
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
         var minuteAngle = minutes * (2 * Math.PI / 60);
@@ -176,8 +190,58 @@ class FlowerView extends WatchUi.WatchFace {
         var dateX = centerX + scale.x(DATE_X_OFFSET);
 
         dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dateX, centerY + scale.y(DATE_Y_OFFSET), Graphics.FONT_TINY, dayLine, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(dateX, centerY + scale.y(DATE_Y_OFFSET), Graphics.FONT_XTINY, dayLine, Graphics.TEXT_JUSTIFY_CENTER);
         dc.drawText(dateX, centerY + scale.y(DATE_Y_OFFSET) + scale.y(DATE_LINE_SPACING), Graphics.FONT_XTINY, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
+    }
+
+    // Metrics stack: each entry drawn as value on top, label below, with a
+    // separator line between consecutive entries (heart rate, steps, calories).
+    private function drawMetrics(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
+        var activityInfo = ActivityMonitor.getInfo();
+        var heartRate = currentHeartRate();
+
+        var heartRateValue = heartRate != null ? heartRate.toString() : "--";
+        var stepsValue = activityInfo.steps != null ? activityInfo.steps.toString() : "--";
+        var caloriesValue = activityInfo.calories != null ? activityInfo.calories.toString() : "--";
+
+        var metrics = [
+            [heartRateValue, "BPM"],
+            [stepsValue, "STEPS"],
+            [caloriesValue, "CAL"],
+        ];
+
+        var metricsX = centerX + scale.x(METRICS_X_OFFSET);
+        var y = centerY + scale.y(METRICS_Y_OFFSET);
+        var halfSeparator = scale.x(METRICS_SEPARATOR_LENGTH) / 2;
+
+        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
+
+        for (var i = 0; i < metrics.size(); i++) {
+            dc.drawText(metricsX, y, Graphics.FONT_XTINY, metrics[i][0], Graphics.TEXT_JUSTIFY_CENTER);
+            y += scale.y(METRICS_VALUE_LABEL_SPACING);
+
+            dc.drawText(metricsX, y, Graphics.FONT_XTINY, metrics[i][1], Graphics.TEXT_JUSTIFY_CENTER);
+
+            if (i < metrics.size() - 1) {
+                y += scale.y(METRICS_LABEL_SEPARATOR_SPACING);
+
+                dc.setPenWidth(scale.x(METRICS_SEPARATOR_WIDTH).toNumber());
+                dc.drawLine(metricsX - halfSeparator, y, metricsX + halfSeparator, y);
+
+                y += scale.y(METRICS_SEPARATOR_NEXT_SPACING);
+            }
+        }
+    }
+
+    // Latest heart rate sample, or null if the device/sim has none available.
+    private function currentHeartRate() as Number? {
+        if (!(Toybox has :SensorHistory) || !(SensorHistory has :getHeartRateHistory)) {
+            return null;
+        }
+
+        var iterator = SensorHistory.getHeartRateHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST });
+        var sample = iterator != null ? iterator.next() : null;
+        return sample != null ? sample.data : null;
     }
 
     // Draws the traced hand shape (black outer rim, white ring, black core)
