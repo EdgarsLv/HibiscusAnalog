@@ -23,4 +23,8 @@
   <setting propertyKey="@Properties.UseMilitaryFormat" title="@Strings.MilitaryFormatTitle">
     <settingConfig type="boolean" />
   </setting>
+
+  <setting propertyKey="@Properties.ShowMetrics" title="@Strings.ShowMetricsTitle">
+    <settingConfig type="boolean" />
+  </setting>
 </settings>

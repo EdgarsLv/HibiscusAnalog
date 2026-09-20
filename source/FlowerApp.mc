@@ -21,6 +21,11 @@ class FlowerApp extends Application.AppBase {
         return [ new FlowerView() ];
     }
 
+    // On-device settings menu (long-press on the watch face)
+    function getSettingsView() as [Views] or [Views, InputDelegates] or Null {
+        return [ new FlowerSettingsMenu(), new FlowerSettingsMenuDelegate() ];
+    }
+
     // New app settings have been received so trigger a UI update
     function onSettingsChanged() as Void {
         WatchUi.requestUpdate();

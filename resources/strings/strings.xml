@@ -7,6 +7,8 @@
   <string id="BackgroundColorTitle">Background Color</string>
   <string id="ForegroundColorTitle">Foreground Color</string>
   <string id="MilitaryFormatTitle">Military Format for 24 Hour Time</string>
+  <string id="ShowMetricsTitle">Show Metrics</string>
+  <string id="SettingsTitle">Settings</string>
 
   <string id="ColorBlack">Black</string>
   <string id="ColorDarkGray">Dark Gray</string>

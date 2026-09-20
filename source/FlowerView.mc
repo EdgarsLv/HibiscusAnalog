@@ -17,7 +17,8 @@ class FlowerView extends WatchUi.WatchFace {
     private const COLOR_DARK = Graphics.COLOR_BLACK;
     private const COLOR_LIGHT = Graphics.COLOR_WHITE;
     private const COLOR_ACCENT = Graphics.COLOR_RED;
-    private const COLOR_GRAY = Graphics.COLOR_DK_GRAY;
+    private const COLOR_GRAY = Graphics.COLOR_DK_GRAY; // for gray text on the white half
+    private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
 
     // ---- Layout: hour/minute hands ----
     // Hand shape traced from resources/drawables/garmin_lance_clock_hand.svg
@@ -52,10 +53,10 @@ class FlowerView extends WatchUi.WatchFace {
     // Each metric is drawn as value on top, label below, then (except after
     // the last metric) a separator line before the next value/label pair.
     private const METRICS_X_OFFSET = 120; // px, horizontal offset from center
-    private const METRICS_Y_OFFSET = -108;// px, vertical offset from center for the first value line
-    private const METRICS_VALUE_LABEL_SPACING = 24; // px, value line to label line
-    private const METRICS_LABEL_SEPARATOR_SPACING = 45; // px, label line to separator
-    private const METRICS_SEPARATOR_NEXT_SPACING = 10; // px, separator to next value line
+    private const METRICS_Y_OFFSET = -125;// px, vertical offset from center for the first value line
+    private const METRICS_VALUE_LABEL_SPACING = 38; // px, value line to label line
+    private const METRICS_LABEL_SEPARATOR_SPACING = 42; // px, label line to separator
+    private const METRICS_SEPARATOR_NEXT_SPACING = 5; // px, separator to next value line
     private const METRICS_SEPARATOR_LENGTH = 50; // px, width of the separator line
     private const METRICS_SEPARATOR_WIDTH = 1.5; // px, separator line thickness
 
@@ -114,7 +115,10 @@ class FlowerView extends WatchUi.WatchFace {
 
         drawHourTicks(dc, centerX, centerY, clockRadius, scale);
         drawDate(dc, centerX, centerY, scale);
-        drawMetrics(dc, centerX, centerY, scale);
+
+        if (Application.Properties.getValue("ShowMetrics")) {
+            drawMetrics(dc, centerX, centerY, scale);
+        }
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
         var minuteAngle = minutes * (2 * Math.PI / 60);
@@ -204,7 +208,7 @@ class FlowerView extends WatchUi.WatchFace {
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dayLineX + dayOfWeekWidth + spaceWidth, dayLineY, font, dayOfMonthText, Graphics.TEXT_JUSTIFY_LEFT);
 
-        dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dateX, dayLineY + scale.y(DATE_LINE_SPACING), font, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
@@ -230,7 +234,7 @@ class FlowerView extends WatchUi.WatchFace {
 
         for (var i = 0; i < metrics.size(); i++) {
             dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(metricsX, y, Graphics.FONT_XTINY, metrics[i][0], Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(metricsX, y, Graphics.FONT_SMALL, metrics[i][0], Graphics.TEXT_JUSTIFY_CENTER);
             y += scale.y(METRICS_VALUE_LABEL_SPACING);
 
             dc.setColor(COLOR_GRAY, Graphics.COLOR_TRANSPARENT);
@@ -239,7 +243,7 @@ class FlowerView extends WatchUi.WatchFace {
             if (i < metrics.size() - 1) {
                 y += scale.y(METRICS_LABEL_SEPARATOR_SPACING);
 
-                dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
+                dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
                 dc.setPenWidth(scale.x(METRICS_SEPARATOR_WIDTH).toNumber());
                 dc.drawLine(metricsX - halfSeparator, y, metricsX + halfSeparator, y);
 
