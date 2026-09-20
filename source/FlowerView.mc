@@ -17,6 +17,7 @@ class FlowerView extends WatchUi.WatchFace {
     private const COLOR_DARK = Graphics.COLOR_BLACK;
     private const COLOR_LIGHT = Graphics.COLOR_WHITE;
     private const COLOR_ACCENT = Graphics.COLOR_RED;
+    private const COLOR_GRAY = Graphics.COLOR_DK_GRAY;
 
     // ---- Layout: hour/minute hands ----
     // Hand shape traced from resources/drawables/garmin_lance_clock_hand.svg
@@ -56,7 +57,7 @@ class FlowerView extends WatchUi.WatchFace {
     private const METRICS_LABEL_SEPARATOR_SPACING = 45; // px, label line to separator
     private const METRICS_SEPARATOR_NEXT_SPACING = 10; // px, separator to next value line
     private const METRICS_SEPARATOR_LENGTH = 50; // px, width of the separator line
-    private const METRICS_SEPARATOR_WIDTH = 2; // px, separator line thickness
+    private const METRICS_SEPARATOR_WIDTH = 1.5; // px, separator line thickness
 
     function initialize() {
         WatchFace.initialize();
@@ -181,17 +182,30 @@ class FlowerView extends WatchUi.WatchFace {
         }
     }
 
-    // Two-line date: "SAT 26" then "APR" below it.
+    // Two-line date: "SAT 26" (day-of-month in red) then "APR" below it.
     private function drawDate(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
         var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
-        var dayLine = Lang.format("$1$ $2$", [info.day_of_week.toUpper(), info.day]);
+        var dayOfWeekText = info.day_of_week.toUpper();
+        var dayOfMonthText = info.day.toString();
         var monthLine = info.month.toUpper();
 
         var dateX = centerX + scale.x(DATE_X_OFFSET);
+        var dayLineY = centerY + scale.y(DATE_Y_OFFSET);
+        var font = Graphics.FONT_XTINY;
+
+        var dayOfWeekWidth = dc.getTextWidthInPixels(dayOfWeekText, font);
+        var spaceWidth = dc.getTextWidthInPixels(" ", font);
+        var dayOfMonthWidth = dc.getTextWidthInPixels(dayOfMonthText, font);
+        var dayLineX = dateX - (dayOfWeekWidth + spaceWidth + dayOfMonthWidth) / 2;
 
         dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dateX, centerY + scale.y(DATE_Y_OFFSET), Graphics.FONT_XTINY, dayLine, Graphics.TEXT_JUSTIFY_CENTER);
-        dc.drawText(dateX, centerY + scale.y(DATE_Y_OFFSET) + scale.y(DATE_LINE_SPACING), Graphics.FONT_XTINY, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(dayLineX, dayLineY, font, dayOfWeekText, Graphics.TEXT_JUSTIFY_LEFT);
+
+        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(dayLineX + dayOfWeekWidth + spaceWidth, dayLineY, font, dayOfMonthText, Graphics.TEXT_JUSTIFY_LEFT);
+
+        dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(dateX, dayLineY + scale.y(DATE_LINE_SPACING), font, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // Metrics stack: each entry drawn as value on top, label below, with a
@@ -214,17 +228,18 @@ class FlowerView extends WatchUi.WatchFace {
         var y = centerY + scale.y(METRICS_Y_OFFSET);
         var halfSeparator = scale.x(METRICS_SEPARATOR_LENGTH) / 2;
 
-        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-
         for (var i = 0; i < metrics.size(); i++) {
+            dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
             dc.drawText(metricsX, y, Graphics.FONT_XTINY, metrics[i][0], Graphics.TEXT_JUSTIFY_CENTER);
             y += scale.y(METRICS_VALUE_LABEL_SPACING);
 
+            dc.setColor(COLOR_GRAY, Graphics.COLOR_TRANSPARENT);
             dc.drawText(metricsX, y, Graphics.FONT_XTINY, metrics[i][1], Graphics.TEXT_JUSTIFY_CENTER);
 
             if (i < metrics.size() - 1) {
                 y += scale.y(METRICS_LABEL_SEPARATOR_SPACING);
 
+                dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
                 dc.setPenWidth(scale.x(METRICS_SEPARATOR_WIDTH).toNumber());
                 dc.drawLine(metricsX - halfSeparator, y, metricsX + halfSeparator, y);
 
