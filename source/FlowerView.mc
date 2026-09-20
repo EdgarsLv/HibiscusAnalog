@@ -7,6 +7,8 @@ import Toybox.WatchUi;
 
 class FlowerView extends WatchUi.WatchFace {
 
+    private var _scale as UiScale?;
+
     function initialize() {
         WatchFace.initialize();
     }
@@ -14,6 +16,7 @@ class FlowerView extends WatchUi.WatchFace {
     // Load your resources here
     function onLayout(dc as Dc) as Void {
         setLayout(Rez.Layouts.WatchFace(dc));
+        _scale = new UiScale(dc);
     }
 
     // Called when this View is brought to the foreground. Restore
@@ -69,10 +72,12 @@ class FlowerView extends WatchUi.WatchFace {
         drawHand(dc, centerX, centerY, hourAngle, (clockRadius * 0.45) / HAND_TIP_LENGTH);
         drawHand(dc, centerX, centerY, minuteAngle, (clockRadius * 0.78) / HAND_TIP_LENGTH);
 
+        var scale = _scale as UiScale;
+
         var secondLength = clockRadius * 0.85;
-        var secondTail = 20.0;
+        var secondTail = scale.x(20);
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
+        dc.setPenWidth(scale.x(2).toNumber());
         dc.drawLine(
             centerX - secondTail * Math.sin(secondAngle),
             centerY + secondTail * Math.cos(secondAngle),
@@ -81,10 +86,10 @@ class FlowerView extends WatchUi.WatchFace {
         );
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(centerX, centerY, 10);
+        dc.fillCircle(centerX, centerY, scale.x(10));
 
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(centerX, centerY, 5);
+        dc.fillCircle(centerX, centerY, scale.x(5));
     }
 
     // Draws the traced hand shape (black outer rim, white ring, black core)
