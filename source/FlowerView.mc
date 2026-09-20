@@ -12,6 +12,7 @@ import Toybox.WatchUi;
 class FlowerView extends WatchUi.WatchFace {
 
     private var _scale as UiScale?;
+    private var _iconFont as FontResource?;
 
     // ---- Colors ----
     private const COLOR_DARK = Graphics.COLOR_BLACK;
@@ -44,6 +45,21 @@ class FlowerView extends WatchUi.WatchFace {
     private const TICK_WIDTH_ACCENT = 5; // px, cardinal hours (12/3/6/9)
     private const TICK_WIDTH_NORMAL = 3; // px, all other hours
 
+    // ---- Layout: activity ring (left, above the date) ----
+    // Static (non-progress) split ring: a light gray base circle, with the
+    // right half colored accent (red) and the left half white — both starting
+    // at the top and stopping just short of the bottom, leaving a small gap
+    // there where the gray base shows through. Left is white rather than
+    // black since it sits on the background artwork's black half.
+    private const RING_X_OFFSET = -120; // px, horizontal offset from center
+    private const RING_Y_OFFSET = -85; // px, vertical offset from center
+    private const RING_RADIUS = 23; // px
+    private const RING_WIDTH = 3; // px, arc thickness
+    private const RING_TOP_DEGREES = 90; // math degrees, CCW from 3 o'clock
+    private const RING_BOTTOM_GAP_DEGREES = 30; // degrees each side stops short of the bottom (270)
+    // Heart glyph is char id 51 ('3') in resources/fonts/icons-small.fnt.
+    private const RING_ICON = "3";
+
     // ---- Layout: date ----
     private const DATE_X_OFFSET = -120; // px, horizontal offset from center
     private const DATE_Y_OFFSET = -30; // px, vertical offset from center for "SAT 26" line
@@ -55,8 +71,8 @@ class FlowerView extends WatchUi.WatchFace {
     private const METRICS_X_OFFSET = 120; // px, horizontal offset from center
     private const METRICS_Y_OFFSET = -125;// px, vertical offset from center for the first value line
     private const METRICS_VALUE_LABEL_SPACING = 38; // px, value line to label line
-    private const METRICS_LABEL_SEPARATOR_SPACING = 42; // px, label line to separator
-    private const METRICS_SEPARATOR_NEXT_SPACING = 5; // px, separator to next value line
+    private const METRICS_LABEL_SEPARATOR_SPACING = 40; // px, label line to separator
+    private const METRICS_SEPARATOR_NEXT_SPACING = 20; // px, separator to next value line
     private const METRICS_SEPARATOR_LENGTH = 50; // px, width of the separator line
     private const METRICS_SEPARATOR_WIDTH = 1.5; // px, separator line thickness
 
@@ -68,6 +84,7 @@ class FlowerView extends WatchUi.WatchFace {
     function onLayout(dc as Dc) as Void {
         setLayout(Rez.Layouts.WatchFace(dc));
         _scale = new UiScale(dc);
+        _iconFont = WatchUi.loadResource(Rez.Fonts.IconsSmall) as FontResource;
     }
 
     // Called when this View is brought to the foreground. Restore
@@ -114,6 +131,7 @@ class FlowerView extends WatchUi.WatchFace {
         var scale = _scale as UiScale;
 
         drawHourTicks(dc, centerX, centerY, clockRadius, scale);
+        drawActivityRing(dc, centerX, centerY, scale);
         drawDate(dc, centerX, centerY, scale);
 
         if (Application.Properties.getValue("ShowMetrics")) {
@@ -184,6 +202,32 @@ class FlowerView extends WatchUi.WatchFace {
                 centerY - outerRadius * cosA
             );
         }
+    }
+
+    // Static split-ring shape: light gray base circle, red on the right half
+    // (top to almost-bottom) and white on the left half (top to almost-bottom),
+    // leaving a small gray gap showing at the bottom.
+    private function drawActivityRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
+        var ringX = centerX + scale.x(RING_X_OFFSET);
+        var ringY = centerY + scale.y(RING_Y_OFFSET);
+        var radius = scale.x(RING_RADIUS);
+        var bottom = RING_TOP_DEGREES + 180;
+        var rightEnd = bottom + RING_BOTTOM_GAP_DEGREES;
+        var leftEnd = bottom - RING_BOTTOM_GAP_DEGREES;
+
+        dc.setPenWidth(scale.x(RING_WIDTH).toNumber());
+
+        dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, 0, 360);
+
+        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, RING_TOP_DEGREES, rightEnd);
+
+        dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, leftEnd, RING_TOP_DEGREES);
+
+        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(ringX, ringY, _iconFont as FontResource, RING_ICON, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // Two-line date: "SAT 26" (day-of-month in red) then "APR" below it.
