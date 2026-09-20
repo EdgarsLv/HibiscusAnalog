@@ -3,6 +3,8 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
 import Toybox.System;
+import Toybox.Time;
+import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
 class FlowerView extends WatchUi.WatchFace {
@@ -37,6 +39,11 @@ class FlowerView extends WatchUi.WatchFace {
     private const TICK_EDGE_INSET = 8; // px inward from the clock radius
     private const TICK_WIDTH_ACCENT = 5; // px, cardinal hours (12/3/6/9)
     private const TICK_WIDTH_NORMAL = 3; // px, all other hours
+
+    // ---- Layout: date ----
+    private const DATE_X_OFFSET = -120; // px, horizontal offset from center
+    private const DATE_Y_OFFSET = 50; // px, vertical offset from center for "SAT 26" line
+    private const DATE_LINE_SPACING = 32; // px between the "SAT 26" and "APR" lines
 
     function initialize() {
         WatchFace.initialize();
@@ -92,6 +99,7 @@ class FlowerView extends WatchUi.WatchFace {
         var scale = _scale as UiScale;
 
         drawHourTicks(dc, centerX, centerY, clockRadius, scale);
+        drawDate(dc, centerX, centerY, scale);
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
         var minuteAngle = minutes * (2 * Math.PI / 60);
@@ -157,6 +165,19 @@ class FlowerView extends WatchUi.WatchFace {
                 centerY - outerRadius * cosA
             );
         }
+    }
+
+    // Two-line date: "SAT 26" then "APR" below it.
+    private function drawDate(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
+        var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
+        var dayLine = Lang.format("$1$ $2$", [info.day_of_week.toUpper(), info.day]);
+        var monthLine = info.month.toUpper();
+
+        var dateX = centerX + scale.x(DATE_X_OFFSET);
+
+        dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(dateX, centerY + scale.y(DATE_Y_OFFSET), Graphics.FONT_TINY, dayLine, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(dateX, centerY + scale.y(DATE_Y_OFFSET) + scale.y(DATE_LINE_SPACING), Graphics.FONT_XTINY, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // Draws the traced hand shape (black outer rim, white ring, black core)
