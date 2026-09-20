@@ -80,7 +80,11 @@ class FlowerView extends WatchUi.WatchFace {
             centerY - secondLength * Math.cos(secondAngle)
         );
 
-        dc.fillCircle(centerX, centerY, 8);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(centerX, centerY, 10);
+
+        dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(centerX, centerY, 5);
     }
 
     // Draws the traced hand shape (black outer rim, white ring, black core)
