@@ -56,16 +56,18 @@ class FlowerView extends WatchUi.WatchFace {
     // Each metric (heart rate / steps / calories) is one static split ring —
     // a light gray base circle, with the right half colored accent (red) and
     // the left half dark (this side sits on the background artwork's white
-    // half) — plus a heart glyph in the center and the metric's value below.
+    // half) — with the icon glyph and the metric's value stacked inside it
+    // (icon above center, value below).
     private const RING_X_OFFSET = 120; // px, horizontal offset from center
-    private const RING_Y_OFFSET = -100; // px, vertical offset from center (heart rate)
-    private const RING_2_Y_OFFSET = -10; // px, vertical offset from center (steps)
-    private const RING_3_Y_OFFSET = 80; // px, vertical offset from center (calories)
-    private const RING_RADIUS = 23; // px
-    private const RING_WIDTH = 3; // px, arc thickness
+    private const RING_Y_OFFSET = -90; // px, vertical offset from center (heart rate)
+    private const RING_2_Y_OFFSET = 0; // px, vertical offset from center (steps)
+    private const RING_3_Y_OFFSET = 95; // px, vertical offset from center (calories)
+    private const RING_RADIUS = 36; // px
+    private const RING_WIDTH = 4; // px, arc thickness
     private const RING_TOP_DEGREES = 90; // math degrees, CCW from 3 o'clock
     private const RING_BOTTOM_GAP_DEGREES = 30; // degrees each side stops short of the bottom (270)
-    private const RING_VALUE_SPACING = -2; // px, gap between the ring's bottom edge and its value text
+    private const RING_ICON_Y_OFFSET = -14; // px, icon center, relative to the ring's own center
+    private const RING_VALUE_Y_OFFSET = -4; // px, value text top, relative to the ring's own center
     // Glyph char ids in resources/fonts/icons.fnt. Each glyph's ink isn't
     // always centered within its advance box (asymmetric xoffset baked into
     // the font export), so TEXT_JUSTIFY_CENTER alone can draw it visibly
@@ -77,9 +79,6 @@ class FlowerView extends WatchUi.WatchFace {
     private const RING_ICON_STEPS_NUDGE = -1.0;
     private const RING_ICON_CALORIES = "6"; // char id 54 (flame)
     private const RING_ICON_CALORIES_NUDGE = -2.5;
-    private const RING_SEPARATOR_LENGTH = 50; // px, width of the line between rings
-    private const RING_SEPARATOR_WIDTH = 1.5; // px, separator line thickness
-
     // ---- Layout: date ----
     private const DATE_X_OFFSET = -120; // px, horizontal offset from center
     private const DATE_Y_OFFSET = -30; // px, vertical offset from center for "SAT 26" line
@@ -168,18 +167,6 @@ class FlowerView extends WatchUi.WatchFace {
             drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, caloriesValue, RING_ICON_CALORIES, COLOR_ACCENT, RING_ICON_CALORIES_NUDGE);
             drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, stepsValue, RING_ICON_STEPS, COLOR_DARK, RING_ICON_STEPS_NUDGE);
             drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, heartRateValue, RING_ICON_HEART, COLOR_ACCENT, RING_ICON_HEART_NUDGE);
-
-            // Place each separator between a ring's value text (bottom) and
-            // the next ring's top edge, not on the raw ring-center midpoint —
-            // otherwise it can land on top of the value text.
-            // var ringRadius = scale.x(RING_RADIUS);
-            // var valueBottomExtra = scale.y(RING_VALUE_SPACING) + dc.getFontHeight(Graphics.FONT_XTINY);
-            // var ring1Y = centerY + scale.y(RING_Y_OFFSET);
-            // var ring2Y = centerY + scale.y(RING_2_Y_OFFSET);
-            // var ring3Y = centerY + scale.y(RING_3_Y_OFFSET);
-
-            // drawRingSeparatorAt(dc, centerX, scale, ((ring1Y + ringRadius + valueBottomExtra) + (ring2Y - ringRadius)) / 2);
-            // drawRingSeparatorAt(dc, centerX, scale, ((ring2Y + ringRadius + valueBottomExtra) + (ring3Y - ringRadius)) / 2);
         }
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
@@ -249,8 +236,9 @@ class FlowerView extends WatchUi.WatchFace {
     }
 
     // One metric: static split-ring (light gray base circle, red on the right
-    // half, dark on the left half, both top to almost-bottom) with an icon
-    // glyph centered in it and the metric's value in xtiny font below.
+    // half, dark on the left half, both top to almost-bottom) with the icon
+    // glyph and the metric's value stacked inside it (icon above center,
+    // value in xtiny font below).
     private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, yOffset as Number, value as String, icon as String, iconColor as Number, iconXNudge as Float) as Void {
         var ringX = centerX + scale.x(RING_X_OFFSET);
         var ringY = centerY + scale.y(yOffset);
@@ -271,23 +259,10 @@ class FlowerView extends WatchUi.WatchFace {
         dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, leftEnd, RING_TOP_DEGREES);
 
         dc.setColor(iconColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX + iconXNudge, ringY, _iconFont as FontResource, icon, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(ringX + iconXNudge, ringY + scale.y(RING_ICON_Y_OFFSET), _iconFont as FontResource, icon, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX, ringY + radius + scale.y(RING_VALUE_SPACING), Graphics.FONT_XTINY, value, Graphics.TEXT_JUSTIFY_CENTER);
-    }
-
-    // Short horizontal divider between two metric rings, centered on the
-    // rings' shared x column. `y` is an absolute device-pixel coordinate
-    // (not a reference-space offset), since callers position it relative to
-    // already-scaled ring/value geometry.
-    private function drawRingSeparatorAt(dc as Dc, centerX as Number, scale as UiScale, y as Float) as Void {
-        var ringX = centerX + scale.x(RING_X_OFFSET);
-        var halfLength = scale.x(RING_SEPARATOR_LENGTH) / 2;
-
-        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(scale.x(RING_SEPARATOR_WIDTH).toNumber());
-        dc.drawLine(ringX - halfLength, y, ringX + halfLength, y);
+        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), Graphics.FONT_XTINY, value, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // Two-line date: "SAT 26" (day-of-month in red) then "APR" below it.
