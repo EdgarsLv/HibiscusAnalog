@@ -58,10 +58,17 @@ class FlowerView extends WatchUi.WatchFace {
     private const RING_TOP_DEGREES = 90; // math degrees, CCW from 3 o'clock
     private const RING_BOTTOM_GAP_DEGREES = 30; // degrees each side stops short of the bottom (270)
     private const RING_VALUE_SPACING = -2; // px, gap between the ring's bottom edge and its value text
-    // Glyph char ids in resources/fonts/icons-small.fnt.
+    // Glyph char ids in resources/fonts/icons.fnt. Each glyph's ink isn't
+    // always centered within its advance box (asymmetric xoffset baked into
+    // the font export), so TEXT_JUSTIFY_CENTER alone can draw it visibly
+    // off-center — RING_ICON_*_NUDGE is a per-glyph pixel correction, computed
+    // as (xadvance/2 - xoffset - width/2) from that glyph's .fnt entry.
     private const RING_ICON_HEART = "3"; // char id 51
+    private const RING_ICON_HEART_NUDGE = 0.0;
     private const RING_ICON_STEPS = "0"; // char id 48 (footprints)
+    private const RING_ICON_STEPS_NUDGE = -1.0;
     private const RING_ICON_CALORIES = "6"; // char id 54 (flame)
+    private const RING_ICON_CALORIES_NUDGE = -2.5;
     private const RING_SEPARATOR_LENGTH = 50; // px, width of the line between rings
     private const RING_SEPARATOR_WIDTH = 1.5; // px, separator line thickness
 
@@ -135,22 +142,21 @@ class FlowerView extends WatchUi.WatchFace {
             var stepsValue = activityInfo.steps != null ? activityInfo.steps.toString() : "--";
             var caloriesValue = activityInfo.calories != null ? activityInfo.calories.toString() : "--";
 
-
-            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, heartRateValue, RING_ICON_HEART, COLOR_ACCENT);
-            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, stepsValue, RING_ICON_STEPS, COLOR_DARK);
-            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, caloriesValue, RING_ICON_CALORIES, COLOR_ACCENT);
+            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, caloriesValue, RING_ICON_CALORIES, COLOR_ACCENT, RING_ICON_CALORIES_NUDGE);
+            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, stepsValue, RING_ICON_STEPS, COLOR_DARK, RING_ICON_STEPS_NUDGE);
+            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, heartRateValue, RING_ICON_HEART, COLOR_ACCENT, RING_ICON_HEART_NUDGE);
 
             // Place each separator between a ring's value text (bottom) and
             // the next ring's top edge, not on the raw ring-center midpoint —
             // otherwise it can land on top of the value text.
-            var ringRadius = scale.x(RING_RADIUS);
-            var valueBottomExtra = scale.y(RING_VALUE_SPACING) + dc.getFontHeight(Graphics.FONT_XTINY);
-            var ring1Y = centerY + scale.y(RING_Y_OFFSET);
-            var ring2Y = centerY + scale.y(RING_2_Y_OFFSET);
-            var ring3Y = centerY + scale.y(RING_3_Y_OFFSET);
+            // var ringRadius = scale.x(RING_RADIUS);
+            // var valueBottomExtra = scale.y(RING_VALUE_SPACING) + dc.getFontHeight(Graphics.FONT_XTINY);
+            // var ring1Y = centerY + scale.y(RING_Y_OFFSET);
+            // var ring2Y = centerY + scale.y(RING_2_Y_OFFSET);
+            // var ring3Y = centerY + scale.y(RING_3_Y_OFFSET);
 
-            drawRingSeparatorAt(dc, centerX, scale, ((ring1Y + ringRadius + valueBottomExtra) + (ring2Y - ringRadius)) / 2);
-            drawRingSeparatorAt(dc, centerX, scale, ((ring2Y + ringRadius + valueBottomExtra) + (ring3Y - ringRadius)) / 2);
+            // drawRingSeparatorAt(dc, centerX, scale, ((ring1Y + ringRadius + valueBottomExtra) + (ring2Y - ringRadius)) / 2);
+            // drawRingSeparatorAt(dc, centerX, scale, ((ring2Y + ringRadius + valueBottomExtra) + (ring3Y - ringRadius)) / 2);
         }
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
@@ -222,7 +228,7 @@ class FlowerView extends WatchUi.WatchFace {
     // One metric: static split-ring (light gray base circle, red on the right
     // half, dark on the left half, both top to almost-bottom) with an icon
     // glyph centered in it and the metric's value in xtiny font below.
-    private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, yOffset as Number, value as String, icon as String, iconColor as Number) as Void {
+    private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, yOffset as Number, value as String, icon as String, iconColor as Number, iconXNudge as Float) as Void {
         var ringX = centerX + scale.x(RING_X_OFFSET);
         var ringY = centerY + scale.y(yOffset);
         var radius = scale.x(RING_RADIUS);
@@ -242,7 +248,7 @@ class FlowerView extends WatchUi.WatchFace {
         dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, leftEnd, RING_TOP_DEGREES);
 
         dc.setColor(iconColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX, ringY, _iconFont as FontResource, icon, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(ringX + iconXNudge, ringY, _iconFont as FontResource, icon, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
         dc.drawText(ringX, ringY + radius + scale.y(RING_VALUE_SPACING), Graphics.FONT_XTINY, value, Graphics.TEXT_JUSTIFY_CENTER);
