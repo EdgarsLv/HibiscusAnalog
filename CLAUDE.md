@@ -244,6 +244,23 @@ the chosen value back to a named property, plus a `ToggleMenuItem` for boolean
 settings (`Show Weather`). Reuse this pattern for any new "pick one of N"
 setting instead of writing a bespoke menu class each time.
 
+**Gotcha, hit twice now: a pushed sub-menu's selection doesn't refresh the
+parent item's sub-label.** When the parent menu shows the current value as a
+`MenuItem`'s sub-label (e.g. a "Theme" row reading "Red") and selecting it
+pushes a second `Menu2` (the actual `AquariusValueMenu` picker) via
+`WatchUi.pushView()`, picking a new value there and calling
+`WatchUi.popView()` returns to the *same, already-constructed* parent
+`MenuItem` instance — its sub-label was set once back in the parent menu's
+`initialize()` and is never re-evaluated on return. The property itself is
+written correctly (reopening the picker shows the right one selected), but
+the parent row visually still shows the old value until the whole parent menu
+is torn down and rebuilt (e.g. backing out of settings entirely). Fix: pass
+the parent `MenuItem` instance itself into the picker's delegate (alongside
+the names/values arrays) and have `onSelect()` call
+`parentItem.setSubLabel(names[index])` before `popView()` — don't rely on the
+parent menu re-reading `Application.Properties` on its own, since nothing
+triggers it to.
+
 After changing a property from code, call `WatchUi.requestUpdate()`
 immediately — the watch face won't otherwise redraw with the new value until
 its next natural update tick.

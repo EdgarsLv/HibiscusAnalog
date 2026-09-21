@@ -169,9 +169,9 @@ class FlowerView extends WatchUi.WatchFace {
             var stepsValue = activityInfo.steps != null ? activityInfo.steps.toString() : "--";
             var caloriesValue = activityInfo.calories != null ? activityInfo.calories.toString() : "--";
 
-            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, caloriesValue, RING_ICON_CALORIES, COLOR_ACCENT, RING_ICON_CALORIES_NUDGE);
+            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, caloriesValue, RING_ICON_CALORIES, COLOR_DARK, RING_ICON_CALORIES_NUDGE);
             drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, stepsValue, RING_ICON_STEPS, COLOR_DARK, RING_ICON_STEPS_NUDGE);
-            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, heartRateValue, RING_ICON_HEART, COLOR_ACCENT, RING_ICON_HEART_NUDGE);
+            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, heartRateValue, RING_ICON_HEART, COLOR_DARK, RING_ICON_HEART_NUDGE);
         }
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);

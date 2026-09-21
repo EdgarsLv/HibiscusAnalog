@@ -47,7 +47,7 @@ class FlowerSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         } else if (item.getId() == :theme) {
             WatchUi.pushView(
                 new FlowerValueMenu(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme"),
-                new FlowerValueMenuDelegate("Theme", THEME_VALUES),
+                new FlowerValueMenuDelegate("Theme", THEME_NAMES, THEME_VALUES, item),
                 WatchUi.SLIDE_LEFT
             );
         }
@@ -78,17 +78,25 @@ class FlowerValueMenu extends WatchUi.Menu2 {
 class FlowerValueMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     private var _propertyKey as String;
+    private var _names as Array;
     private var _values as Array;
+    // The parent menu's item that opened this picker (e.g. "Theme"), so its
+    // sub-label can be refreshed to match the new selection before popping
+    // back — otherwise it keeps showing the value it was constructed with.
+    private var _parentItem as WatchUi.MenuItem;
 
-    function initialize(propertyKey as String, values as Array) {
+    function initialize(propertyKey as String, names as Array, values as Array, parentItem as WatchUi.MenuItem) {
         Menu2InputDelegate.initialize();
         _propertyKey = propertyKey;
+        _names = names;
         _values = values;
+        _parentItem = parentItem;
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
         var index = item.getId() as Number;
         Application.Properties.setValue(_propertyKey, _values[index]);
+        _parentItem.setSubLabel(_names[index]);
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
     }
