@@ -80,9 +80,14 @@ class FlowerView extends WatchUi.WatchFace {
     private const RING_ICON_CALORIES = "6"; // char id 54 (flame)
     private const RING_ICON_CALORIES_NUDGE = -2.5;
     // ---- Layout: date ----
+    // Three stacked lines: day-of-week, then the day-of-month number (much
+    // bigger, accent-colored), then the month.
     private const DATE_X_OFFSET = -120; // px, horizontal offset from center
-    private const DATE_Y_OFFSET = -30; // px, vertical offset from center for "SAT 26" line
-    private const DATE_LINE_SPACING = 24; // px between the "SAT 26" and "APR" lines
+    private const DATE_Y_OFFSET = -60; // px, vertical offset from center for the day-of-week line
+    private const DATE_LINE_GAP = -15; // px, extra gap between lines beyond each font's own height
+    private const DATE_DAY_OF_WEEK_FONT = Graphics.FONT_XTINY;
+    private const DATE_DAY_OF_MONTH_FONT = Graphics.FONT_NUMBER_MILD;
+    private const DATE_MONTH_FONT = Graphics.FONT_XTINY;
 
     function initialize() {
         WatchFace.initialize();
@@ -265,7 +270,8 @@ class FlowerView extends WatchUi.WatchFace {
         dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), Graphics.FONT_XTINY, value, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    // Two-line date: "SAT 26" (day-of-month in red) then "APR" below it.
+    // Three-line date: day-of-week, then the day-of-month number (much
+    // bigger, accent-colored), then the month.
     private function drawDate(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
         var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
         var dayOfWeekText = info.day_of_week.toUpper();
@@ -273,22 +279,19 @@ class FlowerView extends WatchUi.WatchFace {
         var monthLine = info.month.toUpper();
 
         var dateX = centerX + scale.x(DATE_X_OFFSET);
-        var dayLineY = centerY + scale.y(DATE_Y_OFFSET);
-        var font = Graphics.FONT_XTINY;
-
-        var dayOfWeekWidth = dc.getTextWidthInPixels(dayOfWeekText, font);
-        var spaceWidth = dc.getTextWidthInPixels(" ", font);
-        var dayOfMonthWidth = dc.getTextWidthInPixels(dayOfMonthText, font);
-        var dayLineX = dateX - (dayOfWeekWidth + spaceWidth + dayOfMonthWidth) / 2;
+        var y = centerY + scale.y(DATE_Y_OFFSET);
+        var lineGap = scale.y(DATE_LINE_GAP);
 
         dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dayLineX, dayLineY, font, dayOfWeekText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(dateX, y, DATE_DAY_OF_WEEK_FONT, dayOfWeekText, Graphics.TEXT_JUSTIFY_CENTER);
+        y += dc.getFontHeight(DATE_DAY_OF_WEEK_FONT) + lineGap;
 
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dayLineX + dayOfWeekWidth + spaceWidth, dayLineY - 9, Graphics.FONT_TINY, dayOfMonthText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(dateX, y, DATE_DAY_OF_MONTH_FONT, dayOfMonthText, Graphics.TEXT_JUSTIFY_CENTER);
+        y += dc.getFontHeight(DATE_DAY_OF_MONTH_FONT) + lineGap;
 
         dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dateX, dayLineY + scale.y(DATE_LINE_SPACING), font, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(dateX, y, DATE_MONTH_FONT, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // Latest heart rate sample, or null if the device/sim has none available.
