@@ -18,7 +18,6 @@ class FlowerView extends WatchUi.WatchFace {
     private const COLOR_DARK = Graphics.COLOR_BLACK;
     private const COLOR_LIGHT = Graphics.COLOR_WHITE;
     private const COLOR_ACCENT = Graphics.COLOR_RED;
-    private const COLOR_GRAY = Graphics.COLOR_DK_GRAY; // for gray text on the white half
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
 
     // ---- Layout: hour/minute hands ----
@@ -45,20 +44,20 @@ class FlowerView extends WatchUi.WatchFace {
     private const TICK_WIDTH_ACCENT = 5; // px, cardinal hours (12/3/6/9)
     private const TICK_WIDTH_NORMAL = 3; // px, all other hours
 
-    // ---- Layout: activity ring (left, above the date) ----
-    // Static (non-progress) split ring: a light gray base circle, with the
-    // right half colored accent (red) and the left half white — both starting
-    // at the top and stopping just short of the bottom, leaving a small gap
-    // there where the gray base shows through. Left is white rather than
-    // black since it sits on the background artwork's black half.
+    // ---- Layout: metric rings (right side) ----
+    // Each metric (heart rate / steps / calories) is one static split ring —
+    // a light gray base circle, with the right half colored accent (red) and
+    // the left half dark (this side sits on the background artwork's white
+    // half) — plus a heart glyph in the center and the metric's value below.
     private const RING_X_OFFSET = 120; // px, horizontal offset from center
-    private const RING_Y_OFFSET = -98; // px, vertical offset from center
-    private const RING_2_Y_OFFSET = -10; // px, vertical offset from center
-    private const RING_3_Y_OFFSET = 85; // px, vertical offset from center
+    private const RING_Y_OFFSET = -100; // px, vertical offset from center (heart rate)
+    private const RING_2_Y_OFFSET = -10; // px, vertical offset from center (steps)
+    private const RING_3_Y_OFFSET = 85; // px, vertical offset from center (calories)
     private const RING_RADIUS = 23; // px
     private const RING_WIDTH = 3; // px, arc thickness
     private const RING_TOP_DEGREES = 90; // math degrees, CCW from 3 o'clock
     private const RING_BOTTOM_GAP_DEGREES = 30; // degrees each side stops short of the bottom (270)
+    private const RING_VALUE_SPACING = -2; // px, gap between the ring's bottom edge and its value text
     // Heart glyph is char id 51 ('3') in resources/fonts/icons-small.fnt.
     private const RING_ICON = "3";
 
@@ -66,17 +65,6 @@ class FlowerView extends WatchUi.WatchFace {
     private const DATE_X_OFFSET = -120; // px, horizontal offset from center
     private const DATE_Y_OFFSET = -30; // px, vertical offset from center for "SAT 26" line
     private const DATE_LINE_SPACING = 24; // px between the "SAT 26" and "APR" lines
-
-    // ---- Layout: metrics (heart rate / steps / calories) ----
-    // Each metric is drawn as value on top, label below, then (except after
-    // the last metric) a separator line before the next value/label pair.
-    private const METRICS_X_OFFSET = 120; // px, horizontal offset from center
-    private const METRICS_Y_OFFSET = -125;// px, vertical offset from center for the first value line
-    private const METRICS_VALUE_LABEL_SPACING = 38; // px, value line to label line
-    private const METRICS_LABEL_SEPARATOR_SPACING = 40; // px, label line to separator
-    private const METRICS_SEPARATOR_NEXT_SPACING = 20; // px, separator to next value line
-    private const METRICS_SEPARATOR_LENGTH = 50; // px, width of the separator line
-    private const METRICS_SEPARATOR_WIDTH = 1.5; // px, separator line thickness
 
     function initialize() {
         WatchFace.initialize();
@@ -133,13 +121,20 @@ class FlowerView extends WatchUi.WatchFace {
         var scale = _scale as UiScale;
 
         drawHourTicks(dc, centerX, centerY, clockRadius, scale);
-        drawActivityRing(dc, centerX, centerY, scale, RING_Y_OFFSET);
-        drawActivityRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET);
-        drawActivityRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET);
         drawDate(dc, centerX, centerY, scale);
 
         if (Application.Properties.getValue("ShowMetrics")) {
-            drawMetrics(dc, centerX, centerY, scale);
+            var activityInfo = ActivityMonitor.getInfo();
+            var heartRate = currentHeartRate();
+
+            var heartRateValue = heartRate != null ? heartRate.toString() : "--";
+            var stepsValue = activityInfo.steps != null ? activityInfo.steps.toString() : "--";
+            var caloriesValue = activityInfo.calories != null ? activityInfo.calories.toString() : "--";
+
+
+            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, heartRateValue);
+            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, stepsValue);
+            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, caloriesValue);
         }
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
@@ -208,12 +203,12 @@ class FlowerView extends WatchUi.WatchFace {
         }
     }
 
-    // Static split-ring shape: light gray base circle, red on the right half
-    // (top to almost-bottom) and white on the left half (top to almost-bottom),
-    // leaving a small gray gap showing at the bottom.
-    private function drawActivityRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, offset as Number) as Void {
+    // One metric: static split-ring (light gray base circle, red on the right
+    // half, dark on the left half, both top to almost-bottom) with a heart
+    // glyph centered in it and the metric's value in xtiny font below.
+    private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, yOffset as Number, value as String) as Void {
         var ringX = centerX + scale.x(RING_X_OFFSET);
-        var ringY = centerY + scale.y(offset);
+        var ringY = centerY + scale.y(yOffset);
         var radius = scale.x(RING_RADIUS);
         var bottom = RING_TOP_DEGREES + 180;
         var rightEnd = bottom + RING_BOTTOM_GAP_DEGREES;
@@ -232,6 +227,9 @@ class FlowerView extends WatchUi.WatchFace {
 
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(ringX, ringY, _iconFont as FontResource, RING_ICON, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+
+        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(ringX, ringY + radius + scale.y(RING_VALUE_SPACING), Graphics.FONT_XTINY, value, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // Two-line date: "SAT 26" (day-of-month in red) then "APR" below it.
@@ -258,46 +256,6 @@ class FlowerView extends WatchUi.WatchFace {
 
         dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dateX, dayLineY + scale.y(DATE_LINE_SPACING), font, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
-    }
-
-    // Metrics stack: each entry drawn as value on top, label below, with a
-    // separator line between consecutive entries (heart rate, steps, calories).
-    private function drawMetrics(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
-        var activityInfo = ActivityMonitor.getInfo();
-        var heartRate = currentHeartRate();
-
-        var heartRateValue = heartRate != null ? heartRate.toString() : "--";
-        var stepsValue = activityInfo.steps != null ? activityInfo.steps.toString() : "--";
-        var caloriesValue = activityInfo.calories != null ? activityInfo.calories.toString() : "--";
-
-        var metrics = [
-            [heartRateValue, "BPM"],
-            [stepsValue, "STEPS"],
-            [caloriesValue, "CAL"],
-        ];
-
-        var metricsX = centerX + scale.x(METRICS_X_OFFSET);
-        var y = centerY + scale.y(METRICS_Y_OFFSET);
-        var halfSeparator = scale.x(METRICS_SEPARATOR_LENGTH) / 2;
-
-        for (var i = 0; i < metrics.size(); i++) {
-            dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(metricsX, y, Graphics.FONT_SMALL, metrics[i][0], Graphics.TEXT_JUSTIFY_CENTER);
-            y += scale.y(METRICS_VALUE_LABEL_SPACING);
-
-            dc.setColor(COLOR_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(metricsX, y, Graphics.FONT_XTINY, metrics[i][1], Graphics.TEXT_JUSTIFY_CENTER);
-
-            if (i < metrics.size() - 1) {
-                y += scale.y(METRICS_LABEL_SEPARATOR_SPACING);
-
-                dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-                dc.setPenWidth(scale.x(METRICS_SEPARATOR_WIDTH).toNumber());
-                dc.drawLine(metricsX - halfSeparator, y, metricsX + halfSeparator, y);
-
-                y += scale.y(METRICS_SEPARATOR_NEXT_SPACING);
-            }
-        }
     }
 
     // Latest heart rate sample, or null if the device/sim has none available.
