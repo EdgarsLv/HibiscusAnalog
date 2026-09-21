@@ -51,8 +51,10 @@ class FlowerView extends WatchUi.WatchFace {
     // at the top and stopping just short of the bottom, leaving a small gap
     // there where the gray base shows through. Left is white rather than
     // black since it sits on the background artwork's black half.
-    private const RING_X_OFFSET = -120; // px, horizontal offset from center
-    private const RING_Y_OFFSET = -85; // px, vertical offset from center
+    private const RING_X_OFFSET = 120; // px, horizontal offset from center
+    private const RING_Y_OFFSET = -98; // px, vertical offset from center
+    private const RING_2_Y_OFFSET = -10; // px, vertical offset from center
+    private const RING_3_Y_OFFSET = 85; // px, vertical offset from center
     private const RING_RADIUS = 23; // px
     private const RING_WIDTH = 3; // px, arc thickness
     private const RING_TOP_DEGREES = 90; // math degrees, CCW from 3 o'clock
@@ -131,7 +133,9 @@ class FlowerView extends WatchUi.WatchFace {
         var scale = _scale as UiScale;
 
         drawHourTicks(dc, centerX, centerY, clockRadius, scale);
-        drawActivityRing(dc, centerX, centerY, scale);
+        drawActivityRing(dc, centerX, centerY, scale, RING_Y_OFFSET);
+        drawActivityRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET);
+        drawActivityRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET);
         drawDate(dc, centerX, centerY, scale);
 
         if (Application.Properties.getValue("ShowMetrics")) {
@@ -207,9 +211,9 @@ class FlowerView extends WatchUi.WatchFace {
     // Static split-ring shape: light gray base circle, red on the right half
     // (top to almost-bottom) and white on the left half (top to almost-bottom),
     // leaving a small gray gap showing at the bottom.
-    private function drawActivityRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
+    private function drawActivityRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, offset as Number) as Void {
         var ringX = centerX + scale.x(RING_X_OFFSET);
-        var ringY = centerY + scale.y(RING_Y_OFFSET);
+        var ringY = centerY + scale.y(offset);
         var radius = scale.x(RING_RADIUS);
         var bottom = RING_TOP_DEGREES + 180;
         var rightEnd = bottom + RING_BOTTOM_GAP_DEGREES;
@@ -223,7 +227,7 @@ class FlowerView extends WatchUi.WatchFace {
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, RING_TOP_DEGREES, rightEnd);
 
-        dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, leftEnd, RING_TOP_DEGREES);
 
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
