@@ -4,4 +4,5 @@
 >
   <bitmap id="BackgroundImage" filename="FlowerRed.png" />
   <bitmap id="BackgroundImageOrange" filename="FlowerOrange.png" />
+  <bitmap id="BackgroundImageGreen" filename="FlowerGreen.png" />
 </drawables>

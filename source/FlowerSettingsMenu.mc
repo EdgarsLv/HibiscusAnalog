@@ -2,6 +2,10 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
+// Theme property values, in display order.
+const THEME_NAMES = [Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen];
+const THEME_VALUES = [0, 1, 2];
+
 class FlowerSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
@@ -15,11 +19,14 @@ class FlowerSettingsMenu extends WatchUi.Menu2 {
             {}
         ));
 
-        addItem(new WatchUi.ToggleMenuItem(
-            Rez.Strings.ThemeOrangeTitle,
-            null,
-            :orangeTheme,
-            (Application.Properties.getValue("Theme") as Number) == 1,
+        var theme = Application.Properties.getValue("Theme") as Number;
+        var themeIndex = THEME_VALUES.indexOf(theme);
+        var themeName = themeIndex >= 0 ? THEME_NAMES[themeIndex] : THEME_NAMES[0];
+
+        addItem(new WatchUi.MenuItem(
+            Rez.Strings.ThemeTitle,
+            themeName,
+            :theme,
             {}
         ));
     }
@@ -37,11 +44,53 @@ class FlowerSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             var toggleItem = item as WatchUi.ToggleMenuItem;
             Application.Properties.setValue("ShowMetrics", toggleItem.isEnabled());
             WatchUi.requestUpdate();
-        } else if (item.getId() == :orangeTheme) {
-            var toggleItem = item as WatchUi.ToggleMenuItem;
-            Application.Properties.setValue("Theme", toggleItem.isEnabled() ? 1 : 0);
-            WatchUi.requestUpdate();
+        } else if (item.getId() == :theme) {
+            WatchUi.pushView(
+                new FlowerValueMenu(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme"),
+                new FlowerValueMenuDelegate("Theme", THEME_VALUES),
+                WatchUi.SLIDE_LEFT
+            );
         }
+    }
+
+}
+
+// Reusable "pick one of N" menu: renders `names[i]` for each `values[i]` and
+// writes the chosen value back to `propertyKey` on selection.
+class FlowerValueMenu extends WatchUi.Menu2 {
+
+    function initialize(title, names as Array, values as Array, propertyKey as String) {
+        Menu2.initialize({ :title => title });
+
+        var current = Application.Properties.getValue(propertyKey);
+        for (var i = 0; i < names.size(); i++) {
+            addItem(new WatchUi.MenuItem(
+                names[i],
+                values[i].equals(current) ? "Selected" : null,
+                i,
+                {}
+            ));
+        }
+    }
+
+}
+
+class FlowerValueMenuDelegate extends WatchUi.Menu2InputDelegate {
+
+    private var _propertyKey as String;
+    private var _values as Array;
+
+    function initialize(propertyKey as String, values as Array) {
+        Menu2InputDelegate.initialize();
+        _propertyKey = propertyKey;
+        _values = values;
+    }
+
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        var index = item.getId() as Number;
+        Application.Properties.setValue(_propertyKey, _values[index]);
+        WatchUi.requestUpdate();
+        WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
     }
 
 }

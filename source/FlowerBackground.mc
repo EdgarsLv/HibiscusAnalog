@@ -23,7 +23,12 @@ class Background extends WatchUi.Drawable {
 
         var theme = Application.Properties.getValue("Theme") as Number;
         if (theme != _loadedTheme) {
-            var resource = theme == 1 ? Rez.Drawables.BackgroundImageOrange : Rez.Drawables.BackgroundImage;
+            var resource = Rez.Drawables.BackgroundImage;
+            if (theme == 1) {
+                resource = Rez.Drawables.BackgroundImageOrange;
+            } else if (theme == 2) {
+                resource = Rez.Drawables.BackgroundImageGreen;
+            }
             _image = WatchUi.loadResource(resource) as BitmapResource;
             _loadedTheme = theme;
         }

@@ -18,11 +18,12 @@ class FlowerView extends WatchUi.WatchFace {
     private const COLOR_DARK = Graphics.COLOR_BLACK;
     private const COLOR_LIGHT = Graphics.COLOR_WHITE;
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
-    // Accent follows the Theme property (0 = red, 1 = orange), matching the
-    // background image swapped in by Background.draw(); updated once per
-    // frame in drawAnalogHands() via updateAccentColor().
+    // Accent follows the Theme property (0 = red, 1 = orange, 2 = green),
+    // matching the background image swapped in by Background.draw(); updated
+    // once per frame in drawAnalogHands() via updateAccentColor().
     private const THEME_COLOR_RED = Graphics.COLOR_RED;
     private const THEME_COLOR_ORANGE = Graphics.COLOR_ORANGE;
+    private const THEME_COLOR_GREEN = Graphics.COLOR_GREEN;
     private var COLOR_ACCENT as Number = THEME_COLOR_RED;
 
     // ---- Layout: hour/minute hands ----
@@ -127,7 +128,13 @@ class FlowerView extends WatchUi.WatchFace {
 
     private function updateAccentColor() as Void {
         var theme = Application.Properties.getValue("Theme") as Number;
-        COLOR_ACCENT = theme == 1 ? THEME_COLOR_ORANGE : THEME_COLOR_RED;
+        if (theme == 1) {
+            COLOR_ACCENT = THEME_COLOR_ORANGE;
+        } else if (theme == 2) {
+            COLOR_ACCENT = THEME_COLOR_GREEN;
+        } else {
+            COLOR_ACCENT = THEME_COLOR_RED;
+        }
     }
 
     private function drawAnalogHands(dc as Dc) as Void {
@@ -299,7 +306,7 @@ class FlowerView extends WatchUi.WatchFace {
         dc.drawText(dayLineX, dayLineY, font, dayOfWeekText, Graphics.TEXT_JUSTIFY_LEFT);
 
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dayLineX + dayOfWeekWidth + spaceWidth, dayLineY, font, dayOfMonthText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(dayLineX + dayOfWeekWidth + spaceWidth, dayLineY - 9, Graphics.FONT_TINY, dayOfMonthText, Graphics.TEXT_JUSTIFY_LEFT);
 
         dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dateX, dayLineY + scale.y(DATE_LINE_SPACING), font, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
