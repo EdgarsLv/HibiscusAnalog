@@ -4,4 +4,5 @@
 >
   <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
   <bitmap id="BackgroundImage" filename="Flower.png" />
+  <bitmap id="BackgroundImageOrange" filename="FlowerOrange.png" />
 </drawables>

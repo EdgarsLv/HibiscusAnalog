@@ -17,8 +17,13 @@ class FlowerView extends WatchUi.WatchFace {
     // ---- Colors ----
     private const COLOR_DARK = Graphics.COLOR_BLACK;
     private const COLOR_LIGHT = Graphics.COLOR_WHITE;
-    private const COLOR_ACCENT = Graphics.COLOR_RED;
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
+    // Accent follows the Theme property (0 = red, 1 = orange), matching the
+    // background image swapped in by Background.draw(); updated once per
+    // frame in drawAnalogHands() via updateAccentColor().
+    private const THEME_COLOR_RED = Graphics.COLOR_RED;
+    private const THEME_COLOR_ORANGE = Graphics.COLOR_ORANGE;
+    private var COLOR_ACCENT as Number = THEME_COLOR_RED;
 
     // ---- Layout: hour/minute hands ----
     // Hand shape traced from resources/drawables/garmin_lance_clock_hand.svg
@@ -120,7 +125,14 @@ class FlowerView extends WatchUi.WatchFace {
         [-3, 12], [-1, -5], [-3, -25], [-4.5, -48], [-5.7, -70], [-6.5, -88], [-6, -99], [-4, -108],
     ];
 
+    private function updateAccentColor() as Void {
+        var theme = Application.Properties.getValue("Theme") as Number;
+        COLOR_ACCENT = theme == 1 ? THEME_COLOR_ORANGE : THEME_COLOR_RED;
+    }
+
     private function drawAnalogHands(dc as Dc) as Void {
+        updateAccentColor();
+
         var clockTime = System.getClockTime();
         var hours = clockTime.hour % 12;
         var minutes = clockTime.min;

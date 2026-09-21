@@ -14,6 +14,14 @@ class FlowerSettingsMenu extends WatchUi.Menu2 {
             Application.Properties.getValue("ShowMetrics") as Boolean,
             {}
         ));
+
+        addItem(new WatchUi.ToggleMenuItem(
+            Rez.Strings.ThemeOrangeTitle,
+            null,
+            :orangeTheme,
+            (Application.Properties.getValue("Theme") as Number) == 1,
+            {}
+        ));
     }
 
 }
@@ -28,6 +36,10 @@ class FlowerSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         if (item.getId() == :showMetrics) {
             var toggleItem = item as WatchUi.ToggleMenuItem;
             Application.Properties.setValue("ShowMetrics", toggleItem.isEnabled());
+            WatchUi.requestUpdate();
+        } else if (item.getId() == :orangeTheme) {
+            var toggleItem = item as WatchUi.ToggleMenuItem;
+            Application.Properties.setValue("Theme", toggleItem.isEnabled() ? 1 : 0);
             WatchUi.requestUpdate();
         }
     }

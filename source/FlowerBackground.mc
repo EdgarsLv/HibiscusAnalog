@@ -5,7 +5,8 @@ import Toybox.WatchUi;
 
 class Background extends WatchUi.Drawable {
 
-    private var _image as BitmapResource;
+    private var _image as BitmapResource?;
+    private var _loadedTheme as Number?;
 
     function initialize() {
         var dictionary = {
@@ -13,8 +14,6 @@ class Background extends WatchUi.Drawable {
         };
 
         Drawable.initialize(dictionary);
-
-        _image = WatchUi.loadResource(Rez.Drawables.BackgroundImage) as BitmapResource;
     }
 
     function draw(dc as Dc) as Void {
@@ -22,7 +21,14 @@ class Background extends WatchUi.Drawable {
         dc.setColor(Graphics.COLOR_TRANSPARENT, Application.Properties.getValue("BackgroundColor") as Number);
         dc.clear();
 
-        dc.drawBitmap(0, 0, _image);
+        var theme = Application.Properties.getValue("Theme") as Number;
+        if (theme != _loadedTheme) {
+            var resource = theme == 1 ? Rez.Drawables.BackgroundImageOrange : Rez.Drawables.BackgroundImage;
+            _image = WatchUi.loadResource(resource) as BitmapResource;
+            _loadedTheme = theme;
+        }
+
+        dc.drawBitmap(0, 0, _image as BitmapResource);
     }
 
 }

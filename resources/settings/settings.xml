@@ -27,4 +27,11 @@
   <setting propertyKey="@Properties.ShowMetrics" title="@Strings.ShowMetricsTitle">
     <settingConfig type="boolean" />
   </setting>
+
+  <setting propertyKey="@Properties.Theme" title="@Strings.ThemeTitle">
+    <settingConfig type="list">
+      <listEntry value="0">@Strings.ThemeRed</listEntry>
+      <listEntry value="1">@Strings.ThemeOrange</listEntry>
+    </settingConfig>
+  </setting>
 </settings>
