@@ -59,9 +59,9 @@ class FlowerView extends WatchUi.WatchFace {
     // half) — with the icon glyph and the metric's value stacked inside it
     // (icon above center, value below).
     private const RING_X_OFFSET = 120; // px, horizontal offset from center
-    private const RING_Y_OFFSET = -90; // px, vertical offset from center (heart rate)
+    private const RING_Y_OFFSET = -85; // px, vertical offset from center (heart rate)
     private const RING_2_Y_OFFSET = 0; // px, vertical offset from center (steps)
-    private const RING_3_Y_OFFSET = 95; // px, vertical offset from center (calories)
+    private const RING_3_Y_OFFSET = 85; // px, vertical offset from center (calories)
     private const RING_RADIUS = 36; // px
     private const RING_WIDTH = 4; // px, arc thickness
     private const RING_TOP_DEGREES = 90; // math degrees, CCW from 3 o'clock
