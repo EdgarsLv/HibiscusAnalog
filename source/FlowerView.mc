@@ -18,12 +18,14 @@ class FlowerView extends WatchUi.WatchFace {
     private const COLOR_DARK = Graphics.COLOR_BLACK;
     private const COLOR_LIGHT = Graphics.COLOR_WHITE;
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
-    // Accent follows the Theme property (0 = red, 1 = orange, 2 = green),
-    // matching the background image swapped in by Background.draw(); updated
-    // once per frame in drawAnalogHands() via updateAccentColor().
+    // Accent follows the Theme property (0 = red, 1 = orange, 2 = green,
+    // 3 = blue), matching the background image swapped in by
+    // Background.draw(); updated once per frame in drawAnalogHands() via
+    // updateAccentColor().
     private const THEME_COLOR_RED = Graphics.COLOR_RED;
     private const THEME_COLOR_ORANGE = Graphics.COLOR_ORANGE;
     private const THEME_COLOR_GREEN = Graphics.COLOR_GREEN;
+    private const THEME_COLOR_BLUE = Graphics.COLOR_BLUE;
     private var COLOR_ACCENT as Number = THEME_COLOR_RED;
 
     // ---- Layout: hour/minute hands ----
@@ -132,6 +134,8 @@ class FlowerView extends WatchUi.WatchFace {
             COLOR_ACCENT = THEME_COLOR_ORANGE;
         } else if (theme == 2) {
             COLOR_ACCENT = THEME_COLOR_GREEN;
+        } else if (theme == 3) {
+            COLOR_ACCENT = THEME_COLOR_BLUE;
         } else {
             COLOR_ACCENT = THEME_COLOR_RED;
         }

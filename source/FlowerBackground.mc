@@ -28,6 +28,8 @@ class Background extends WatchUi.Drawable {
                 resource = Rez.Drawables.BackgroundImageOrange;
             } else if (theme == 2) {
                 resource = Rez.Drawables.BackgroundImageGreen;
+            } else if (theme == 3) {
+                resource = Rez.Drawables.BackgroundImageBlue;
             }
             _image = WatchUi.loadResource(resource) as BitmapResource;
             _loadedTheme = theme;

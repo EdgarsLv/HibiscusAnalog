@@ -33,6 +33,7 @@
       <listEntry value="0">@Strings.ThemeRed</listEntry>
       <listEntry value="1">@Strings.ThemeOrange</listEntry>
       <listEntry value="2">@Strings.ThemeGreen</listEntry>
+      <listEntry value="3">@Strings.ThemeBlue</listEntry>
     </settingConfig>
   </setting>
 </settings>

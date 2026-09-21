@@ -3,8 +3,8 @@ import Toybox.Lang;
 import Toybox.WatchUi;
 
 // Theme property values, in display order.
-const THEME_NAMES = [Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen];
-const THEME_VALUES = [0, 1, 2];
+const THEME_NAMES = [Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen, Rez.Strings.ThemeBlue];
+const THEME_VALUES = [0, 1, 2, 3];
 
 class FlowerSettingsMenu extends WatchUi.Menu2 {
 
