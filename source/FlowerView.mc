@@ -69,7 +69,7 @@ class FlowerView extends WatchUi.WatchFace {
     private const RING_TOP_DEGREES = 90; // math degrees, CCW from 3 o'clock
     private const RING_BOTTOM_GAP_DEGREES = 30; // degrees each side stops short of the bottom (270)
     private const RING_ICON_Y_OFFSET = -14; // px, icon center, relative to the ring's own center
-    private const RING_VALUE_Y_OFFSET = -4; // px, value text top, relative to the ring's own center
+    private const RING_VALUE_Y_OFFSET = -5; // px, value text top, relative to the ring's own center
     // Glyph char ids in resources/fonts/icons.fnt. Each glyph's ink isn't
     // always centered within its advance box (asymmetric xoffset baked into
     // the font export), so TEXT_JUSTIFY_CENTER alone can draw it visibly
@@ -106,7 +106,7 @@ class FlowerView extends WatchUi.WatchFace {
         setLayout(Rez.Layouts.WatchFace(dc));
         _scale = new UiScale(dc);
         _iconFont = WatchUi.loadResource(Rez.Fonts.IconsNormal) as FontResource;
-        _valueFont = WatchUi.loadResource(Rez.Fonts.ArialBlack32) as FontResource;
+        _valueFont = WatchUi.loadResource(Rez.Fonts.ValueFont) as FontResource;
         _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
     }
 
