@@ -83,10 +83,16 @@ class FlowerView extends WatchUi.WatchFace {
     private const RING_ICON_CALORIES_NUDGE = -2.5;
     // ---- Layout: date ----
     // Three stacked lines: day-of-week, then the day-of-month number (much
-    // bigger, accent-colored), then the month.
+    // bigger, accent-colored), then the month. The day-of-month font is a
+    // different bitmap asset per device resolution (64/67/72px — see the
+    // resources-round-*/fonts/ overrides), so line spacing is computed from
+    // each font's actual measured height rather than guessed constants —
+    // otherwise the gaps drift unevenly on resolutions using a differently
+    // proportioned font file.
     private const DATE_X_OFFSET = -120; // px, horizontal offset from center
-    private const DATE_Y_OFFSET = -60; // px, vertical offset from center for the day-of-week line
-    private const DATE_LINE_GAP = -15; // px, extra gap between lines beyond each font's own height
+    private const DATE_Y_OFFSET = 0; // px, vertical center of the day-of-month line (the anchor the other two are built around)
+    private const DATE_LINE_GAP = -10; // px, visual gap between adjacent lines' ink
+    private const DATE_DAY_OF_MONTH_X_NUDGE = 0.0; // px, horizontal fine-tune if a font variant centers off by a pixel or two
     private const DATE_DAY_OF_WEEK_FONT = Graphics.FONT_XTINY;
     // Day-of-month uses the custom _dayOfMonthFont (DateDayOfMonthFont), loaded in onLayout().
     private const DATE_MONTH_FONT = Graphics.FONT_XTINY;
@@ -275,28 +281,36 @@ class FlowerView extends WatchUi.WatchFace {
     }
 
     // Three-line date: day-of-week, then the day-of-month number (much
-    // bigger, accent-colored), then the month.
+    // bigger, accent-colored), then the month. All three are vertically
+    // centered around their own Y (not top-anchored), and the day-of-week /
+    // month centers are derived from the day-of-month's center plus each
+    // font's own measured height, so the gaps stay visually even no matter
+    // which day-of-month font file is active for the device's resolution.
     private function drawDate(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
         var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
         var dayOfWeekText = info.day_of_week.toUpper();
         var dayOfMonthText = info.day.toString();
         var monthLine = info.month.toUpper();
+        var dayOfMonthFont = _dayOfMonthFont as FontResource;
 
         var dateX = centerX + scale.x(DATE_X_OFFSET);
-        var y = centerY + scale.y(DATE_Y_OFFSET);
-        var lineGap = scale.y(DATE_LINE_GAP);
+        var dayOfMonthY = centerY + scale.y(DATE_Y_OFFSET);
+        var gap = scale.y(DATE_LINE_GAP);
+
+        var dayOfMonthHalfHeight = dc.getFontHeight(dayOfMonthFont) / 2.0;
+        var dayOfWeekY = dayOfMonthY - dayOfMonthHalfHeight - gap - dc.getFontHeight(DATE_DAY_OF_WEEK_FONT) / 2.0;
+        var monthY = dayOfMonthY + dayOfMonthHalfHeight + gap + dc.getFontHeight(DATE_MONTH_FONT) / 2.0;
+
+        var centerV = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
         dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dateX, y, DATE_DAY_OF_WEEK_FONT, dayOfWeekText, Graphics.TEXT_JUSTIFY_CENTER);
-        y += dc.getFontHeight(DATE_DAY_OF_WEEK_FONT) + lineGap;
+        dc.drawText(dateX, dayOfWeekY + scale.y(5), DATE_DAY_OF_WEEK_FONT, dayOfWeekText, centerV);
 
-        var dayOfMonthFont = _dayOfMonthFont as FontResource;
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dateX, y, dayOfMonthFont, dayOfMonthText, Graphics.TEXT_JUSTIFY_CENTER);
-        y += dc.getFontHeight(dayOfMonthFont) + lineGap;
+        dc.drawText(dateX + DATE_DAY_OF_MONTH_X_NUDGE, dayOfMonthY, dayOfMonthFont, dayOfMonthText, centerV);
 
         dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dateX, y, DATE_MONTH_FONT, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(dateX, monthY, DATE_MONTH_FONT, monthLine, centerV);
     }
 
     // Latest heart rate sample, or null if the device/sim has none available.
