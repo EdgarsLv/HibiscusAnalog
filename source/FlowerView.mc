@@ -105,7 +105,7 @@ class FlowerView extends WatchUi.WatchFace {
     function onLayout(dc as Dc) as Void {
         setLayout(Rez.Layouts.WatchFace(dc));
         _scale = new UiScale(dc);
-        _iconFont = WatchUi.loadResource(Rez.Fonts.IconsNormal) as FontResource;
+        _iconFont = WatchUi.loadResource(Rez.Fonts.IconsFont) as FontResource;
         _valueFont = WatchUi.loadResource(Rez.Fonts.ValueFont) as FontResource;
         _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
     }

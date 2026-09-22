@@ -2,7 +2,7 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
 >
-  <font id="IconsNormal" filename="icons.fnt" antialias="true" />
+  <font id="IconsFont" filename="icons.fnt" antialias="true" />
   <font id="ValueFont" filename="Bahnschrift32.fnt" antialias="true" />
   <font id="DateDayOfMonthFont" filename="ArialBlack67.fnt" antialias="true" />
 </fonts>
