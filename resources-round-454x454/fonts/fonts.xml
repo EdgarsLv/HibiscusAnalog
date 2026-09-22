@@ -3,4 +3,6 @@
   xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
 >
   <font id="DateDayOfMonthFont" filename="ArialBlack72.fnt" antialias="true" />
+  <font id="ValueFont" filename="Bahnschrift32.fnt" antialias="true" />
+  <font id="IconsFont" filename="icons.fnt" antialias="true" />
 </fonts>
