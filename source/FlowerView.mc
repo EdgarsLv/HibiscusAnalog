@@ -12,11 +12,10 @@ import Toybox.WatchUi;
 class FlowerView extends WatchUi.WatchFace {
 
     private var _scale as UiScale?;
-    private var _iconFont as FontResource?;
     private var _valueFont as FontResource?;
     private var _dayOfMonthFont as FontResource?;
-    // SVG icon bitmaps, tried as an alternative to the icon font glyphs —
-    // currently only registered at the base resolution (see drawables.xml).
+    // SVG icon bitmaps for the metric rings (one variant per device
+    // resolution — see resources-round-*/drawables/).
     private var _iconHeartBitmap as BitmapResource?;
     private var _iconStepsBitmap as BitmapResource?;
     private var _iconCaloriesBitmap as BitmapResource?;
@@ -63,7 +62,7 @@ class FlowerView extends WatchUi.WatchFace {
     // Each metric (heart rate / steps / calories) is one static split ring —
     // a light gray base circle, with the right half colored accent (red) and
     // the left half dark (this side sits on the background artwork's white
-    // half) — with the icon glyph and the metric's value stacked inside it
+    // half) — with the icon bitmap and the metric's value stacked inside it
     // (icon above center, value below).
     private const RING_X_OFFSET = 120; // px, horizontal offset from center
     private const RING_Y_OFFSET = -85; // px, vertical offset from center (heart rate)
@@ -75,17 +74,6 @@ class FlowerView extends WatchUi.WatchFace {
     private const RING_BOTTOM_GAP_DEGREES = 30; // degrees each side stops short of the bottom (270)
     private const RING_ICON_Y_OFFSET = -14; // px, icon center, relative to the ring's own center
     private const RING_VALUE_Y_OFFSET = -5; // px, value text top, relative to the ring's own center
-    // Glyph char ids in resources/fonts/icons.fnt. Each glyph's ink isn't
-    // always centered within its advance box (asymmetric xoffset baked into
-    // the font export), so TEXT_JUSTIFY_CENTER alone can draw it visibly
-    // off-center — RING_ICON_*_NUDGE is a per-glyph pixel correction, computed
-    // as (xadvance/2 - xoffset - width/2) from that glyph's .fnt entry.
-    private const RING_ICON_HEART = "3"; // char id 51
-    private const RING_ICON_HEART_NUDGE = 0.0;
-    private const RING_ICON_STEPS = "0"; // char id 48 (footprints)
-    private const RING_ICON_STEPS_NUDGE = -1.0;
-    private const RING_ICON_CALORIES = "6"; // char id 54 (flame)
-    private const RING_ICON_CALORIES_NUDGE = -2.5;
     // ---- Layout: date ----
     // Three stacked lines: day-of-week, then the day-of-month number (much
     // bigger, accent-colored), then the month. The day-of-month font is a
@@ -110,7 +98,6 @@ class FlowerView extends WatchUi.WatchFace {
     function onLayout(dc as Dc) as Void {
         setLayout(Rez.Layouts.WatchFace(dc));
         _scale = new UiScale(dc);
-        _iconFont = WatchUi.loadResource(Rez.Fonts.IconsFont) as FontResource;
         _valueFont = WatchUi.loadResource(Rez.Fonts.ValueFont) as FontResource;
         _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
         _iconHeartBitmap = WatchUi.loadResource(Rez.Drawables.IconHeart) as BitmapResource;

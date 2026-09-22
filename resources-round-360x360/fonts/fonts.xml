@@ -4,5 +4,4 @@
 >
   <font id="DateDayOfMonthFont" filename="ArialBlack64.fnt" antialias="true" />
   <font id="ValueFont" filename="Bahnschrift28.fnt" antialias="true" />
-  <font id="IconsFont" filename="icons-small.fnt" antialias="true" />
 </fonts>
