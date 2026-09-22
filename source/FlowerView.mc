@@ -13,6 +13,8 @@ class FlowerView extends WatchUi.WatchFace {
 
     private var _scale as UiScale?;
     private var _iconFont as FontResource?;
+    private var _valueFont as FontResource?;
+    private var _dayOfMonthFont as FontResource?;
 
     // ---- Colors ----
     private const COLOR_DARK = Graphics.COLOR_BLACK;
@@ -86,7 +88,7 @@ class FlowerView extends WatchUi.WatchFace {
     private const DATE_Y_OFFSET = -60; // px, vertical offset from center for the day-of-week line
     private const DATE_LINE_GAP = -15; // px, extra gap between lines beyond each font's own height
     private const DATE_DAY_OF_WEEK_FONT = Graphics.FONT_XTINY;
-    private const DATE_DAY_OF_MONTH_FONT = Graphics.FONT_NUMBER_MILD;
+    // Day-of-month uses the custom _dayOfMonthFont (DateDayOfMonthFont), loaded in onLayout().
     private const DATE_MONTH_FONT = Graphics.FONT_XTINY;
 
     function initialize() {
@@ -98,6 +100,8 @@ class FlowerView extends WatchUi.WatchFace {
         setLayout(Rez.Layouts.WatchFace(dc));
         _scale = new UiScale(dc);
         _iconFont = WatchUi.loadResource(Rez.Fonts.IconsNormal) as FontResource;
+        _valueFont = WatchUi.loadResource(Rez.Fonts.ArialBlack32) as FontResource;
+        _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
     }
 
     // Called when this View is brought to the foreground. Restore
@@ -267,7 +271,7 @@ class FlowerView extends WatchUi.WatchFace {
         dc.drawText(ringX + iconXNudge, ringY + scale.y(RING_ICON_Y_OFFSET), _iconFont as FontResource, icon, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), Graphics.FONT_XTINY, value, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, value, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // Three-line date: day-of-week, then the day-of-month number (much
@@ -286,9 +290,10 @@ class FlowerView extends WatchUi.WatchFace {
         dc.drawText(dateX, y, DATE_DAY_OF_WEEK_FONT, dayOfWeekText, Graphics.TEXT_JUSTIFY_CENTER);
         y += dc.getFontHeight(DATE_DAY_OF_WEEK_FONT) + lineGap;
 
+        var dayOfMonthFont = _dayOfMonthFont as FontResource;
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dateX, y, DATE_DAY_OF_MONTH_FONT, dayOfMonthText, Graphics.TEXT_JUSTIFY_CENTER);
-        y += dc.getFontHeight(DATE_DAY_OF_MONTH_FONT) + lineGap;
+        dc.drawText(dateX, y, dayOfMonthFont, dayOfMonthText, Graphics.TEXT_JUSTIFY_CENTER);
+        y += dc.getFontHeight(dayOfMonthFont) + lineGap;
 
         dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dateX, y, DATE_MONTH_FONT, monthLine, Graphics.TEXT_JUSTIFY_CENTER);
