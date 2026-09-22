@@ -27,7 +27,7 @@ class FlowerView extends WatchUi.WatchFace {
     private const THEME_COLOR_RED = Graphics.COLOR_RED;
     private const THEME_COLOR_ORANGE = Graphics.COLOR_ORANGE;
     private const THEME_COLOR_GREEN = Graphics.COLOR_GREEN;
-    private const THEME_COLOR_BLUE = Graphics.COLOR_BLUE;
+    private const THEME_COLOR_BLUE = 0x1370FA;
     private var COLOR_ACCENT as Number = THEME_COLOR_RED;
 
     // ---- Layout: hour/minute hands ----
@@ -277,7 +277,7 @@ class FlowerView extends WatchUi.WatchFace {
         dc.drawText(ringX + iconXNudge, ringY + scale.y(RING_ICON_Y_OFFSET), _iconFont as FontResource, icon, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, value, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, value + 2387, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // Three-line date: day-of-week, then the day-of-month number (much
