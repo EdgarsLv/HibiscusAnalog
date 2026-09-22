@@ -15,6 +15,11 @@ class FlowerView extends WatchUi.WatchFace {
     private var _iconFont as FontResource?;
     private var _valueFont as FontResource?;
     private var _dayOfMonthFont as FontResource?;
+    // SVG icon bitmaps, tried as an alternative to the icon font glyphs —
+    // currently only registered at the base resolution (see drawables.xml).
+    private var _iconHeartBitmap as BitmapResource?;
+    private var _iconStepsBitmap as BitmapResource?;
+    private var _iconCaloriesBitmap as BitmapResource?;
 
     // ---- Colors ----
     private const COLOR_DARK = Graphics.COLOR_BLACK;
@@ -108,6 +113,9 @@ class FlowerView extends WatchUi.WatchFace {
         _iconFont = WatchUi.loadResource(Rez.Fonts.IconsFont) as FontResource;
         _valueFont = WatchUi.loadResource(Rez.Fonts.ValueFont) as FontResource;
         _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
+        _iconHeartBitmap = WatchUi.loadResource(Rez.Drawables.IconHeart) as BitmapResource;
+        _iconStepsBitmap = WatchUi.loadResource(Rez.Drawables.IconSteps) as BitmapResource;
+        _iconCaloriesBitmap = WatchUi.loadResource(Rez.Drawables.IconCalories) as BitmapResource;
     }
 
     // Called when this View is brought to the foreground. Restore
@@ -179,9 +187,9 @@ class FlowerView extends WatchUi.WatchFace {
             var stepsValue = activityInfo.steps != null ? activityInfo.steps.toString() : "--";
             var caloriesValue = activityInfo.calories != null ? activityInfo.calories.toString() : "--";
 
-            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, caloriesValue, RING_ICON_CALORIES, COLOR_DARK, RING_ICON_CALORIES_NUDGE);
-            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, stepsValue, RING_ICON_STEPS, COLOR_DARK, RING_ICON_STEPS_NUDGE);
-            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, heartRateValue, RING_ICON_HEART, COLOR_DARK, RING_ICON_HEART_NUDGE);
+            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, caloriesValue, _iconCaloriesBitmap as BitmapResource, COLOR_DARK);
+            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, stepsValue, _iconStepsBitmap as BitmapResource, COLOR_DARK);
+            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, heartRateValue, _iconHeartBitmap as BitmapResource, COLOR_DARK);
         }
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
@@ -252,9 +260,9 @@ class FlowerView extends WatchUi.WatchFace {
 
     // One metric: static split-ring (light gray base circle, red on the right
     // half, dark on the left half, both top to almost-bottom) with the icon
-    // glyph and the metric's value stacked inside it (icon above center,
+    // bitmap and the metric's value stacked inside it (icon above center,
     // value in xtiny font below).
-    private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, yOffset as Number, value as String, icon as String, iconColor as Number, iconXNudge as Float) as Void {
+    private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, yOffset as Number, value as String, iconBitmap as BitmapResource, iconColor as Number) as Void {
         var ringX = centerX + scale.x(RING_X_OFFSET);
         var ringY = centerY + scale.y(yOffset);
         var radius = scale.x(RING_RADIUS);
@@ -273,11 +281,16 @@ class FlowerView extends WatchUi.WatchFace {
         dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, leftEnd, RING_TOP_DEGREES);
 
-        dc.setColor(iconColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX + iconXNudge, ringY + scale.y(RING_ICON_Y_OFFSET), _iconFont as FontResource, icon, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        var iconCenterY = ringY + scale.y(RING_ICON_Y_OFFSET);
+        dc.drawBitmap2(
+            ringX - iconBitmap.getWidth() / 2,
+            iconCenterY - iconBitmap.getHeight() / 2,
+            iconBitmap,
+            { :tintColor => iconColor }
+        );
 
         dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, value + 2387, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, value, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // Three-line date: day-of-week, then the day-of-month number (much
