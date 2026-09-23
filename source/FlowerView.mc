@@ -73,7 +73,7 @@ class FlowerView extends WatchUi.WatchFace {
     private const RING_TOP_DEGREES = 90; // math degrees, CCW from 3 o'clock
     private const RING_BOTTOM_GAP_DEGREES = 30; // degrees each side stops short of the bottom (270)
     private const RING_ICON_Y_OFFSET = -14; // px, icon center, relative to the ring's own center
-    private const RING_VALUE_Y_OFFSET = -5; // px, value text top, relative to the ring's own center
+    private const RING_VALUE_Y_OFFSET = -7; // px, value text top, relative to the ring's own center
     // ---- Layout: date ----
     // Three stacked lines: day-of-week, then the day-of-month number (much
     // bigger, accent-colored), then the month. The day-of-month font is a
@@ -164,7 +164,10 @@ class FlowerView extends WatchUi.WatchFace {
         var scale = _scale as UiScale;
 
         drawHourTicks(dc, centerX, centerY, clockRadius, scale);
-        drawDate(dc, centerX, centerY, scale);
+
+        if (Application.Properties.getValue("ShowDate")) {
+            drawDate(dc, centerX, centerY, scale);
+        }
 
         if (Application.Properties.getValue("ShowMetrics")) {
             var activityInfo = ActivityMonitor.getInfo();
@@ -303,8 +306,8 @@ class FlowerView extends WatchUi.WatchFace {
 
         var centerV = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
-        dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dateX, dayOfWeekY + scale.y(5), DATE_DAY_OF_WEEK_FONT, dayOfWeekText, centerV);
+        dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(dateX, dayOfWeekY + scale.y(6), DATE_DAY_OF_WEEK_FONT, dayOfWeekText, centerV);
 
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dateX + DATE_DAY_OF_MONTH_X_NUDGE, dayOfMonthY, dayOfMonthFont, dayOfMonthText, centerV);

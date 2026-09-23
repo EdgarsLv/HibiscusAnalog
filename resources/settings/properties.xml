@@ -3,5 +3,6 @@
   xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
 >
   <property id="ShowMetrics" type="boolean">true</property>
+  <property id="ShowDate" type="boolean">true</property>
   <property id="Theme" type="number">0</property>
 </properties>

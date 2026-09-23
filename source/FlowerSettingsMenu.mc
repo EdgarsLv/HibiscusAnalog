@@ -19,6 +19,14 @@ class FlowerSettingsMenu extends WatchUi.Menu2 {
             {}
         ));
 
+        addItem(new WatchUi.ToggleMenuItem(
+            Rez.Strings.ShowDateTitle,
+            null,
+            :showDate,
+            Application.Properties.getValue("ShowDate") as Boolean,
+            {}
+        ));
+
         var theme = Application.Properties.getValue("Theme") as Number;
         var themeIndex = THEME_VALUES.indexOf(theme);
         var themeName = themeIndex >= 0 ? THEME_NAMES[themeIndex] : THEME_NAMES[0];
@@ -43,6 +51,10 @@ class FlowerSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         if (item.getId() == :showMetrics) {
             var toggleItem = item as WatchUi.ToggleMenuItem;
             Application.Properties.setValue("ShowMetrics", toggleItem.isEnabled());
+            WatchUi.requestUpdate();
+        } else if (item.getId() == :showDate) {
+            var toggleItem = item as WatchUi.ToggleMenuItem;
+            Application.Properties.setValue("ShowDate", toggleItem.isEnabled());
             WatchUi.requestUpdate();
         } else if (item.getId() == :theme) {
             WatchUi.pushView(
