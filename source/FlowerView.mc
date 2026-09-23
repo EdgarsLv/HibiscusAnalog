@@ -313,26 +313,26 @@ class FlowerView extends WatchUi.WatchFace {
     private function metricValueText(metricId as Number) as String {
         if (metricId == METRIC_HEART_RATE) {
             var heartRate = currentHeartRate();
-            return heartRate != null ? heartRate.toString() : "--";
+            return heartRate != null ? heartRate.format("%d") : "--";
         } else if (metricId == METRIC_STEPS) {
             var steps = ActivityMonitor.getInfo().steps;
-            return steps != null ? steps.toString() : "--";
+            return steps != null ? steps.format("%d") : "--";
         } else if (metricId == METRIC_CALORIES) {
             var calories = ActivityMonitor.getInfo().calories;
-            return calories != null ? calories.toString() : "--";
+            return calories != null ? calories.format("%d") : "--";
         } else if (metricId == METRIC_ALTITUDE) {
             return altitudeText();
         } else if (metricId == METRIC_DISTANCE) {
             return distanceText();
         } else if (metricId == METRIC_FLOORS) {
             var floors = ActivityMonitor.getInfo().floorsClimbed;
-            return floors != null ? floors.toString() : "--";
+            return floors != null ? floors.format("%d") : "--";
         } else if (metricId == METRIC_NOTIFICATIONS) {
             var count = System.getDeviceSettings().notificationCount;
-            return count != null ? count.toString() : "--";
+            return count != null ? count.format("%d") : "--";
         } else if (metricId == METRIC_ACTIVE_MINUTES) {
             var activeMinutes = ActivityMonitor.getInfo().activeMinutesDay;
-            return activeMinutes != null ? activeMinutes.total.toString() : "--";
+            return activeMinutes != null ? activeMinutes.total.format("%d") : "--";
         } else if (metricId == METRIC_STRESS) {
             return stressText();
         } else if (metricId == METRIC_BATTERY) {

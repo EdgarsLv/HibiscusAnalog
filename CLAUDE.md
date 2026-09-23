@@ -9,6 +9,7 @@ real time to figure out.
 ## What this project is
 
 A round watch face (`type="watchface"` in `manifest.xml`) with:
+
 - Custom fonts (time, date) and custom SVG icons, all recolored at runtime
 - 3 user-configurable "complication" circles (steps/distance/heart rate/etc.),
   each with its own icon and a shiny ring overlay
@@ -57,8 +58,8 @@ start.**
 
 ### Finding real device IDs, resolutions, and capabilities
 
-Don't guess device IDs or resolutions from marketing names — the *installed
-Connect IQ SDK* caches exact per-device metadata locally, and it's far more
+Don't guess device IDs or resolutions from marketing names — the _installed
+Connect IQ SDK_ caches exact per-device metadata locally, and it's far more
 reliable than scraping developer.garmin.com (many pages there render via JS
 and return an empty shell to plain fetches):
 
@@ -68,6 +69,7 @@ and return an empty shell to plain fetches):
 ```
 
 `compiler.json` per device has the exact fields you need:
+
 - `deviceId` — the literal string to put in `<iq:product id="...">`
 - `resolution.width` / `resolution.height`
 - `deviceFamily` — e.g. `"round-416x416"` — this is the exact string used for
@@ -119,6 +121,31 @@ this project:
   `"default"` on any device whose `compiler.json` lacks an `imageFormats`
   list (e.g. `instinct3amoled50mm`) — same underlying lesson: a feature that
   works fine on your primary test device can be quietly unavailable elsewhere.
+  - `ActivityMonitor.Info` fields are not a fixed set present on every device —
+    `floorsClimbed` in particular (needs a barometric altimeter) is **entirely
+    absent** from the compiled API on some watches (e.g. `vivoactive6`), not
+    just `null`. Accessing it directly crashes with `Could not find symbol
+'floorsClimbed'` — a `!= null` check does not catch this, because the
+    symbol itself doesn't exist to read. The fix is a capability check before
+    the access: `if (info has :floorsClimbed) { ... }`. This applies to any
+    optional `Info` field, not just this one — check with `has`, not just
+    null, for every field a user can pick via a settings menu, since you can't
+    know in advance which of your target devices lack which sensor.
+
+**If you let users pick which stat drives a complication/data field**, guard
+this in two places, not one:
+
+1. Where you _render_ the value — `has`-check as above, falling back to a
+   value you know is universal (this project falls back to whatever slot 0
+   represents) rather than showing a permanent placeholder.
+2. Where you _populate the picker_ — filter the same `has` check into the
+   list of choices you offer, so an unsupported field is never selectable in
+   the first place. Guarding only the render path still lets a user actively
+   choose something broken and wonder why it's stuck at a placeholder value
+   forever; guarding only the picker still leaves a stored _default_ value
+   that could reference something a given device doesn't support. Both
+   checks should call the same shared function so they can't drift out of
+   sync with each other.
 
 ### Permissions actually needed
 
@@ -128,7 +155,7 @@ this project:
   calories/intensity minutes) and `Weather.getCurrentConditions()` require no
   manifest permission at all.
 - `Toybox.Complications` (the older, `Since: API Level 4.2.0` subscription
-  API for pulling complication *data*, distinct from the on-device *picker*
+  API for pulling complication _data_, distinct from the on-device _picker_
   UI above) needs a `ComplicationSubscriber` permission — but this project
   doesn't use that API. Complication data is read directly from
   `ActivityMonitor`/`SensorHistory`/`Weather` instead, which is simpler and
@@ -150,15 +177,15 @@ qualifiers cannot combine with family qualifiers in the same folder name.
 More specific always wins (device > sized-family > bare shape).
 
 This project has one override folder, `resources-round-466x466/`, containing
-`drawables/` and `images/` subfolders that redeclare the *same resource ids*
+`drawables/` and `images/` subfolders that redeclare the _same resource ids_
 (`BackgroundImage`, `LeoBackgroundImage`) pointing at larger source images —
 so `Rez.Drawables.BackgroundImage` resolves to the right file automatically
 per device, with zero code branching.
 
-**Important limitation**: this only swaps *which file* a resource id points
+**Important limitation**: this only swaps _which file_ a resource id points
 to — it does not, on its own, make bitmap icons/fonts resize with the screen.
 Custom fonts and small icon bitmaps in this project are fixed-pixel assets;
-only their *positions* scale via `UiScale` (see below), not their pixel size.
+only their _positions_ scale via `UiScale` (see below), not their pixel size.
 On a device far from the 416 reference resolution, icons/text will be
 proportionally a bit small or large. To fully fix that you'd need
 per-resolution-tier variants of those assets too (same qualifier-folder
@@ -249,7 +276,7 @@ parent item's sub-label.** When the parent menu shows the current value as a
 `MenuItem`'s sub-label (e.g. a "Theme" row reading "Red") and selecting it
 pushes a second `Menu2` (the actual `AquariusValueMenu` picker) via
 `WatchUi.pushView()`, picking a new value there and calling
-`WatchUi.popView()` returns to the *same, already-constructed* parent
+`WatchUi.popView()` returns to the _same, already-constructed_ parent
 `MenuItem` instance — its sub-label was set once back in the parent menu's
 `initialize()` and is never re-evaluated on return. The property itself is
 written correctly (reopening the picker shows the right one selected), but
@@ -273,16 +300,16 @@ of both `AquariusView.getComplicationText()`/`getComplicationIcon()` and
 `AquariusSettingsMenu.mc` (keep these two comments in sync manually — there's
 no shared enum in Monkey C worth the ceremony here):
 
-| Value | Field | Source |
-|---|---|---|
-| 0 | Steps | `ActivityMonitor.Info.steps` |
-| 1 | Distance | `ActivityMonitor.Info.distance` (cm → km) |
-| 2 | Floors Climbed | `ActivityMonitor.Info.floorsClimbed` |
-| 3 | Calories | `ActivityMonitor.Info.calories` |
-| 4 | Heart Rate | `SensorHistory.getHeartRateHistory({}).next().data` |
-| 5 | Body Battery | `SensorHistory.getBodyBatteryHistory({}).next().data` |
-| 6 | Intensity Min (Day) | `ActivityMonitor.Info.activeMinutesDay.total` |
-| 7 | Intensity Min (Week) | `ActivityMonitor.Info.activeMinutesWeek.total` |
+| Value | Field                | Source                                                |
+| ----- | -------------------- | ----------------------------------------------------- |
+| 0     | Steps                | `ActivityMonitor.Info.steps`                          |
+| 1     | Distance             | `ActivityMonitor.Info.distance` (cm → km)             |
+| 2     | Floors Climbed       | `ActivityMonitor.Info.floorsClimbed`                  |
+| 3     | Calories             | `ActivityMonitor.Info.calories`                       |
+| 4     | Heart Rate           | `SensorHistory.getHeartRateHistory({}).next().data`   |
+| 5     | Body Battery         | `SensorHistory.getBodyBatteryHistory({}).next().data` |
+| 6     | Intensity Min (Day)  | `ActivityMonitor.Info.activeMinutesDay.total`         |
+| 7     | Intensity Min (Week) | `ActivityMonitor.Info.activeMinutesWeek.total`        |
 
 Note `activeMinutesDay` and `activeMinutesWeek` are separate fields (both
 `ActivityMonitor.ActiveMinutes`, with `.total`/`.moderate`/`.vigorous`) — easy
@@ -302,7 +329,7 @@ atlas `.png`, produced by the free **BMFont** tool (Windows, AngelCode). This
 project has 4 such fonts:
 
 - `bodoni_small.fnt` / `bodoni_large.fnt` — date and time
-- `latin_wide.fnt` — a *genuinely wide* display face for time (chosen over
+- `latin_wide.fnt` — a _genuinely wide_ display face for time (chosen over
   artificially stretching a normal font — see the horizontal-scaling note below)
 - `weather-icons-24.fnt` — an icon font (each letter A-I/a-h renders a distinct
   weather pictogram instead of a letter)
@@ -316,7 +343,7 @@ expected (`dc.drawText(...)`, or `someTextDrawable.setFont(...)`).
 it's closer to the font's em-square. There's no reliable formula; the actual
 way to hit a target pixel size is empirical: export, then read the `.fnt`
 file's `char id=... height=NN` for a representative glyph (a digit works
-well) — that's the *true* rendered pixel height — and adjust Size up/down and
+well) — that's the _true_ rendered pixel height — and adjust Size up/down and
 re-export until it matches. Only export the glyphs you actually need (e.g.
 digits + `:` + space for a clock; A-Z + digits + space for a date string) to
 keep the atlas small.
@@ -330,7 +357,7 @@ this project's exported line-heights, not universal constants):
 own table in its `compiler.json`/device-reference page — don't assume these
 numbers hold elsewhere): `FONT_XTINY`=32px, `FONT_TINY`=43px, `FONT_SMALL`=49px,
 `FONT_MEDIUM`=58px, `FONT_LARGE`=67px, `FONT_NUMBER_MILD`=82px,
-`FONT_NUMBER_MEDIUM`=105px, `FONT_NUMBER_HOT`=154px. These are *line heights*,
+`FONT_NUMBER_MEDIUM`=105px, `FONT_NUMBER_HOT`=154px. These are _line heights_,
 not glyph heights — actual digit height is usually ~65-75% of the number
 shown. `FONT_XTINY` is the smallest built-in font; there is nothing smaller
 without a custom font.
@@ -345,9 +372,9 @@ instead specifically because they work on every device, not just newer ones.
 
 **Horizontal-only scaling / stretching text**: there's no built-in way to
 stretch just one axis of rendered text. BMFont's `stretchH` field is
-misleadingly named — it scales the font *vertically* at export, not
+misleadingly named — it scales the font _vertically_ at export, not
 horizontally. Real options, in order of preference: (1) find/export a
-genuinely condensed or wide *variant* typeface (what this project did —
+genuinely condensed or wide _variant_ typeface (what this project did —
 `latin_wide.fnt` — looks better than a mathematically stretched regular
 weight, since stroke widths stay optically correct); (2) render to an
 offscreen `BufferedBitmap` and draw it back via `drawBitmap2` with a
@@ -378,7 +405,7 @@ circle/theme). Two gotchas:
    There's no code-side guard for this; it can only be confirmed by building
    for that specific device and checking for the compiler warning
    (`Packing format 'X' is not supported by device 'Y'. The default format
-   will be used.`) or visually inspecting the result.
+will be used.`) or visually inspecting the result.
 
 `tintColor` recolors based on the source image's luminance/alpha, so a single
 grayscale asset with baked-in shading (a "shiny" highlight/shadow gradient, for
@@ -394,7 +421,7 @@ a **~6-8× size reduction** (e.g. 322.8 KB → 46.6 KB) with no visible quality
 loss for a full-bleed photographic background. This matters a lot once you're
 planning multiple theme variants: all target devices here cap installed app
 size at **10 MB** (`simulator.json` → `appStorageCapacity`), and each device
-only bundles the resolution variant matching *it* (via the qualifier-folder
+only bundles the resolution variant matching _it_ (via the qualifier-folder
 system above) — so the real budget per device is `(number of themes) ×
 (one background's compressed size)`, not every theme × every resolution.
 
@@ -420,6 +447,7 @@ background (not real transparency), you need to build an actual alpha
 channel, not just color-key out near-black pixels — the ring's own shadowed
 regions are also near-black, so naive thresholding would punch holes in the
 ring itself. The approach that worked:
+
 1. Detect the ring's center and inner/outer radius empirically, by scanning a
    center row/column of the source image for luminance transitions (the
    background and the inner "hole" are both flat black, but reliably
@@ -434,7 +462,7 @@ ring itself. The approach that worked:
    932 KB → 30 KB, since it only ever renders at ~100-160px).
 
 If a foreground overlay needs to sit on top of a variable background and show
-through to it, restore a plain solid-color backdrop *underneath* the
+through to it, restore a plain solid-color backdrop _underneath_ the
 foreground content (icon/text) via `dc.fillCircle`/similar, drawn before the
 foreground and before the transparent-holed overlay — otherwise legibility
 depends on whatever happens to be behind it that frame.
@@ -472,7 +500,7 @@ simultaneously, each keyed off the same value in its own place:
 
 1. **Background image** — `AquariusBackground.draw()` re-checks the `Theme`
    property every draw call, but only calls `Application.loadResource()` when
-   the value actually *changed* since last time (compares against a cached
+   the value actually _changed_ since last time (compares against a cached
    `_loadedTheme` field first) — loading a bitmap resource is not free, and
    you don't want to do it every single frame when the theme is static 99.9%
    of the time.
@@ -480,7 +508,7 @@ simultaneously, each keyed off the same value in its own place:
    (`if theme == 1: return LEO_COLOR; return AQUARIUS_COLOR`).
 3. **Which physical file a background resource id points to** — handled at
    the resource level per-device-resolution (qualifier folders), completely
-   orthogonal to the *theme* switch above; a given theme's background still
+   orthogonal to the _theme_ switch above; a given theme's background still
    needs a per-resolution variant if you support multiple screen sizes.
 
 Adding a new theme = one new background image (converted to JPEG, one variant
@@ -499,7 +527,7 @@ the two lookup functions above. Nothing else in the drawing code changes.
    scale into `layout.xml`.
 4. Centralize every color and every layout offset as named constants at the
    top of the view class, grouped under `// ---- Colors ----` / `// ----
-   Layout ----` comments — this was a specific, explicit ask partway through
+Layout ----` comments — this was a specific, explicit ask partway through
    this project and made every subsequent tweak trivial.
 5. For any bitmap you'll want to recolor at runtime, add
    `packingFormat="png"` up front and expect to hit the palette exception
@@ -531,7 +559,7 @@ real debugging time and are worth avoiding proactively:
   variables: `$w = $width * $scale; New-Object System.Drawing.Bitmap $w, $h`
   (also prefer the comma-argument form over parens for `New-Object` generally).
 - **Windows filesystem paths are case-insensitive.** Two output files named
-  e.g. `glyph_A.png` and `glyph_a.png` are *the same file* — the second write
+  e.g. `glyph_A.png` and `glyph_a.png` are _the same file_ — the second write
   silently overwrites the first, and reading either path returns whatever was
   written last. When batch-exporting many small assets by a label that might
   differ only by case (letters, in this case literal BMFont character codes),
@@ -547,7 +575,8 @@ real debugging time and are worth avoiding proactively:
 ## Where to verify anything above that seems stale
 
 This file reflects the state of Connect IQ tooling/docs as explored during
-this project. Before relying on a specific claim above for a *new* decision:
+this project. Before relying on a specific claim above for a _new_ decision:
+
 - Re-check `compiler.json`/`simulator.json` for the actual current device set
   (a locally-cached SDK can be out of date).
 - Re-check a class's own API doc page for "Since" + "Compatible Devices"

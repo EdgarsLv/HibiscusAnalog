@@ -5,7 +5,7 @@
   <property id="ShowMetrics" type="boolean">true</property>
   <property id="ShowDate" type="boolean">true</property>
   <property id="Theme" type="number">0</property>
-  <property id="Ring1Metric" type="number">8</property>
-  <property id="Ring2Metric" type="number">7</property>
-  <property id="Ring3Metric" type="number">9</property>
+  <property id="Ring1Metric" type="number">2</property>
+  <property id="Ring2Metric" type="number">1</property>
+  <property id="Ring3Metric" type="number">0</property>
 </properties>
