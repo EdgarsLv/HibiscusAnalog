@@ -14,11 +14,24 @@ class FlowerView extends WatchUi.WatchFace {
     private var _scale as UiScale?;
     private var _valueFont as FontResource?;
     private var _dayOfMonthFont as FontResource?;
-    // SVG icon bitmaps for the metric rings (one variant per device
-    // resolution — see resources-round-*/drawables/).
-    private var _iconHeartBitmap as BitmapResource?;
-    private var _iconStepsBitmap as BitmapResource?;
-    private var _iconCaloriesBitmap as BitmapResource?;
+    // SVG icon bitmaps for the metric rings, indexed by METRIC_* id (one
+    // variant per device resolution — currently only registered at 416, see
+    // resources/drawables/drawables.xml).
+    private var _metricIcons as Array<BitmapResource>?;
+
+    // Metric ids for the Ring1Metric/Ring2Metric/Ring3Metric properties and
+    // FlowerSettingsMenu.mc's per-ring picker (METRIC_NAMES/METRIC_VALUES
+    // there — keep both lists in sync). Index into _metricIcons too.
+    private const METRIC_HEART_RATE = 0; // SensorHistory.getHeartRateHistory()
+    private const METRIC_STEPS = 1; // ActivityMonitor.Info.steps
+    private const METRIC_CALORIES = 2; // ActivityMonitor.Info.calories
+    private const METRIC_ALTITUDE = 3; // SensorHistory.getElevationHistory()
+    private const METRIC_DISTANCE = 4; // ActivityMonitor.Info.distance (cm -> km/mi)
+    private const METRIC_FLOORS = 5; // ActivityMonitor.Info.floorsClimbed
+    private const METRIC_NOTIFICATIONS = 6; // System.getDeviceSettings().notificationCount
+    private const METRIC_ACTIVE_MINUTES = 7; // ActivityMonitor.Info.activeMinutesDay.total
+    private const METRIC_STRESS = 8; // SensorHistory.getStressHistory()
+    private const METRIC_BATTERY = 9; // System.getSystemStats().battery (watch battery, not body battery)
 
     // ---- Colors ----
     private const COLOR_DARK = Graphics.COLOR_BLACK;
@@ -100,9 +113,20 @@ class FlowerView extends WatchUi.WatchFace {
         _scale = new UiScale(dc);
         _valueFont = WatchUi.loadResource(Rez.Fonts.ValueFont) as FontResource;
         _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
-        _iconHeartBitmap = WatchUi.loadResource(Rez.Drawables.IconHeart) as BitmapResource;
-        _iconStepsBitmap = WatchUi.loadResource(Rez.Drawables.IconSteps) as BitmapResource;
-        _iconCaloriesBitmap = WatchUi.loadResource(Rez.Drawables.IconCalories) as BitmapResource;
+
+        // Indexed by METRIC_* id — keep this order in sync with the constants above.
+        _metricIcons = [
+            WatchUi.loadResource(Rez.Drawables.IconHeart) as BitmapResource,
+            WatchUi.loadResource(Rez.Drawables.IconSteps) as BitmapResource,
+            WatchUi.loadResource(Rez.Drawables.IconCalories) as BitmapResource,
+            WatchUi.loadResource(Rez.Drawables.IconAltitude) as BitmapResource,
+            WatchUi.loadResource(Rez.Drawables.IconDistance) as BitmapResource,
+            WatchUi.loadResource(Rez.Drawables.IconFloors) as BitmapResource,
+            WatchUi.loadResource(Rez.Drawables.IconNotifications) as BitmapResource,
+            WatchUi.loadResource(Rez.Drawables.IconActiveMinutes) as BitmapResource,
+            WatchUi.loadResource(Rez.Drawables.IconStress) as BitmapResource,
+            WatchUi.loadResource(Rez.Drawables.IconBattery) as BitmapResource,
+        ];
     }
 
     // Called when this View is brought to the foreground. Restore
@@ -170,16 +194,13 @@ class FlowerView extends WatchUi.WatchFace {
         }
 
         if (Application.Properties.getValue("ShowMetrics")) {
-            var activityInfo = ActivityMonitor.getInfo();
-            var heartRate = currentHeartRate();
+            var ring1Metric = Application.Properties.getValue("Ring1Metric") as Number;
+            var ring2Metric = Application.Properties.getValue("Ring2Metric") as Number;
+            var ring3Metric = Application.Properties.getValue("Ring3Metric") as Number;
 
-            var heartRateValue = heartRate != null ? heartRate.toString() : "--";
-            var stepsValue = activityInfo.steps != null ? activityInfo.steps.toString() : "--";
-            var caloriesValue = activityInfo.calories != null ? activityInfo.calories.toString() : "--";
-
-            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, caloriesValue, _iconCaloriesBitmap as BitmapResource, COLOR_DARK);
-            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, stepsValue, _iconStepsBitmap as BitmapResource, COLOR_DARK);
-            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, heartRateValue, _iconHeartBitmap as BitmapResource, COLOR_DARK);
+            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, ring1Metric);
+            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, ring2Metric);
+            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, ring3Metric);
         }
 
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
@@ -249,10 +270,11 @@ class FlowerView extends WatchUi.WatchFace {
     }
 
     // One metric: static split-ring (light gray base circle, red on the right
-    // half, dark on the left half, both top to almost-bottom) with the icon
-    // bitmap and the metric's value stacked inside it (icon above center,
-    // value in xtiny font below).
-    private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, yOffset as Number, value as String, iconBitmap as BitmapResource, iconColor as Number) as Void {
+    // half, dark on the left half, both top to almost-bottom) with the
+    // metric's icon and value stacked inside it (icon above center, value in
+    // xtiny font below). `metricId` selects both the data source and icon —
+    // see the METRIC_* constants.
+    private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, yOffset as Number, metricId as Number) as Void {
         var ringX = centerX + scale.x(RING_X_OFFSET);
         var ringY = centerY + scale.y(yOffset);
         var radius = scale.x(RING_RADIUS);
@@ -271,16 +293,94 @@ class FlowerView extends WatchUi.WatchFace {
         dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, leftEnd, RING_TOP_DEGREES);
 
+        var icons = _metricIcons as Array<BitmapResource>;
+        var iconBitmap = (metricId >= 0 && metricId < icons.size()) ? icons[metricId] : icons[METRIC_HEART_RATE];
+
         var iconCenterY = ringY + scale.y(RING_ICON_Y_OFFSET);
         dc.drawBitmap2(
             ringX - iconBitmap.getWidth() / 2,
             iconCenterY - iconBitmap.getHeight() / 2,
             iconBitmap,
-            { :tintColor => iconColor }
+            { :tintColor => COLOR_DARK }
         );
 
         dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, value, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, metricValueText(metricId), Graphics.TEXT_JUSTIFY_CENTER);
+    }
+
+    // Formats the current value for a METRIC_* id as display text, or "--"
+    // when the data source has nothing available yet.
+    private function metricValueText(metricId as Number) as String {
+        if (metricId == METRIC_HEART_RATE) {
+            var heartRate = currentHeartRate();
+            return heartRate != null ? heartRate.toString() : "--";
+        } else if (metricId == METRIC_STEPS) {
+            var steps = ActivityMonitor.getInfo().steps;
+            return steps != null ? steps.toString() : "--";
+        } else if (metricId == METRIC_CALORIES) {
+            var calories = ActivityMonitor.getInfo().calories;
+            return calories != null ? calories.toString() : "--";
+        } else if (metricId == METRIC_ALTITUDE) {
+            return altitudeText();
+        } else if (metricId == METRIC_DISTANCE) {
+            return distanceText();
+        } else if (metricId == METRIC_FLOORS) {
+            var floors = ActivityMonitor.getInfo().floorsClimbed;
+            return floors != null ? floors.toString() : "--";
+        } else if (metricId == METRIC_NOTIFICATIONS) {
+            var count = System.getDeviceSettings().notificationCount;
+            return count != null ? count.toString() : "--";
+        } else if (metricId == METRIC_ACTIVE_MINUTES) {
+            var activeMinutes = ActivityMonitor.getInfo().activeMinutesDay;
+            return activeMinutes != null ? activeMinutes.total.toString() : "--";
+        } else if (metricId == METRIC_STRESS) {
+            return stressText();
+        } else if (metricId == METRIC_BATTERY) {
+            return System.getSystemStats().battery.format("%d") + "%";
+        }
+
+        return "--";
+    }
+
+    // Latest elevation sample, converted to feet if the device is set to
+    // statute units (elevation is reported in meters).
+    private function altitudeText() as String {
+        if (!(Toybox has :SensorHistory) || !(SensorHistory has :getElevationHistory)) {
+            return "--";
+        }
+
+        var iterator = SensorHistory.getElevationHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST });
+        var sample = iterator != null ? iterator.next() : null;
+        if (sample == null || sample.data == null) {
+            return "--";
+        }
+
+        var meters = sample.data;
+        var isStatute = System.getDeviceSettings().elevationUnits == System.UNIT_STATUTE;
+        return isStatute ? (meters * 3.28084).format("%d") : meters.format("%d");
+    }
+
+    // Today's distance (ActivityMonitor.Info.distance is centimeters),
+    // converted to miles if the device is set to statute units.
+    private function distanceText() as String {
+        var distanceCm = ActivityMonitor.getInfo().distance;
+        if (distanceCm == null) {
+            return "--";
+        }
+
+        var isStatute = System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE;
+        return isStatute ? (distanceCm / 160934.4).format("%.1f") : (distanceCm / 100000.0).format("%.1f");
+    }
+
+    // Latest stress score sample (0-100), or null if unavailable.
+    private function stressText() as String {
+        if (!(Toybox has :SensorHistory) || !(SensorHistory has :getStressHistory)) {
+            return "--";
+        }
+
+        var iterator = SensorHistory.getStressHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST });
+        var sample = iterator != null ? iterator.next() : null;
+        return (sample != null && sample.data != null) ? sample.data.format("%d") : "--";
     }
 
     // Three-line date: day-of-week, then the day-of-month number (much

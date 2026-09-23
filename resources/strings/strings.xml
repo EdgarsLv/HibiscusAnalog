@@ -12,4 +12,19 @@
   <string id="ThemeOrange">Orange</string>
   <string id="ThemeGreen">Green</string>
   <string id="ThemeBlue">Blue</string>
+
+  <string id="Ring1Title">Ring 1 (Top)</string>
+  <string id="Ring2Title">Ring 2 (Middle)</string>
+  <string id="Ring3Title">Ring 3 (Bottom)</string>
+
+  <string id="MetricHeartRate">Heart Rate</string>
+  <string id="MetricSteps">Steps</string>
+  <string id="MetricCalories">Calories</string>
+  <string id="MetricAltitude">Altitude</string>
+  <string id="MetricDistance">Distance</string>
+  <string id="MetricFloors">Floors</string>
+  <string id="MetricNotifications">Notifications</string>
+  <string id="MetricActiveMinutes">Active Minutes</string>
+  <string id="MetricStress">Stress</string>
+  <string id="MetricBattery">Battery</string>
 </strings>

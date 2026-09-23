@@ -6,6 +6,22 @@ import Toybox.WatchUi;
 const THEME_NAMES = [Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen, Rez.Strings.ThemeBlue];
 const THEME_VALUES = [0, 1, 2, 3];
 
+// Ring1Metric/Ring2Metric/Ring3Metric property values, in display order.
+// Must stay in sync with the METRIC_* constants in FlowerView.mc.
+const METRIC_NAMES = [
+    Rez.Strings.MetricHeartRate,
+    Rez.Strings.MetricSteps,
+    Rez.Strings.MetricCalories,
+    Rez.Strings.MetricAltitude,
+    Rez.Strings.MetricDistance,
+    Rez.Strings.MetricFloors,
+    Rez.Strings.MetricNotifications,
+    Rez.Strings.MetricActiveMinutes,
+    Rez.Strings.MetricStress,
+    Rez.Strings.MetricBattery,
+];
+const METRIC_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
 class FlowerSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
@@ -27,16 +43,20 @@ class FlowerSettingsMenu extends WatchUi.Menu2 {
             {}
         ));
 
-        var theme = Application.Properties.getValue("Theme") as Number;
-        var themeIndex = THEME_VALUES.indexOf(theme);
-        var themeName = themeIndex >= 0 ? THEME_NAMES[themeIndex] : THEME_NAMES[0];
+        addValueItem(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme", :theme);
+        addValueItem(Rez.Strings.Ring1Title, METRIC_NAMES, METRIC_VALUES, "Ring1Metric", :ring1Metric);
+        addValueItem(Rez.Strings.Ring2Title, METRIC_NAMES, METRIC_VALUES, "Ring2Metric", :ring2Metric);
+        addValueItem(Rez.Strings.Ring3Title, METRIC_NAMES, METRIC_VALUES, "Ring3Metric", :ring3Metric);
+    }
 
-        addItem(new WatchUi.MenuItem(
-            Rez.Strings.ThemeTitle,
-            themeName,
-            :theme,
-            {}
-        ));
+    // Adds a MenuItem showing the current value's name as its sub-label;
+    // FlowerSettingsMenuDelegate.onSelect() opens the matching picker.
+    private function addValueItem(title, names as Array, values as Array, propertyKey as String, id as Symbol) as Void {
+        var current = Application.Properties.getValue(propertyKey);
+        var index = values.indexOf(current);
+        var name = index >= 0 ? names[index] : names[0];
+
+        addItem(new WatchUi.MenuItem(title, name, id, {}));
     }
 
 }
@@ -57,12 +77,22 @@ class FlowerSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             Application.Properties.setValue("ShowDate", toggleItem.isEnabled());
             WatchUi.requestUpdate();
         } else if (item.getId() == :theme) {
-            WatchUi.pushView(
-                new FlowerValueMenu(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme"),
-                new FlowerValueMenuDelegate("Theme", THEME_NAMES, THEME_VALUES, item),
-                WatchUi.SLIDE_LEFT
-            );
+            pushValuePicker(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme", item);
+        } else if (item.getId() == :ring1Metric) {
+            pushValuePicker(Rez.Strings.Ring1Title, METRIC_NAMES, METRIC_VALUES, "Ring1Metric", item);
+        } else if (item.getId() == :ring2Metric) {
+            pushValuePicker(Rez.Strings.Ring2Title, METRIC_NAMES, METRIC_VALUES, "Ring2Metric", item);
+        } else if (item.getId() == :ring3Metric) {
+            pushValuePicker(Rez.Strings.Ring3Title, METRIC_NAMES, METRIC_VALUES, "Ring3Metric", item);
         }
+    }
+
+    private function pushValuePicker(title, names as Array, values as Array, propertyKey as String, parentItem as WatchUi.MenuItem) as Void {
+        WatchUi.pushView(
+            new FlowerValueMenu(title, names, values, propertyKey),
+            new FlowerValueMenuDelegate(propertyKey, names, values, parentItem),
+            WatchUi.SLIDE_LEFT
+        );
     }
 
 }
