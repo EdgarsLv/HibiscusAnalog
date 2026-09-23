@@ -10,6 +10,10 @@
     <settingConfig type="boolean" />
   </setting>
 
+  <setting propertyKey="@Properties.ShowSeconds" title="@Strings.ShowSecondsTitle">
+    <settingConfig type="boolean" />
+  </setting>
+
   <setting propertyKey="@Properties.Theme" title="@Strings.ThemeTitle">
     <settingConfig type="list">
       <listEntry value="0">@Strings.ThemeRed</listEntry>

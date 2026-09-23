@@ -9,14 +9,52 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
+// Whether METRIC_* id `metricId` (see FlowerView's constants) is actually
+// available on this device. `ActivityMonitor.Info` fields are not a fixed
+// set — e.g. `floorsClimbed` needs a barometric altimeter and is entirely
+// absent (not just null) from the compiled API on devices like vivoactive6;
+// accessing it directly crashes with "Could not find symbol 'floorsClimbed'".
+// Called from both FlowerView.metricValueText() (render path, falls back to
+// "--") and FlowerSettingsMenu's per-ring picker (filters the choices
+// offered) — both must use this same function so they can't drift apart; see
+// CLAUDE.md's "API level vs. actual feature support" section.
+function isMetricSupported(metricId as Number) as Boolean {
+    if (metricId == 1) { // Steps — assumed universal
+        return true;
+    } else if (metricId == 0) { // Heart Rate
+        return Toybox has :SensorHistory && SensorHistory has :getHeartRateHistory;
+    } else if (metricId == 3) { // Altitude
+        return Toybox has :SensorHistory && SensorHistory has :getElevationHistory;
+    } else if (metricId == 8) { // Stress
+        return Toybox has :SensorHistory && SensorHistory has :getStressHistory;
+    } else if (metricId == 6) { // Notifications
+        return System.getDeviceSettings() has :notificationCount;
+    } else if (metricId == 9) { // Battery
+        return System.getSystemStats() has :battery;
+    }
+
+    // ActivityMonitor.Info-backed: 2 Calories, 4 Distance, 5 Floors, 7 Active Minutes
+    var info = ActivityMonitor.getInfo();
+    if (metricId == 2) {
+        return info has :calories;
+    } else if (metricId == 4) {
+        return info has :distance;
+    } else if (metricId == 5) {
+        return info has :floorsClimbed;
+    } else if (metricId == 7) {
+        return info has :activeMinutesDay;
+    }
+
+    return false;
+}
+
 class FlowerView extends WatchUi.WatchFace {
 
     private var _scale as UiScale?;
     private var _valueFont as FontResource?;
     private var _dayOfMonthFont as FontResource?;
     // SVG icon bitmaps for the metric rings, indexed by METRIC_* id (one
-    // variant per device resolution — currently only registered at 416, see
-    // resources/drawables/drawables.xml).
+    // variant per device resolution — see resources-round-*/drawables/).
     private var _metricIcons as Array<BitmapResource>?;
 
     // Metric ids for the Ring1Metric/Ring2Metric/Ring3Metric properties and
@@ -213,16 +251,18 @@ class FlowerView extends WatchUi.WatchFace {
         drawHand(dc, centerX, centerY, hourAngle, hourLengthScale, hourLengthScale);
         drawHand(dc, centerX, centerY, minuteAngle, minuteLengthScale, hourLengthScale * MINUTE_HAND_WIDTH_RATIO);
 
-        var secondLength = clockRadius * SECOND_HAND_LENGTH_RATIO;
-        var secondTail = scale.x(SECOND_HAND_TAIL_LENGTH);
-        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(scale.x(SECOND_HAND_WIDTH).toNumber());
-        dc.drawLine(
-            centerX - secondTail * Math.sin(secondAngle),
-            centerY + secondTail * Math.cos(secondAngle),
-            centerX + secondLength * Math.sin(secondAngle),
-            centerY - secondLength * Math.cos(secondAngle)
-        );
+        if (Application.Properties.getValue("ShowSeconds")) {
+            var secondLength = clockRadius * SECOND_HAND_LENGTH_RATIO;
+            var secondTail = scale.x(SECOND_HAND_TAIL_LENGTH);
+            dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(scale.x(SECOND_HAND_WIDTH).toNumber());
+            dc.drawLine(
+                centerX - secondTail * Math.sin(secondAngle),
+                centerY + secondTail * Math.cos(secondAngle),
+                centerX + secondLength * Math.sin(secondAngle),
+                centerY - secondLength * Math.cos(secondAngle)
+            );
+        }
 
         dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(centerX, centerY, scale.x(HUB_OUTER_RADIUS));
@@ -311,6 +351,10 @@ class FlowerView extends WatchUi.WatchFace {
     // Formats the current value for a METRIC_* id as display text, or "--"
     // when the data source has nothing available yet.
     private function metricValueText(metricId as Number) as String {
+        if (!isMetricSupported(metricId)) {
+            return "--";
+        }
+
         if (metricId == METRIC_HEART_RATE) {
             var heartRate = currentHeartRate();
             return heartRate != null ? heartRate.format("%d") : "--";

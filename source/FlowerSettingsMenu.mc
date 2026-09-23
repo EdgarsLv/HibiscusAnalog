@@ -22,6 +22,31 @@ const METRIC_NAMES = [
 ];
 const METRIC_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
+// METRIC_NAMES/METRIC_VALUES filtered down to what isMetricSupported() (see
+// FlowerView.mc) says this device actually has, so an unsupported metric is
+// never selectable in the first place — the other half of the two-places
+// guard described in CLAUDE.md; the render-path half lives in
+// FlowerView.metricValueText().
+function supportedMetricNames() as Array {
+    var names = [];
+    for (var i = 0; i < METRIC_VALUES.size(); i++) {
+        if (isMetricSupported(METRIC_VALUES[i])) {
+            names.add(METRIC_NAMES[i]);
+        }
+    }
+    return names;
+}
+
+function supportedMetricValues() as Array {
+    var values = [];
+    for (var i = 0; i < METRIC_VALUES.size(); i++) {
+        if (isMetricSupported(METRIC_VALUES[i])) {
+            values.add(METRIC_VALUES[i]);
+        }
+    }
+    return values;
+}
+
 class FlowerSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
@@ -43,10 +68,21 @@ class FlowerSettingsMenu extends WatchUi.Menu2 {
             {}
         ));
 
+        addItem(new WatchUi.ToggleMenuItem(
+            Rez.Strings.ShowSecondsTitle,
+            null,
+            :showSeconds,
+            Application.Properties.getValue("ShowSeconds") as Boolean,
+            {}
+        ));
+
         addValueItem(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme", :theme);
-        addValueItem(Rez.Strings.Ring1Title, METRIC_NAMES, METRIC_VALUES, "Ring1Metric", :ring1Metric);
-        addValueItem(Rez.Strings.Ring2Title, METRIC_NAMES, METRIC_VALUES, "Ring2Metric", :ring2Metric);
-        addValueItem(Rez.Strings.Ring3Title, METRIC_NAMES, METRIC_VALUES, "Ring3Metric", :ring3Metric);
+
+        var metricNames = supportedMetricNames();
+        var metricValues = supportedMetricValues();
+        addValueItem(Rez.Strings.Ring1Title, metricNames, metricValues, "Ring1Metric", :ring1Metric);
+        addValueItem(Rez.Strings.Ring2Title, metricNames, metricValues, "Ring2Metric", :ring2Metric);
+        addValueItem(Rez.Strings.Ring3Title, metricNames, metricValues, "Ring3Metric", :ring3Metric);
     }
 
     // Adds a MenuItem showing the current value's name as its sub-label;
@@ -76,14 +112,18 @@ class FlowerSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             var toggleItem = item as WatchUi.ToggleMenuItem;
             Application.Properties.setValue("ShowDate", toggleItem.isEnabled());
             WatchUi.requestUpdate();
+        } else if (item.getId() == :showSeconds) {
+            var toggleItem = item as WatchUi.ToggleMenuItem;
+            Application.Properties.setValue("ShowSeconds", toggleItem.isEnabled());
+            WatchUi.requestUpdate();
         } else if (item.getId() == :theme) {
             pushValuePicker(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme", item);
         } else if (item.getId() == :ring1Metric) {
-            pushValuePicker(Rez.Strings.Ring1Title, METRIC_NAMES, METRIC_VALUES, "Ring1Metric", item);
+            pushValuePicker(Rez.Strings.Ring1Title, supportedMetricNames(), supportedMetricValues(), "Ring1Metric", item);
         } else if (item.getId() == :ring2Metric) {
-            pushValuePicker(Rez.Strings.Ring2Title, METRIC_NAMES, METRIC_VALUES, "Ring2Metric", item);
+            pushValuePicker(Rez.Strings.Ring2Title, supportedMetricNames(), supportedMetricValues(), "Ring2Metric", item);
         } else if (item.getId() == :ring3Metric) {
-            pushValuePicker(Rez.Strings.Ring3Title, METRIC_NAMES, METRIC_VALUES, "Ring3Metric", item);
+            pushValuePicker(Rez.Strings.Ring3Title, supportedMetricNames(), supportedMetricValues(), "Ring3Metric", item);
         }
     }
 
