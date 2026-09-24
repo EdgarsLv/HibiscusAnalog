@@ -335,16 +335,17 @@ class HibiscusView extends WatchUi.WatchFace {
 
         var icons = _metricIcons as Array<BitmapResource>;
         var iconBitmap = (metricId >= 0 && metricId < icons.size()) ? icons[metricId] : icons[METRIC_HEART_RATE];
+        var iconColor = isMetricSupported(metricId) ? COLOR_DARK : COLOR_GRAY_LIGHT;
 
         var iconCenterY = ringY + scale.y(RING_ICON_Y_OFFSET);
         dc.drawBitmap2(
             ringX - iconBitmap.getWidth() / 2,
             iconCenterY - iconBitmap.getHeight() / 2,
             iconBitmap,
-            { :tintColor => COLOR_DARK }
+            { :tintColor => iconColor }
         );
 
-        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(iconColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, metricValueText(metricId), Graphics.TEXT_JUSTIFY_CENTER);
     }
 
