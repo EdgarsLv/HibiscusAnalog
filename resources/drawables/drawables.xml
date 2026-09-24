@@ -3,18 +3,4 @@
   xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
 >
   <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
-  <bitmap id="BackgroundImage" filename="FlowerRed.png" />
-  <bitmap id="BackgroundImageOrange" filename="FlowerOrange.png" />
-  <bitmap id="BackgroundImageGreen" filename="FlowerGreen.png" />
-  <bitmap id="BackgroundImageBlue" filename="FlowerBlue.png" />
-  <bitmap id="IconHeart" filename="heart.svg" packingFormat="png" />
-  <bitmap id="IconSteps" filename="boot.svg" packingFormat="png" />
-  <bitmap id="IconCalories" filename="fire.svg" packingFormat="png" />
-  <bitmap id="IconAltitude" filename="altitude.svg" packingFormat="png" />
-  <bitmap id="IconDistance" filename="distance.svg" packingFormat="png" />
-  <bitmap id="IconFloors" filename="floors.svg" packingFormat="png" />
-  <bitmap id="IconNotifications" filename="notifications.svg" packingFormat="png" />
-  <bitmap id="IconActiveMinutes" filename="time.svg" packingFormat="png" />
-  <bitmap id="IconStress" filename="brain.svg" packingFormat="png" />
-  <bitmap id="IconBattery" filename="bolt.svg" packingFormat="png" />
 </drawables>

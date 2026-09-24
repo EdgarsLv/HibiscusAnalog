@@ -182,6 +182,35 @@ This project has one override folder, `resources-round-466x466/`, containing
 so `Rez.Drawables.BackgroundImage` resolves to the right file automatically
 per device, with zero code branching.
 
+### Flower project's actual target device list
+
+Unlike Aquarius above (one override folder, base folder as fallback for
+everything else), **Flower's `manifest.xml` targets 41 devices covering
+exactly 5 round resolutions, and every one of the 5 has its own fully
+self-contained `resources-round-<W>x<H>x/` folder** (drawables _and_ fonts) —
+the base `resources/` folder deliberately declares no backgrounds, icons, or
+custom fonts at all (only `LauncherIcon`, which isn't resolution-qualified).
+Verified by checking each device's actual `deviceFamily` in its local
+`compiler.json` (per the PowerShell technique above), not by guessing from
+resolution numbers in the marketing name — a few devices with similar names
+land in different buckets (e.g. `epix2` is 416 but `epix2pro51mm` is 454).
+
+If more devices get added to the manifest later, re-run that same
+`compiler.json` check before assuming they land in an existing bucket — don't
+guess. A device that doesn't match any of the 5 qualifier folders below would
+silently get nothing for `BackgroundImage`/icons/fonts (empty base
+declarations), not a fallback to one of these sizes.
+
+| Qualifier folder | Reference px | Devices |
+|---|---|---|
+| `resources-round-360x360` | 360 | `fr265s`, `venu2s` |
+| `resources-round-390x390` | 390 | `approachs50`, `approachs7042mm`, `descentmk343mm`, `epix2pro42mm`, `fr170`, `fr170m`, `fr57042mm`, `marq2`, `marq2aviator`, `venu3s`, `venu441mm`, `vivoactive5`, `vivoactive6` |
+| `resources-round-416x416` | 416 (UiScale reference size) | `d2airx10`, `d2mach1`, `epix2`, `epix2pro47mm`, `fenix843mm`, `fenix943mm`, `fenix9pro43mm`, `fenixe`, `fr265`, `venu2`, `venu2plus` |
+| `resources-round-454x454` | 454 | `approachs7047mm`, `d2mach2`, `d2mach2pro`, `descentmk351mm`, `epix2pro51mm`, `fenix847mm`, `fenix8pro47mm`, `fenix947mm`, `fenix9pro47mm`, `fr57047mm`, `fr965`, `fr970`, `venu3`, `venu445mm` |
+| `resources-round-466x466` | 466 | `fenix9pro51mm` |
+
+41 devices total (2 + 13 + 11 + 14 + 1).
+
 **Important limitation**: this only swaps _which file_ a resource id points
 to — it does not, on its own, make bitmap icons/fonts resize with the screen.
 Custom fonts and small icon bitmaps in this project are fixed-pixel assets;
