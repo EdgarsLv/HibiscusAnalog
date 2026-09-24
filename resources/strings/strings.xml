@@ -2,7 +2,7 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
 >
-  <string id="AppName">Flower</string>
+  <string id="AppName">Hibiscus Analog</string>
 
   <string id="ShowMetricsTitle">Show Metrics</string>
   <string id="ShowDateTitle">Show Date</string>

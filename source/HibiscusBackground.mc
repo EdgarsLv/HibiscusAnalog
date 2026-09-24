@@ -3,14 +3,14 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-class Background extends WatchUi.Drawable {
+class HibiscusBackground extends WatchUi.Drawable {
 
     private var _image as BitmapResource?;
     private var _loadedTheme as Number?;
 
     function initialize() {
         var dictionary = {
-            :identifier => "Background"
+            :identifier => "HibiscusBackground"
         };
 
         Drawable.initialize(dictionary);

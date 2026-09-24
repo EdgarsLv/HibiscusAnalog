@@ -2,10 +2,10 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
 >
-  <bitmap id="BackgroundImage" filename="FlowerRed.png" />
-  <bitmap id="BackgroundImageOrange" filename="FlowerOrange.png" />
-  <bitmap id="BackgroundImageGreen" filename="FlowerGreen.png" />
-  <bitmap id="BackgroundImageBlue" filename="FlowerBlue.png" />
+  <bitmap id="BackgroundImage" filename="HibiscusRed.png" />
+  <bitmap id="BackgroundImageOrange" filename="HibiscusOrange.png" />
+  <bitmap id="BackgroundImageGreen" filename="HibiscusGreen.png" />
+  <bitmap id="BackgroundImageBlue" filename="HibiscusBlue.png" />
   <bitmap id="IconHeart" filename="heart.svg" packingFormat="png" />
   <bitmap id="IconSteps" filename="boot.svg" packingFormat="png" />
   <bitmap id="IconCalories" filename="fire.svg" packingFormat="png" />

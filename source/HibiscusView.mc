@@ -9,13 +9,13 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
-// Whether METRIC_* id `metricId` (see FlowerView's constants) is actually
+// Whether METRIC_* id `metricId` (see HibiscusView's constants) is actually
 // available on this device. `ActivityMonitor.Info` fields are not a fixed
 // set — e.g. `floorsClimbed` needs a barometric altimeter and is entirely
 // absent (not just null) from the compiled API on devices like vivoactive6;
 // accessing it directly crashes with "Could not find symbol 'floorsClimbed'".
-// Called from both FlowerView.metricValueText() (render path, falls back to
-// "--") and FlowerSettingsMenu's per-ring picker (filters the choices
+// Called from both HibiscusView.metricValueText() (render path, falls back to
+// "--") and HibiscusSettingsMenu's per-ring picker (filters the choices
 // offered) — both must use this same function so they can't drift apart; see
 // CLAUDE.md's "API level vs. actual feature support" section.
 function isMetricSupported(metricId as Number) as Boolean {
@@ -48,7 +48,7 @@ function isMetricSupported(metricId as Number) as Boolean {
     return false;
 }
 
-class FlowerView extends WatchUi.WatchFace {
+class HibiscusView extends WatchUi.WatchFace {
 
     private var _scale as UiScale?;
     private var _valueFont as FontResource?;
@@ -58,7 +58,7 @@ class FlowerView extends WatchUi.WatchFace {
     private var _metricIcons as Array<BitmapResource>?;
 
     // Metric ids for the Ring1Metric/Ring2Metric/Ring3Metric properties and
-    // FlowerSettingsMenu.mc's per-ring picker (METRIC_NAMES/METRIC_VALUES
+    // HibiscusSettingsMenu.mc's per-ring picker (METRIC_NAMES/METRIC_VALUES
     // there — keep both lists in sync). Index into _metricIcons too.
     private const METRIC_HEART_RATE = 0; // SensorHistory.getHeartRateHistory()
     private const METRIC_STEPS = 1; // ActivityMonitor.Info.steps

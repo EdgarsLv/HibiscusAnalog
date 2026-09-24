@@ -9,7 +9,7 @@
     id="df3747fd-4edb-44dd-9df4-f1a13e9bc730"
     type="watchface"
     name="@Strings.AppName"
-    entry="FlowerApp"
+    entry="HibiscusApp"
     launcherIcon="@Drawables.LauncherIcon"
     minApiLevel="5.0.0"
   >

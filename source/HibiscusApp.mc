@@ -2,7 +2,7 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-class FlowerApp extends Application.AppBase {
+class HibiscusApp extends Application.AppBase {
 
     function initialize() {
         AppBase.initialize();
@@ -18,12 +18,12 @@ class FlowerApp extends Application.AppBase {
 
     // Return the initial view of your application here
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [ new FlowerView() ];
+        return [ new HibiscusView() ];
     }
 
     // On-device settings menu (long-press on the watch face)
     function getSettingsView() as [Views] or [Views, InputDelegates] or Null {
-        return [ new FlowerSettingsMenu(), new FlowerSettingsMenuDelegate() ];
+        return [ new HibiscusSettingsMenu(), new HibiscusSettingsMenuDelegate() ];
     }
 
     // New app settings have been received so trigger a UI update
@@ -33,6 +33,6 @@ class FlowerApp extends Application.AppBase {
 
 }
 
-function getApp() as FlowerApp {
-    return Application.getApp() as FlowerApp;
+function getApp() as HibiscusApp {
+    return Application.getApp() as HibiscusApp;
 }

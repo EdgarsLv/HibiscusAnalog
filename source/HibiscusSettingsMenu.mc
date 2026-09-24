@@ -7,7 +7,7 @@ const THEME_NAMES = [Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.
 const THEME_VALUES = [0, 1, 2, 3];
 
 // Ring1Metric/Ring2Metric/Ring3Metric property values, in display order.
-// Must stay in sync with the METRIC_* constants in FlowerView.mc.
+// Must stay in sync with the METRIC_* constants in HibiscusView.mc.
 const METRIC_NAMES = [
     Rez.Strings.MetricHeartRate,
     Rez.Strings.MetricSteps,
@@ -23,10 +23,10 @@ const METRIC_NAMES = [
 const METRIC_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 // METRIC_NAMES/METRIC_VALUES filtered down to what isMetricSupported() (see
-// FlowerView.mc) says this device actually has, so an unsupported metric is
+// HibiscusView.mc) says this device actually has, so an unsupported metric is
 // never selectable in the first place — the other half of the two-places
 // guard described in CLAUDE.md; the render-path half lives in
-// FlowerView.metricValueText().
+// HibiscusView.metricValueText().
 function supportedMetricNames() as Array {
     var names = [];
     for (var i = 0; i < METRIC_VALUES.size(); i++) {
@@ -47,7 +47,7 @@ function supportedMetricValues() as Array {
     return values;
 }
 
-class FlowerSettingsMenu extends WatchUi.Menu2 {
+class HibiscusSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
         Menu2.initialize({ :title => Rez.Strings.SettingsTitle });
@@ -86,7 +86,7 @@ class FlowerSettingsMenu extends WatchUi.Menu2 {
     }
 
     // Adds a MenuItem showing the current value's name as its sub-label;
-    // FlowerSettingsMenuDelegate.onSelect() opens the matching picker.
+    // HibiscusSettingsMenuDelegate.onSelect() opens the matching picker.
     private function addValueItem(title, names as Array, values as Array, propertyKey as String, id as Symbol) as Void {
         var current = Application.Properties.getValue(propertyKey);
         var index = values.indexOf(current);
@@ -97,7 +97,7 @@ class FlowerSettingsMenu extends WatchUi.Menu2 {
 
 }
 
-class FlowerSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
+class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function initialize() {
         Menu2InputDelegate.initialize();
@@ -129,8 +129,8 @@ class FlowerSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     private function pushValuePicker(title, names as Array, values as Array, propertyKey as String, parentItem as WatchUi.MenuItem) as Void {
         WatchUi.pushView(
-            new FlowerValueMenu(title, names, values, propertyKey),
-            new FlowerValueMenuDelegate(propertyKey, names, values, parentItem),
+            new HibiscusValueMenu(title, names, values, propertyKey),
+            new HibiscusValueMenuDelegate(propertyKey, names, values, parentItem),
             WatchUi.SLIDE_LEFT
         );
     }
@@ -139,7 +139,7 @@ class FlowerSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
 
 // Reusable "pick one of N" menu: renders `names[i]` for each `values[i]` and
 // writes the chosen value back to `propertyKey` on selection.
-class FlowerValueMenu extends WatchUi.Menu2 {
+class HibiscusValueMenu extends WatchUi.Menu2 {
 
     function initialize(title, names as Array, values as Array, propertyKey as String) {
         Menu2.initialize({ :title => title });
@@ -157,7 +157,7 @@ class FlowerValueMenu extends WatchUi.Menu2 {
 
 }
 
-class FlowerValueMenuDelegate extends WatchUi.Menu2InputDelegate {
+class HibiscusValueMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     private var _propertyKey as String;
     private var _names as Array;

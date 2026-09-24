@@ -182,10 +182,10 @@ This project has one override folder, `resources-round-466x466/`, containing
 so `Rez.Drawables.BackgroundImage` resolves to the right file automatically
 per device, with zero code branching.
 
-### Flower project's actual target device list
+### Hibiscus Analog project's actual target device list
 
 Unlike Aquarius above (one override folder, base folder as fallback for
-everything else), **Flower's `manifest.xml` targets 41 devices covering
+everything else), **Hibiscus Analog's `manifest.xml` targets 41 devices covering
 exactly 5 round resolutions, and every one of the 5 has its own fully
 self-contained `resources-round-<W>x<H>x/` folder** (drawables _and_ fonts) —
 the base `resources/` folder deliberately declares no backgrounds, icons, or
