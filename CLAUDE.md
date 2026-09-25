@@ -545,6 +545,175 @@ per supported resolution tier), one new `<listEntry>` in the phone-side
 settings list, one new named color constant, and one new branch in each of
 the two lookup functions above. Nothing else in the drawing code changes.
 
+## Connect IQ Store submission: image validation gotchas
+
+Submitting a new app through the Store's web portal (apps.garmin.com developer
+submission form) surfaces very unreliable error messages for image problems —
+the on-screen text is often generic or flat-out misleading, and multiple
+unrelated root causes can produce the same wording. Don't trust the UI text;
+diagnose from the actual network traffic instead.
+
+### Diagnose via the browser Network tab, not the UI error text
+
+The submission form shows things like "The icon format is invalid." or "Sorry,
+your message couldn't be submitted because we're having trouble communicating
+with our servers" for a wide range of unrelated failures, and never says which
+field/file is actually at fault. The real signal is in DevTools (F12) → Network
+tab, on the failed `POST` request made when you click Submit:
+
+- **Response body** is JSON with a machine-readable `code` and `details`, e.g.
+  `{"code":"ICON_INVALID_CONTENT","details":"The icon has invalid format"}` or
+  `{"code":"SCREENSHOT_INVALID_CONTENT","details":"One of the screenshots has
+  an invalid format"}` — this tells you *which field* actually failed, which
+  the UI never does.
+- **Request payload** (multipart form-data) shows the real field names and
+  which of your files map to them: the small square image goes as `iconFile`,
+  gallery images as repeated `screenshotFiles` parts, and — surprisingly — the
+  hero image is *not* a separate file part at all, it's base64-encoded inline
+  inside the `appMetadata` JSON blob's `heroImageBase64Encoded` field.
+
+This confirmed, in this project, that the "icon" the Store means is whatever
+you upload as the small square Cover-style image — not the compiled
+`LauncherIcon` bitmap baked into the `.iq`, and not a separate optional
+on-device icon (that field really is optional and can stay empty without
+causing this).
+
+### Root cause #1: AI-generated images carry a metadata block Garmin's validator can't handle
+
+Images exported from AI image generators (ChatGPT, and most similar tools)
+embed a JPEG `APP11` marker (`0xFFEB`) segment carrying C2PA "Content
+Credentials" provenance metadata — often tens of KB. This is fully valid per
+the JPEG spec, and normal image viewers/editors don't even surface it, but
+Garmin's Store upload validator chokes on it and rejects the file with a
+generic invalid-format error that gives no hint metadata is the problem.
+
+**How to check**: dump the file's JPEG marker segments (walk `0xFFD8`, then
+each `0xFFxx <len>` marker until `0xFFDA`/SOS). A clean file looks like
+`FFE0 (JFIF), FFDB, FFDB, FFC0, FFC4×4, FFDA`. A tainted one has an extra
+`FFEB` marker near the start, often 20-30 KB alone:
+
+```powershell
+function Get-JpegMarkers($path) {
+    $bytes = [System.IO.File]::ReadAllBytes($path)
+    $markers = New-Object System.Collections.ArrayList
+    $pos = 2
+    while ($pos -lt $bytes.Length - 1) {
+        if ($bytes[$pos] -ne 0xFF) { break }
+        $marker = $bytes[$pos+1]
+        if ($marker -eq 0xD8 -or $marker -eq 0xD9) { $pos += 2; continue }
+        if ($marker -eq 0x01 -or ($marker -ge 0xD0 -and $marker -le 0xD7)) { $pos += 2; continue }
+        $lenBytes = New-Object byte[] 2
+        [Array]::Copy($bytes, $pos+2, $lenBytes, 0, 2)
+        [Array]::Reverse($lenBytes)
+        $len = [BitConverter]::ToUInt16($lenBytes, 0)
+        [void]$markers.Add("FF{0:X2} len={1}" -f $marker, $len)
+        if ($marker -eq 0xDA) { break }
+        $pos += 2 + $len
+    }
+    return ($markers -join ", ")
+}
+Get-JpegMarkers "path\to\image.jpg"
+```
+
+.NET's `System.Drawing.Bitmap.PropertyIdList` does **not** reliably surface
+this marker (it's not a standard EXIF/ICC property GDI+ enumerates), so
+checking `PropertyIdList` alone is not enough to rule this out — walk the raw
+marker segments instead, or just always strip/re-encode images sourced from
+an AI generator before uploading anywhere with strict validation.
+
+**Fix**: re-encode the image so the `APP11`/C2PA segment is dropped.
+
+### Root cause #2: a metadata-stripping tool can itself produce a non-standard JPEG
+
+`sharp` (Node/libvips — see the "no ImageMagick/Inkscape available" note
+below) was used to strip the bad marker by re-encoding, e.g.:
+`npx --yes sharp-cli -i in.jpg -o out.jpg -q 92`. That successfully removes
+the `FFEB` block — **but its default JPEG encoder also omits the standard
+`FFE0` JFIF `APP0` header entirely**, producing a file that starts
+`FFD8 FFDB ...` instead of `FFD8 FFE0 ... FFDB ...`. This is still technically
+a valid baseline JPEG, but non-standard enough that Garmin's validator flagged
+it too (this time as `SCREENSHOT_INVALID_CONTENT` instead of the earlier
+`ICON_INVALID_CONTENT` — same underlying "not a real-enough JPEG" complaint,
+different field). The fix that actually resolved it project-wide was
+re-saving through **Windows GDI+** instead, which reliably writes a standard
+JFIF header:
+
+```powershell
+Add-Type -AssemblyName System.Drawing
+$jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
+$encParams = New-Object System.Drawing.Imaging.EncoderParameters(1)
+$encParams.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality, [int64]92)
+$img = [System.Drawing.Bitmap]::FromFile($path)   # decodes fine even without a JFIF header
+$img.Save($tmpPath, $jpegCodec, $encParams)        # writes a proper FFE0 JFIF header
+$img.Dispose()
+```
+
+Practical takeaway: after using any re-encode tool to strip bad metadata,
+**re-verify the output's raw marker/chunk structure** (don't just trust that
+"no errors thrown" means the file is now acceptable) — a fix for one
+validator complaint can introduce a different, unrelated one.
+
+### Store image specs actually confirmed working (this project)
+
+| Slot | Field name (multipart) | Format | Dimensions | Size cap |
+|---|---|---|---|---|
+| Icon / Cover | `iconFile` | JPG **or** PNG (indexed/palette PNG is fine) | 500×500 | 300 KB |
+| Screenshots | `screenshotFiles` (repeated) | JPG | ~640×320 (2:1) worked | 150 KB |
+| Hero | inline base64 in `appMetadata.heroImageBase64Encoded`, not a file part | JPG | 1440×720 exactly (2:1) | no hard cap hit at ~380 KB |
+
+Format alone (JPG vs PNG, indexed vs truecolor) was a red herring for most of
+this investigation — once every image's marker/chunk structure was clean, the
+same JPG/PNG choices that had earlier been rejected worked fine. When an image
+validation error persists after fixing the file you think is at fault, check
+whether *another* file in the same multipart submission is still tainted —
+Garmin's error messages don't reliably attribute the failure to the right
+field (a PNG icon upload once came back with a *screenshot* error caused by a
+different file entirely).
+
+### "Signature check failed" next to Manifest AppID/Status can be stale UI state
+
+The app-status panel on the portal (`Manifest AppID: ..., Status: Verified,
+Signature check failed.`) reflects the result of a specific upload attempt.
+Refreshing the page and re-uploading without a full reload can leave this
+stale. Signature verification is an automated cryptographic check done
+immediately on upload, not something a human reviewer re-evaluates later — if
+a genuinely fresh upload (new tab, not just refresh) lets you proceed all the
+way through the form to a final Submit click, and *that* attempt only fails on
+something unrelated (like an image), the earlier signature failure was almost
+certainly stale, not a real developer-key mismatch. Regenerating the app's
+manifest UUID is **not** the right response to this even if it were real — the
+UUID and the code-signing key are unrelated mechanisms, and changing the UUID
+makes the portal treat it as a different app entirely.
+
+### `sharp-cli` (Node) as a Windows SVG-to-PNG / image-processing fallback
+
+The "Windows/PowerShell scripting gotchas" section below predates this and
+says no ImageMagick/Inkscape was available or needed. For rasterizing SVG
+source assets to PNG (e.g. producing a Store icon from a `launcher_icon.svg`)
+or for finer-grained JPEG/PNG re-encoding than `System.Drawing` conveniently
+exposes, `sharp` (Node/libvips, via `npx --yes sharp-cli ...`) worked well and
+needed no separate install — this machine already had Node available. Useful
+invocations:
+
+```powershell
+# Rasterize an SVG to an exact PNG size
+npx --yes sharp-cli -i icon.svg -o icon.png resize 500 500
+
+# Strip metadata / re-encode a JPEG (see JFIF caveat above — verify markers after)
+npx --yes sharp-cli -i in.jpg -o out.jpg -q 92
+
+# Palette-quantize a PNG to shrink it (produces indexed/colorType 3 output)
+npx --yes sharp-cli -i in.png -o out.png --palette --colors 256 -c 9
+
+# Force truecolor (non-indexed) PNG output even from an already-quantized source
+npx --yes sharp-cli -i in.png -o out.png --no-palette
+```
+
+Multiple `sharp-cli` commands cannot be chained in one invocation the way the
+`--help` examples imply (`resize 500 500 flatten` fails with "Unknown argument:
+flatten") — each positional command needs its own separate invocation, piping
+through an intermediate file.
+
 ## Practical checklist for a new project like this
 
 1. `git init`, add a `.gitignore` excluding `bin/` and other build output.
