@@ -28,4 +28,28 @@
   <string id="MetricActiveMinutes">Active Minutes</string>
   <string id="MetricStress">Stress</string>
   <string id="MetricBattery">Battery</string>
+
+  <!-- Day-of-week/month abbreviations, indexed by Gregorian.info's
+       FORMAT_SHORT numbering (DOW1=Sunday..DOW7=Saturday, MON1=January..
+       MON12=December) — see HibiscusView.drawDate(). -->
+  <string id="DOW1">Sun</string>
+  <string id="DOW2">Mon</string>
+  <string id="DOW3">Tue</string>
+  <string id="DOW4">Wed</string>
+  <string id="DOW5">Thu</string>
+  <string id="DOW6">Fri</string>
+  <string id="DOW7">Sat</string>
+
+  <string id="MON1">Jan</string>
+  <string id="MON2">Feb</string>
+  <string id="MON3">Mar</string>
+  <string id="MON4">Apr</string>
+  <string id="MON5">May</string>
+  <string id="MON6">Jun</string>
+  <string id="MON7">Jul</string>
+  <string id="MON8">Aug</string>
+  <string id="MON9">Sep</string>
+  <string id="MON10">Oct</string>
+  <string id="MON11">Nov</string>
+  <string id="MON12">Dec</string>
 </strings>

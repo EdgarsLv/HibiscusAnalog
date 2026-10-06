@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Näytä mittarit</string>
+  <string id="ShowDateTitle">Näytä päivämäärä</string>
+  <string id="ShowSecondsTitle">Näytä sekunnit</string>
+  <string id="SettingsTitle">Asetukset</string>
+  <string id="ThemeTitle">Teema</string>
+  <string id="ThemeRed">Punainen</string>
+  <string id="ThemeOrange">Oranssi</string>
+  <string id="ThemeGreen">Vihreä</string>
+  <string id="ThemeBlue">Sininen</string>
+
+  <string id="Ring1Title">Rengas 1 (ylä)</string>
+  <string id="Ring2Title">Rengas 2 (keski)</string>
+  <string id="Ring3Title">Rengas 3 (ala)</string>
+
+  <string id="MetricHeartRate">Syke</string>
+  <string id="MetricSteps">Askeleet</string>
+  <string id="MetricCalories">Kalorit</string>
+  <string id="MetricAltitude">Korkeus</string>
+  <string id="MetricDistance">Matka</string>
+  <string id="MetricFloors">Kerrokset</string>
+  <string id="MetricNotifications">Ilmoitukset</string>
+  <string id="MetricActiveMinutes">Aktiiviset minuutit</string>
+  <string id="MetricStress">Stressi</string>
+  <string id="MetricBattery">Akku</string>
+
+  <string id="DOW1">Su</string>
+  <string id="DOW2">Ma</string>
+  <string id="DOW3">Ti</string>
+  <string id="DOW4">Ke</string>
+  <string id="DOW5">To</string>
+  <string id="DOW6">Pe</string>
+  <string id="DOW7">La</string>
+
+  <string id="MON1">Tam</string>
+  <string id="MON2">Hel</string>
+  <string id="MON3">Maa</string>
+  <string id="MON4">Huh</string>
+  <string id="MON5">Tou</string>
+  <string id="MON6">Kes</string>
+  <string id="MON7">Hei</string>
+  <string id="MON8">Elo</string>
+  <string id="MON9">Syy</string>
+  <string id="MON10">Lok</string>
+  <string id="MON11">Mar</string>
+  <string id="MON12">Jou</string>
+</strings>

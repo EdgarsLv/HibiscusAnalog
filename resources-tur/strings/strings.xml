@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Metrikleri Göster</string>
+  <string id="ShowDateTitle">Tarihi Göster</string>
+  <string id="ShowSecondsTitle">Saniyeleri Göster</string>
+  <string id="SettingsTitle">Ayarlar</string>
+  <string id="ThemeTitle">Tema</string>
+  <string id="ThemeRed">Kırmızı</string>
+  <string id="ThemeOrange">Turuncu</string>
+  <string id="ThemeGreen">Yeşil</string>
+  <string id="ThemeBlue">Mavi</string>
+
+  <string id="Ring1Title">Halka 1 (üst)</string>
+  <string id="Ring2Title">Halka 2 (orta)</string>
+  <string id="Ring3Title">Halka 3 (alt)</string>
+
+  <string id="MetricHeartRate">Nabız</string>
+  <string id="MetricSteps">Adım</string>
+  <string id="MetricCalories">Kalori</string>
+  <string id="MetricAltitude">Rakım</string>
+  <string id="MetricDistance">Mesafe</string>
+  <string id="MetricFloors">Kat</string>
+  <string id="MetricNotifications">Bildirimler</string>
+  <string id="MetricActiveMinutes">Aktif Dakika</string>
+  <string id="MetricStress">Stres</string>
+  <string id="MetricBattery">Pil</string>
+
+  <string id="DOW1">Paz</string>
+  <string id="DOW2">Pzt</string>
+  <string id="DOW3">Sal</string>
+  <string id="DOW4">Çar</string>
+  <string id="DOW5">Per</string>
+  <string id="DOW6">Cum</string>
+  <string id="DOW7">Cmt</string>
+
+  <string id="MON1">Oca</string>
+  <string id="MON2">Şub</string>
+  <string id="MON3">Mar</string>
+  <string id="MON4">Nis</string>
+  <string id="MON5">May</string>
+  <string id="MON6">Haz</string>
+  <string id="MON7">Tem</string>
+  <string id="MON8">Ağu</string>
+  <string id="MON9">Eyl</string>
+  <string id="MON10">Eki</string>
+  <string id="MON11">Kas</string>
+  <string id="MON12">Ara</string>
+</strings>

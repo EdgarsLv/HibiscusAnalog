@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Rādīt rādītājus</string>
+  <string id="ShowDateTitle">Rādīt datumu</string>
+  <string id="ShowSecondsTitle">Rādīt sekundes</string>
+  <string id="SettingsTitle">Iestatījumi</string>
+  <string id="ThemeTitle">Tēma</string>
+  <string id="ThemeRed">Sarkans</string>
+  <string id="ThemeOrange">Oranžs</string>
+  <string id="ThemeGreen">Zaļš</string>
+  <string id="ThemeBlue">Zils</string>
+
+  <string id="Ring1Title">1. riņķis (augšējais)</string>
+  <string id="Ring2Title">2. riņķis (vidējais)</string>
+  <string id="Ring3Title">3. riņķis (apakšējais)</string>
+
+  <string id="MetricHeartRate">Sirdsdarbība</string>
+  <string id="MetricSteps">Soļi</string>
+  <string id="MetricCalories">Kalorijas</string>
+  <string id="MetricAltitude">Augstums</string>
+  <string id="MetricDistance">Attālums</string>
+  <string id="MetricFloors">Stāvi</string>
+  <string id="MetricNotifications">Paziņojumi</string>
+  <string id="MetricActiveMinutes">Aktīvās minūtes</string>
+  <string id="MetricStress">Stress</string>
+  <string id="MetricBattery">Baterija</string>
+
+  <string id="DOW1">Sv</string>
+  <string id="DOW2">Pr</string>
+  <string id="DOW3">Ot</string>
+  <string id="DOW4">Tr</string>
+  <string id="DOW5">Ce</string>
+  <string id="DOW6">Pk</string>
+  <string id="DOW7">Se</string>
+
+  <string id="MON1">Jan</string>
+  <string id="MON2">Feb</string>
+  <string id="MON3">Mar</string>
+  <string id="MON4">Apr</string>
+  <string id="MON5">Mai</string>
+  <string id="MON6">Jūn</string>
+  <string id="MON7">Jūl</string>
+  <string id="MON8">Aug</string>
+  <string id="MON9">Sep</string>
+  <string id="MON10">Okt</string>
+  <string id="MON11">Nov</string>
+  <string id="MON12">Dec</string>
+</strings>

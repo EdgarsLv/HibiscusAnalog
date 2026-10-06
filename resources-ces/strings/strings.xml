@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Zobrazit metriky</string>
+  <string id="ShowDateTitle">Zobrazit datum</string>
+  <string id="ShowSecondsTitle">Zobrazit sekundy</string>
+  <string id="SettingsTitle">Nastavení</string>
+  <string id="ThemeTitle">Motiv</string>
+  <string id="ThemeRed">Červená</string>
+  <string id="ThemeOrange">Oranžová</string>
+  <string id="ThemeGreen">Zelená</string>
+  <string id="ThemeBlue">Modrá</string>
+
+  <string id="Ring1Title">Kruh 1 (horní)</string>
+  <string id="Ring2Title">Kruh 2 (střední)</string>
+  <string id="Ring3Title">Kruh 3 (dolní)</string>
+
+  <string id="MetricHeartRate">Tep srdce</string>
+  <string id="MetricSteps">Kroky</string>
+  <string id="MetricCalories">Kalorie</string>
+  <string id="MetricAltitude">Nadmořská výška</string>
+  <string id="MetricDistance">Vzdálenost</string>
+  <string id="MetricFloors">Patra</string>
+  <string id="MetricNotifications">Oznámení</string>
+  <string id="MetricActiveMinutes">Aktivní minuty</string>
+  <string id="MetricStress">Stres</string>
+  <string id="MetricBattery">Baterie</string>
+
+  <string id="DOW1">Ne</string>
+  <string id="DOW2">Po</string>
+  <string id="DOW3">Út</string>
+  <string id="DOW4">St</string>
+  <string id="DOW5">Čt</string>
+  <string id="DOW6">Pá</string>
+  <string id="DOW7">So</string>
+
+  <string id="MON1">Led</string>
+  <string id="MON2">Úno</string>
+  <string id="MON3">Bře</string>
+  <string id="MON4">Dub</string>
+  <string id="MON5">Kvě</string>
+  <string id="MON6">Čvn</string>
+  <string id="MON7">Čvc</string>
+  <string id="MON8">Srp</string>
+  <string id="MON9">Zář</string>
+  <string id="MON10">Říj</string>
+  <string id="MON11">Lis</string>
+  <string id="MON12">Pro</string>
+</strings>

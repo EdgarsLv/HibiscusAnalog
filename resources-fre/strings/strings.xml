@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Afficher les indicateurs</string>
+  <string id="ShowDateTitle">Afficher la date</string>
+  <string id="ShowSecondsTitle">Afficher les secondes</string>
+  <string id="SettingsTitle">Paramètres</string>
+  <string id="ThemeTitle">Thème</string>
+  <string id="ThemeRed">Rouge</string>
+  <string id="ThemeOrange">Orange</string>
+  <string id="ThemeGreen">Vert</string>
+  <string id="ThemeBlue">Bleu</string>
+
+  <string id="Ring1Title">Anneau 1 (haut)</string>
+  <string id="Ring2Title">Anneau 2 (milieu)</string>
+  <string id="Ring3Title">Anneau 3 (bas)</string>
+
+  <string id="MetricHeartRate">Fréquence cardiaque</string>
+  <string id="MetricSteps">Pas</string>
+  <string id="MetricCalories">Calories</string>
+  <string id="MetricAltitude">Altitude</string>
+  <string id="MetricDistance">Distance</string>
+  <string id="MetricFloors">Étages</string>
+  <string id="MetricNotifications">Notifications</string>
+  <string id="MetricActiveMinutes">Minutes actives</string>
+  <string id="MetricStress">Stress</string>
+  <string id="MetricBattery">Batterie</string>
+
+  <string id="DOW1">Dim</string>
+  <string id="DOW2">Lun</string>
+  <string id="DOW3">Mar</string>
+  <string id="DOW4">Mer</string>
+  <string id="DOW5">Jeu</string>
+  <string id="DOW6">Ven</string>
+  <string id="DOW7">Sam</string>
+
+  <string id="MON1">Jan</string>
+  <string id="MON2">Fév</string>
+  <string id="MON3">Mar</string>
+  <string id="MON4">Avr</string>
+  <string id="MON5">Mai</string>
+  <string id="MON6">Jun</string>
+  <string id="MON7">Jul</string>
+  <string id="MON8">Aoû</string>
+  <string id="MON9">Sep</string>
+  <string id="MON10">Oct</string>
+  <string id="MON11">Nov</string>
+  <string id="MON12">Déc</string>
+</strings>

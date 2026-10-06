@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Показать метрики</string>
+  <string id="ShowDateTitle">Показать дату</string>
+  <string id="ShowSecondsTitle">Показать секунды</string>
+  <string id="SettingsTitle">Настройки</string>
+  <string id="ThemeTitle">Тема</string>
+  <string id="ThemeRed">Красный</string>
+  <string id="ThemeOrange">Оранжевый</string>
+  <string id="ThemeGreen">Зелёный</string>
+  <string id="ThemeBlue">Синий</string>
+
+  <string id="Ring1Title">Кольцо 1 (верх)</string>
+  <string id="Ring2Title">Кольцо 2 (середина)</string>
+  <string id="Ring3Title">Кольцо 3 (низ)</string>
+
+  <string id="MetricHeartRate">Пульс</string>
+  <string id="MetricSteps">Шаги</string>
+  <string id="MetricCalories">Калории</string>
+  <string id="MetricAltitude">Высота</string>
+  <string id="MetricDistance">Дистанция</string>
+  <string id="MetricFloors">Этажи</string>
+  <string id="MetricNotifications">Уведомления</string>
+  <string id="MetricActiveMinutes">Активные минуты</string>
+  <string id="MetricStress">Стресс</string>
+  <string id="MetricBattery">Батарея</string>
+
+  <string id="DOW1">Вс</string>
+  <string id="DOW2">Пн</string>
+  <string id="DOW3">Вт</string>
+  <string id="DOW4">Ср</string>
+  <string id="DOW5">Чт</string>
+  <string id="DOW6">Пт</string>
+  <string id="DOW7">Сб</string>
+
+  <string id="MON1">Янв</string>
+  <string id="MON2">Фев</string>
+  <string id="MON3">Мар</string>
+  <string id="MON4">Апр</string>
+  <string id="MON5">Май</string>
+  <string id="MON6">Июн</string>
+  <string id="MON7">Июл</string>
+  <string id="MON8">Авг</string>
+  <string id="MON9">Сен</string>
+  <string id="MON10">Окт</string>
+  <string id="MON11">Ноя</string>
+  <string id="MON12">Дек</string>
+</strings>

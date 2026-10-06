@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Prikaži metrike</string>
+  <string id="ShowDateTitle">Prikaži datum</string>
+  <string id="ShowSecondsTitle">Prikaži sekunde</string>
+  <string id="SettingsTitle">Postavke</string>
+  <string id="ThemeTitle">Tema</string>
+  <string id="ThemeRed">Crvena</string>
+  <string id="ThemeOrange">Narančasta</string>
+  <string id="ThemeGreen">Zelena</string>
+  <string id="ThemeBlue">Plava</string>
+
+  <string id="Ring1Title">Prsten 1 (gornji)</string>
+  <string id="Ring2Title">Prsten 2 (srednji)</string>
+  <string id="Ring3Title">Prsten 3 (donji)</string>
+
+  <string id="MetricHeartRate">Broj otkucaja srca</string>
+  <string id="MetricSteps">Koraci</string>
+  <string id="MetricCalories">Kalorije</string>
+  <string id="MetricAltitude">Nadmorska visina</string>
+  <string id="MetricDistance">Udaljenost</string>
+  <string id="MetricFloors">Katovi</string>
+  <string id="MetricNotifications">Obavijesti</string>
+  <string id="MetricActiveMinutes">Aktivne minute</string>
+  <string id="MetricStress">Stres</string>
+  <string id="MetricBattery">Baterija</string>
+
+  <string id="DOW1">Ned</string>
+  <string id="DOW2">Pon</string>
+  <string id="DOW3">Uto</string>
+  <string id="DOW4">Sri</string>
+  <string id="DOW5">Čet</string>
+  <string id="DOW6">Pet</string>
+  <string id="DOW7">Sub</string>
+
+  <string id="MON1">Sij</string>
+  <string id="MON2">Velj</string>
+  <string id="MON3">Ožu</string>
+  <string id="MON4">Tra</string>
+  <string id="MON5">Svi</string>
+  <string id="MON6">Lip</string>
+  <string id="MON7">Srp</string>
+  <string id="MON8">Kol</string>
+  <string id="MON9">Ruj</string>
+  <string id="MON10">Lis</string>
+  <string id="MON11">Stu</string>
+  <string id="MON12">Pro</string>
+</strings>

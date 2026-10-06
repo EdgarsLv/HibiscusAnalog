@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Visa mätvärden</string>
+  <string id="ShowDateTitle">Visa datum</string>
+  <string id="ShowSecondsTitle">Visa sekunder</string>
+  <string id="SettingsTitle">Inställningar</string>
+  <string id="ThemeTitle">Tema</string>
+  <string id="ThemeRed">Röd</string>
+  <string id="ThemeOrange">Orange</string>
+  <string id="ThemeGreen">Grön</string>
+  <string id="ThemeBlue">Blå</string>
+
+  <string id="Ring1Title">Ring 1 (övre)</string>
+  <string id="Ring2Title">Ring 2 (mitten)</string>
+  <string id="Ring3Title">Ring 3 (nedre)</string>
+
+  <string id="MetricHeartRate">Puls</string>
+  <string id="MetricSteps">Steg</string>
+  <string id="MetricCalories">Kalorier</string>
+  <string id="MetricAltitude">Höjd</string>
+  <string id="MetricDistance">Distans</string>
+  <string id="MetricFloors">Våningar</string>
+  <string id="MetricNotifications">Aviseringar</string>
+  <string id="MetricActiveMinutes">Aktiva minuter</string>
+  <string id="MetricStress">Stress</string>
+  <string id="MetricBattery">Batteri</string>
+
+  <string id="DOW1">Sön</string>
+  <string id="DOW2">Mån</string>
+  <string id="DOW3">Tis</string>
+  <string id="DOW4">Ons</string>
+  <string id="DOW5">Tor</string>
+  <string id="DOW6">Fre</string>
+  <string id="DOW7">Lör</string>
+
+  <string id="MON1">Jan</string>
+  <string id="MON2">Feb</string>
+  <string id="MON3">Mar</string>
+  <string id="MON4">Apr</string>
+  <string id="MON5">Maj</string>
+  <string id="MON6">Jun</string>
+  <string id="MON7">Jul</string>
+  <string id="MON8">Aug</string>
+  <string id="MON9">Sep</string>
+  <string id="MON10">Okt</string>
+  <string id="MON11">Nov</string>
+  <string id="MON12">Dec</string>
+</strings>

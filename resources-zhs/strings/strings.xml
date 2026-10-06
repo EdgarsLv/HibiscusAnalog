@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">显示指标</string>
+  <string id="ShowDateTitle">显示日期</string>
+  <string id="ShowSecondsTitle">显示秒</string>
+  <string id="SettingsTitle">设置</string>
+  <string id="ThemeTitle">主题</string>
+  <string id="ThemeRed">红色</string>
+  <string id="ThemeOrange">橙色</string>
+  <string id="ThemeGreen">绿色</string>
+  <string id="ThemeBlue">蓝色</string>
+
+  <string id="Ring1Title">第1环（上）</string>
+  <string id="Ring2Title">第2环（中）</string>
+  <string id="Ring3Title">第3环（下）</string>
+
+  <string id="MetricHeartRate">心率</string>
+  <string id="MetricSteps">步数</string>
+  <string id="MetricCalories">卡路里</string>
+  <string id="MetricAltitude">海拔</string>
+  <string id="MetricDistance">距离</string>
+  <string id="MetricFloors">楼层</string>
+  <string id="MetricNotifications">通知</string>
+  <string id="MetricActiveMinutes">活动分钟</string>
+  <string id="MetricStress">压力</string>
+  <string id="MetricBattery">电池</string>
+
+  <string id="DOW1">日</string>
+  <string id="DOW2">一</string>
+  <string id="DOW3">二</string>
+  <string id="DOW4">三</string>
+  <string id="DOW5">四</string>
+  <string id="DOW6">五</string>
+  <string id="DOW7">六</string>
+
+  <string id="MON1">1月</string>
+  <string id="MON2">2月</string>
+  <string id="MON3">3月</string>
+  <string id="MON4">4月</string>
+  <string id="MON5">5月</string>
+  <string id="MON6">6月</string>
+  <string id="MON7">7月</string>
+  <string id="MON8">8月</string>
+  <string id="MON9">9月</string>
+  <string id="MON10">10月</string>
+  <string id="MON11">11月</string>
+  <string id="MON12">12月</string>
+</strings>

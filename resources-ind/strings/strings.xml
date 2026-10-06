@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Tampilkan Metrik</string>
+  <string id="ShowDateTitle">Tampilkan Tanggal</string>
+  <string id="ShowSecondsTitle">Tampilkan Detik</string>
+  <string id="SettingsTitle">Pengaturan</string>
+  <string id="ThemeTitle">Tema</string>
+  <string id="ThemeRed">Merah</string>
+  <string id="ThemeOrange">Oranye</string>
+  <string id="ThemeGreen">Hijau</string>
+  <string id="ThemeBlue">Biru</string>
+
+  <string id="Ring1Title">Cincin 1 (Atas)</string>
+  <string id="Ring2Title">Cincin 2 (Tengah)</string>
+  <string id="Ring3Title">Cincin 3 (Bawah)</string>
+
+  <string id="MetricHeartRate">Detak Jantung</string>
+  <string id="MetricSteps">Langkah</string>
+  <string id="MetricCalories">Kalori</string>
+  <string id="MetricAltitude">Ketinggian</string>
+  <string id="MetricDistance">Jarak</string>
+  <string id="MetricFloors">Lantai</string>
+  <string id="MetricNotifications">Notifikasi</string>
+  <string id="MetricActiveMinutes">Menit Aktif</string>
+  <string id="MetricStress">Stres</string>
+  <string id="MetricBattery">Baterai</string>
+
+  <string id="DOW1">Min</string>
+  <string id="DOW2">Sen</string>
+  <string id="DOW3">Sel</string>
+  <string id="DOW4">Rab</string>
+  <string id="DOW5">Kam</string>
+  <string id="DOW6">Jum</string>
+  <string id="DOW7">Sab</string>
+
+  <string id="MON1">Jan</string>
+  <string id="MON2">Feb</string>
+  <string id="MON3">Mar</string>
+  <string id="MON4">Apr</string>
+  <string id="MON5">Mei</string>
+  <string id="MON6">Jun</string>
+  <string id="MON7">Jul</string>
+  <string id="MON8">Agu</string>
+  <string id="MON9">Sep</string>
+  <string id="MON10">Okt</string>
+  <string id="MON11">Nov</string>
+  <string id="MON12">Des</string>
+</strings>

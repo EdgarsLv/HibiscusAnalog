@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Pokaż metryki</string>
+  <string id="ShowDateTitle">Pokaż datę</string>
+  <string id="ShowSecondsTitle">Pokaż sekundy</string>
+  <string id="SettingsTitle">Ustawienia</string>
+  <string id="ThemeTitle">Motyw</string>
+  <string id="ThemeRed">Czerwony</string>
+  <string id="ThemeOrange">Pomarańczowy</string>
+  <string id="ThemeGreen">Zielony</string>
+  <string id="ThemeBlue">Niebieski</string>
+
+  <string id="Ring1Title">Pierścień 1 (górny)</string>
+  <string id="Ring2Title">Pierścień 2 (środkowy)</string>
+  <string id="Ring3Title">Pierścień 3 (dolny)</string>
+
+  <string id="MetricHeartRate">Tętno</string>
+  <string id="MetricSteps">Kroki</string>
+  <string id="MetricCalories">Kalorie</string>
+  <string id="MetricAltitude">Wysokość</string>
+  <string id="MetricDistance">Dystans</string>
+  <string id="MetricFloors">Piętra</string>
+  <string id="MetricNotifications">Powiadomienia</string>
+  <string id="MetricActiveMinutes">Aktywne minuty</string>
+  <string id="MetricStress">Stres</string>
+  <string id="MetricBattery">Bateria</string>
+
+  <string id="DOW1">Nie</string>
+  <string id="DOW2">Pon</string>
+  <string id="DOW3">Wto</string>
+  <string id="DOW4">Śro</string>
+  <string id="DOW5">Czw</string>
+  <string id="DOW6">Pią</string>
+  <string id="DOW7">Sob</string>
+
+  <string id="MON1">Sty</string>
+  <string id="MON2">Lut</string>
+  <string id="MON3">Mar</string>
+  <string id="MON4">Kwi</string>
+  <string id="MON5">Maj</string>
+  <string id="MON6">Cze</string>
+  <string id="MON7">Lip</string>
+  <string id="MON8">Sie</string>
+  <string id="MON9">Wrz</string>
+  <string id="MON10">Paź</string>
+  <string id="MON11">Lis</string>
+  <string id="MON12">Gru</string>
+</strings>

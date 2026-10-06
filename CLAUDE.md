@@ -545,6 +545,33 @@ per supported resolution tier), one new `<listEntry>` in the phone-side
 settings list, one new named color constant, and one new branch in each of
 the two lookup functions above. Nothing else in the drawing code changes.
 
+## Localization: language-qualified strings do NOT fall back to the base file
+
+The `resources-<lang>/` qualifier folders used for drawables/fonts (see above)
+silently fall back to the base `resources/` folder for any resource id a
+specific folder doesn't redeclare — that's how `LauncherIcon` works being
+declared only once project-wide. **`resources-<lang>/strings/strings.xml`
+does not behave the same way.** Omitting a string id there (expecting it to
+inherit the base English value) produces a real build warning per missing id,
+per device, e.g.:
+
+```
+WARNING: d2mach2pro: String id 'AppName' undefined for language 'hun'.
+```
+
+This was hit by deliberately leaving `AppName` out of every translated
+`resources-<lang>/strings/strings.xml` (reasoning: it's a brand name, keep it
+English everywhere, let it inherit) — it does not inherit. Every
+language-qualified `strings.xml` must fully redeclare **every** string id the
+code/menus actually reference, including ones you don't want translated
+(`AppName` included) — just repeat the same English value verbatim in that
+case rather than omitting the id.
+
+Folder naming matches the exact 3-letter code used in `manifest.xml`'s
+`<iq:language>` entries (Garmin's own codes, not always standard ISO 639-2:
+`fre`/`deu`/`dut` rather than `fra`/`ger`/`nld`) — e.g. `<iq:language>jpn</iq:language>`
+pairs with `resources-jpn/strings/strings.xml`.
+
 ## Connect IQ Store submission: image validation gotchas
 
 Submitting a new app through the Store's web portal (apps.garmin.com developer

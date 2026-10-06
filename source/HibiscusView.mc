@@ -53,6 +53,8 @@ class HibiscusView extends WatchUi.WatchFace {
     private var _scale as UiScale?;
     private var _valueFont as FontResource?;
     private var _dayOfMonthFont as FontResource?;
+    private var _dayOfWeekNames as Array<String>?;
+    private var _monthNames as Array<String>?;
     // SVG icon bitmaps for the metric rings, indexed by METRIC_* id (one
     // variant per device resolution — see resources-round-*/drawables/).
     private var _metricIcons as Array<BitmapResource>?;
@@ -151,6 +153,36 @@ class HibiscusView extends WatchUi.WatchFace {
         _scale = new UiScale(dc);
         _valueFont = WatchUi.loadResource(Rez.Fonts.ValueFont) as FontResource;
         _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
+
+        // Indexed to match Gregorian.info's FORMAT_SHORT numbering (1-based:
+        // day_of_week 1=Sunday..7=Saturday, month 1=January..12=December).
+        // Translated ourselves instead of trusting Gregorian.info's own
+        // FORMAT_MEDIUM text — some locales (e.g. Chinese) return garbled
+        // strings from that API on-device even though the same resource
+        // string ids render fine everywhere else in the app.
+        _dayOfWeekNames = [
+            Application.loadResource(Rez.Strings.DOW1) as String,
+            Application.loadResource(Rez.Strings.DOW2) as String,
+            Application.loadResource(Rez.Strings.DOW3) as String,
+            Application.loadResource(Rez.Strings.DOW4) as String,
+            Application.loadResource(Rez.Strings.DOW5) as String,
+            Application.loadResource(Rez.Strings.DOW6) as String,
+            Application.loadResource(Rez.Strings.DOW7) as String,
+        ];
+        _monthNames = [
+            Application.loadResource(Rez.Strings.MON1) as String,
+            Application.loadResource(Rez.Strings.MON2) as String,
+            Application.loadResource(Rez.Strings.MON3) as String,
+            Application.loadResource(Rez.Strings.MON4) as String,
+            Application.loadResource(Rez.Strings.MON5) as String,
+            Application.loadResource(Rez.Strings.MON6) as String,
+            Application.loadResource(Rez.Strings.MON7) as String,
+            Application.loadResource(Rez.Strings.MON8) as String,
+            Application.loadResource(Rez.Strings.MON9) as String,
+            Application.loadResource(Rez.Strings.MON10) as String,
+            Application.loadResource(Rez.Strings.MON11) as String,
+            Application.loadResource(Rez.Strings.MON12) as String,
+        ];
 
         // Indexed by METRIC_* id — keep this order in sync with the constants above.
         _metricIcons = [
@@ -435,10 +467,16 @@ class HibiscusView extends WatchUi.WatchFace {
     // font's own measured height, so the gaps stay visually even no matter
     // which day-of-month font file is active for the device's resolution.
     private function drawDate(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
-        var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
-        var dayOfWeekText = info.day_of_week.toUpper();
+        // FORMAT_SHORT gives numeric day_of_week (1=Sun..7=Sat) and month
+        // (1=Jan..12=Dec) — used purely as an index into our own translated
+        // DOW*/MON* strings rather than Gregorian.info's own localized text
+        // (which renders garbled on-device for some locales, e.g. Chinese).
+        var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        var dayOfWeekNames = _dayOfWeekNames as Array<String>;
+        var monthNames = _monthNames as Array<String>;
+        var dayOfWeekText = dayOfWeekNames[info.day_of_week - 1].toUpper();
         var dayOfMonthText = info.day.toString();
-        var monthLine = info.month.toUpper();
+        var monthLine = monthNames[info.month - 1].toUpper();
         var dayOfMonthFont = _dayOfMonthFont as FontResource;
 
         var dateX = centerX + scale.x(DATE_X_OFFSET);

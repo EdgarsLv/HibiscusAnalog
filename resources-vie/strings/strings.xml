@@ -1,0 +1,52 @@
+<strings
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
+>
+  <string id="AppName">Hibiscus Analog</string>
+
+  <string id="ShowMetricsTitle">Hiện chỉ số</string>
+  <string id="ShowDateTitle">Hiện ngày</string>
+  <string id="ShowSecondsTitle">Hiện giây</string>
+  <string id="SettingsTitle">Cài đặt</string>
+  <string id="ThemeTitle">Chủ đề</string>
+  <string id="ThemeRed">Đỏ</string>
+  <string id="ThemeOrange">Cam</string>
+  <string id="ThemeGreen">Xanh lá</string>
+  <string id="ThemeBlue">Xanh dương</string>
+
+  <string id="Ring1Title">Vòng 1 (trên)</string>
+  <string id="Ring2Title">Vòng 2 (giữa)</string>
+  <string id="Ring3Title">Vòng 3 (dưới)</string>
+
+  <string id="MetricHeartRate">Nhịp tim</string>
+  <string id="MetricSteps">Số bước</string>
+  <string id="MetricCalories">Calo</string>
+  <string id="MetricAltitude">Độ cao</string>
+  <string id="MetricDistance">Khoảng cách</string>
+  <string id="MetricFloors">Số tầng</string>
+  <string id="MetricNotifications">Thông báo</string>
+  <string id="MetricActiveMinutes">Phút hoạt động</string>
+  <string id="MetricStress">Căng thẳng</string>
+  <string id="MetricBattery">Pin</string>
+
+  <string id="DOW1">CN</string>
+  <string id="DOW2">T2</string>
+  <string id="DOW3">T3</string>
+  <string id="DOW4">T4</string>
+  <string id="DOW5">T5</string>
+  <string id="DOW6">T6</string>
+  <string id="DOW7">T7</string>
+
+  <string id="MON1">Th1</string>
+  <string id="MON2">Th2</string>
+  <string id="MON3">Th3</string>
+  <string id="MON4">Th4</string>
+  <string id="MON5">Th5</string>
+  <string id="MON6">Th6</string>
+  <string id="MON7">Th7</string>
+  <string id="MON8">Th8</string>
+  <string id="MON9">Th9</string>
+  <string id="MON10">T10</string>
+  <string id="MON11">T11</string>
+  <string id="MON12">T12</string>
+</strings>
