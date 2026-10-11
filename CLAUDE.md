@@ -572,6 +572,67 @@ Folder naming matches the exact 3-letter code used in `manifest.xml`'s
 `fre`/`deu`/`dut` rather than `fra`/`ger`/`nld`) — e.g. `<iq:language>jpn</iq:language>`
 pairs with `resources-jpn/strings/strings.xml`.
 
+## Always-on display (AMOLED sleep mode): `_isAwake` flag in `onUpdate()`
+
+Many of this project's target devices (venu, epix, d2mach, vivoactive,
+fr965/970, etc.) are AMOLED and support an always-on low-power display mode —
+and per Garmin's watch-face UX guidelines, users can disable the
+raise-to-wake gesture entirely, so an AMOLED watch face **is expected to
+implement always-on mode**, not treat it as optional polish.
+
+**Use an `_isAwake` boolean, not `onPartialUpdate()`.** On AMOLED, the system
+keeps calling the normal `onUpdate(dc)` in always-on mode (once a minute) —
+it does not switch to `onPartialUpdate()`, which is the MIP/transflective
+once-per-second mechanism. A first attempt here implemented the low-power
+frame in `onPartialUpdate()`; `onUpdate()` kept drawing the full photo
+background in sleep and the simulator reported ~32% luminance. The pattern
+that works (and that every other watch face built in these projects uses):
+
+```monkeyc
+private var _isAwake as Boolean = true;
+
+function onExitSleep() as Void { _isAwake = true;  WatchUi.requestUpdate(); }
+function onEnterSleep() as Void { _isAwake = false; WatchUi.requestUpdate(); }
+
+function onUpdate(dc as Dc) as Void {
+    if (!_isAwake) {
+        drawAlwaysOn(dc);   // minimal frame, see constraints below
+        return;             // skip View.onUpdate() so the background photo isn't drawn
+    }
+    View.onUpdate(dc);
+    // ...full-detail drawing
+}
+```
+
+Garmin's guidelines for what the always-on frame may contain:
+
+- Updates happen roughly **once a minute**.
+- Each update may light **no more than ~10% of the display's pixels** —
+  immediately rules out redrawing the full photographic background or the
+  colored metric rings; this project draws solid black (off pixels on AMOLED),
+  the hour marks, and the real hour/minute hand shapes as thin accent-colored
+  outlines (traced edge by edge — `Dc` has no `drawPolygon`) rather than filled.
+- Avoid large white/blue areas — use light gray instead (`Graphics.COLOR_LT_GRAY`
+  here, not the theme accent colors or white).
+- No seconds hand in this mode (there's nothing meaningful to tick once a
+  minute anyway, and this project hides it entirely rather than showing a
+  stale frozen position).
+- Minimize perfectly static elements (hand pivot, numerals that never move)
+  for burn-in; where one must exist, nudge it a few pixels (Garmin suggests
+  up to 4px) on a rotation rather than pinning it to the same pixels forever
+  — implemented here as a small lookup table of (dx, dy) offsets indexed by
+  the current minute.
+
+No manifest change or extra permission is needed. Calling
+`WatchUi.requestUpdate()` in both sleep callbacks makes the switch between
+the two frames immediate rather than waiting for the next natural tick.
+
+Source for these specific numbers: Garmin's watch-face UX guidelines page
+(`developer.garmin.com/connect-iq/user-experience-guidelines/watch-faces/`) —
+like other pages on that site it renders via client-side JS and returns an
+empty shell to a plain fetch; routing through a readability proxy
+(`https://r.jina.ai/<url>`) got the actual guideline text.
+
 ## Connect IQ Store submission: image validation gotchas
 
 Submitting a new app through the Store's web portal (apps.garmin.com developer

@@ -55,6 +55,7 @@ class HibiscusView extends WatchUi.WatchFace {
     private var _dayOfMonthFont as FontResource?;
     private var _dayOfWeekNames as Array<String>?;
     private var _monthNames as Array<String>?;
+    private var _isAwake as Boolean = true;
     // SVG icon bitmaps for the metric rings, indexed by METRIC_* id (one
     // variant per device resolution — see resources-round-*/drawables/).
     private var _metricIcons as Array<BitmapResource>?;
@@ -207,6 +208,11 @@ class HibiscusView extends WatchUi.WatchFace {
 
     // Update the view
     function onUpdate(dc as Dc) as Void {
+        if (!_isAwake) {
+            drawAlwaysOn(dc);
+            return;
+        }
+
         // Call the parent onUpdate function to redraw the layout (background)
         View.onUpdate(dc);
 
@@ -257,7 +263,7 @@ class HibiscusView extends WatchUi.WatchFace {
         var clockRadius = centerX < centerY ? centerX : centerY;
         var scale = _scale as UiScale;
 
-        drawHourTicks(dc, centerX, centerY, clockRadius, scale);
+        drawHourTicks(dc, centerX, centerY, clockRadius, scale, false);
 
         if (Application.Properties.getValue("ShowDate")) {
             drawDate(dc, centerX, centerY, scale);
@@ -305,8 +311,10 @@ class HibiscusView extends WatchUi.WatchFace {
 
     // Short hour marks around the rim: red at the cardinal hours (12/3/6/9),
     // otherwise black on the white half (1/2/4/5) and white on the black half
-    // (7/8/10/11), matching the background artwork's split coloring.
-    private function drawHourTicks(dc as Dc, centerX as Number, centerY as Number, clockRadius as Number, scale as UiScale) as Void {
+    // (7/8/10/11), matching the background artwork's split coloring. In
+    // always-on mode there's no artwork behind them, so the non-cardinal
+    // marks all go light gray instead.
+    private function drawHourTicks(dc as Dc, centerX as Number, centerY as Number, clockRadius as Number, scale as UiScale, alwaysOn as Boolean) as Void {
         var tickLength = scale.x(TICK_LENGTH);
         var outerRadius = clockRadius - scale.x(TICK_EDGE_INSET);
         var innerRadius = outerRadius - tickLength;
@@ -318,6 +326,9 @@ class HibiscusView extends WatchUi.WatchFace {
             if (hour == 12 || hour == 3 || hour == 6 || hour == 9) {
                 color = COLOR_ACCENT;
                 penWidth = scale.x(TICK_WIDTH_ACCENT).toNumber();
+            } else if (alwaysOn) {
+                color = COLOR_GRAY_LIGHT;
+                penWidth = scale.x(TICK_WIDTH_NORMAL).toNumber();
             } else if (hour == 1 || hour == 2 || hour == 4 || hour == 5) {
                 color = COLOR_DARK;
                 penWidth = scale.x(TICK_WIDTH_NORMAL).toNumber();
@@ -549,10 +560,80 @@ class HibiscusView extends WatchUi.WatchFace {
 
     // The user has just looked at their watch. Timers and animations may be started here.
     function onExitSleep() as Void {
+        _isAwake = true;
+        WatchUi.requestUpdate();
     }
 
     // Terminate any active timers and prepare for slow updates.
     function onEnterSleep() as Void {
+        _isAwake = false;
+        WatchUi.requestUpdate();
+    }
+
+    // Small (dx, dy) offsets, all within Garmin's suggested +/-4px burn-in
+    // range, cycled by minute so the always-on frame's lit pixels don't sit
+    // in the exact same spot for hours at a time.
+    private const AOD_PIXEL_SHIFTS = [
+        [0, 0], [3, 1], [-2, 3], [-4, 0], [-1, -3], [2, -2],
+    ];
+
+    // Always-on (AMOLED sleep) frame, drawn from onUpdate() while !_isAwake.
+    // Garmin caps always-on at ~10% lit pixels, so no background photo, rings,
+    // date or seconds: hour marks plus the real hand shapes as thin
+    // accent-colored outlines (filled hands would light too much). Everything
+    // shifts a few pixels each minute against burn-in.
+    private function drawAlwaysOn(dc as Dc) as Void {
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+        updateAccentColor();
+        COLOR_ACCENT = dimColor(COLOR_ACCENT, AOD_DIM_FACTOR);
+
+        var clockTime = System.getClockTime();
+        var hours = clockTime.hour % 12;
+        var minutes = clockTime.min;
+
+        var shift = AOD_PIXEL_SHIFTS[minutes % AOD_PIXEL_SHIFTS.size()];
+        var centerX = dc.getWidth() / 2 + shift[0];
+        var centerY = dc.getHeight() / 2 + shift[1];
+        var clockRadius = (dc.getWidth() < dc.getHeight() ? dc.getWidth() : dc.getHeight()) / 2;
+        var scale = _scale as UiScale;
+
+        drawHourTicks(dc, centerX, centerY, clockRadius, scale, true);
+
+        var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
+        var minuteAngle = minutes * (2 * Math.PI / 60);
+        var hourLengthScale = (clockRadius * HOUR_HAND_LENGTH_RATIO) / HAND_TIP_LENGTH;
+        var minuteLengthScale = (clockRadius * MINUTE_HAND_LENGTH_RATIO) / HAND_TIP_LENGTH;
+
+        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        drawHandOutline(dc, centerX, centerY, hourAngle, hourLengthScale, hourLengthScale);
+        drawHandOutline(dc, centerX, centerY, minuteAngle, minuteLengthScale, hourLengthScale * MINUTE_HAND_WIDTH_RATIO);
+
+        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(centerX, centerY, scale.x(HUB_INNER_RADIUS + 1));
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(centerX, centerY, scale.x(HUB_INNER_RADIUS - 1));
+    }
+
+    private const AOD_DIM_FACTOR = 0.7; // always-on accent brightness, fraction of the normal theme color
+
+    private function dimColor(color as Number, factor as Float) as Number {
+        var r = (((color >> 16) & 0xFF) * factor).toNumber();
+        var g = (((color >> 8) & 0xFF) * factor).toNumber();
+        var b = ((color & 0xFF) * factor).toNumber();
+        return (r << 16) | (g << 8) | b;
+    }
+
+    // Dc has no drawPolygon, so trace the hand's outer contour edge by edge.
+    private function drawHandOutline(dc as Dc, centerX as Number, centerY as Number, angle as Float, lengthScale as Float, widthScale as Float) as Void {
+        var points = transformPoints(HAND_OUTER_POINTS, centerX, centerY, angle, lengthScale, widthScale);
+        var count = points.size();
+        for (var i = 0; i < count; i++) {
+            var from = points[i] as Array<Numeric>;
+            var to = points[(i + 1) % count] as Array<Numeric>;
+            dc.drawLine(from[0], from[1], to[0], to[1]);
+        }
     }
 
 }
