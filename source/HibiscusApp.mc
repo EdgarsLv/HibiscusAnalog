@@ -18,7 +18,7 @@ class HibiscusApp extends Application.AppBase {
 
     // Return the initial view of your application here
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [ new HibiscusView() ];
+        return [ new HibiscusView(), new HibiscusDelegate() ];
     }
 
     // On-device settings menu (long-press on the watch face)

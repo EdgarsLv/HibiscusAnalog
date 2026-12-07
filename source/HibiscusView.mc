@@ -1,5 +1,6 @@
 import Toybox.ActivityMonitor;
 import Toybox.Application;
+import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -208,6 +209,10 @@ class HibiscusView extends WatchUi.WatchFace {
 
     // Update the view
     function onUpdate(dc as Dc) as Void {
+        // Touch areas are re-registered by each element as it is drawn (none
+        // in always-on mode), so they always match the current layout.
+        Touch.clear();
+
         if (!_isAwake) {
             drawAlwaysOn(dc);
             return;
@@ -390,6 +395,9 @@ class HibiscusView extends WatchUi.WatchFace {
 
         dc.setColor(iconColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, metricValueText(metricId), Graphics.TEXT_JUSTIFY_CENTER);
+
+        // Touch-and-hold opens Garmin's own screen for this metric
+        Touch.addAround(ringX, ringY, radius, radius, Touch.metricType(metricId));
     }
 
     // Formats the current value for a METRIC_* id as display text, or "--"
@@ -506,6 +514,20 @@ class HibiscusView extends WatchUi.WatchFace {
 
         dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dateX, monthY, DATE_MONTH_FONT, monthLine, centerV);
+
+        // Touch-and-hold on the whole date block opens the calendar
+        var dateWidth = dc.getTextWidthInPixels(dayOfWeekText, DATE_DAY_OF_WEEK_FONT);
+        var dayOfMonthWidth = dc.getTextWidthInPixels(dayOfMonthText, dayOfMonthFont);
+        var monthWidth = dc.getTextWidthInPixels(monthLine, DATE_MONTH_FONT);
+        if (dayOfMonthWidth > dateWidth) { dateWidth = dayOfMonthWidth; }
+        if (monthWidth > dateWidth) { dateWidth = monthWidth; }
+        Touch.add(
+            dateX - dateWidth / 2.0,
+            dayOfWeekY + scale.y(6) - dc.getFontHeight(DATE_DAY_OF_WEEK_FONT) / 2.0,
+            dateX + dateWidth / 2.0,
+            monthY + dc.getFontHeight(DATE_MONTH_FONT) / 2.0,
+            Complications.COMPLICATION_TYPE_CALENDAR_EVENTS
+        );
     }
 
     // Latest heart rate sample, or null if the device/sim has none available.
