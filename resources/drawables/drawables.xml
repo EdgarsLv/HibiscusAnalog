@@ -3,4 +3,24 @@
   xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
 >
   <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
+
+  <!-- Backgrounds: 466 px sources, scaled by the compiler to each screen. -->
+  <bitmap id="BackgroundImage" filename="HibiscusRed.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" />
+  <bitmap id="BackgroundImageOrange" filename="HibiscusOrange.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" />
+  <bitmap id="BackgroundImageGreen" filename="HibiscusGreen.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" />
+  <bitmap id="BackgroundImageBlue" filename="HibiscusBlue.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" />
+
+  <!-- Metric icons, tinted at runtime (needs automaticPalette="false" + png).
+       Default 5.8% of the screen; heart/floors/steps/notifications are
+       optically balanced (smaller/larger) to look the same size. -->
+  <bitmap id="IconHeart" filename="heart.svg" scaleX="5.3%" scaleY="5.3%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSteps" filename="boot.svg" scaleX="5.5%" scaleY="5.5%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconCalories" filename="fire.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconAltitude" filename="altitude.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconDistance" filename="distance.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconFloors" filename="floors.svg" scaleX="5.3%" scaleY="5.3%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconNotifications" filename="notifications.svg" scaleX="6%" scaleY="6%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconActiveMinutes" filename="time.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconStress" filename="brain.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconBattery" filename="bolt.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
 </drawables>

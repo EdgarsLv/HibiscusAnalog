@@ -223,19 +223,19 @@ class HibiscusView extends WatchUi.WatchFace {
         [0, -120], [6, -112], [9, -101], [9.5, -88], [8.5, -70], [7, -48], [5, -25], [3, -5],
         [5, 12], [8, 25], [9, 34], [6, 42], [0, 49], [-6, 42], [-9, 34], [-8, 25],
         [-5, 12], [-3, -5], [-5, -25], [-7, -48], [-8.5, -70], [-9.5, -88], [-9, -101], [-6, -112],
-    ];
+    ] as Array<Array<Numeric> >;
 
     private const HAND_WHITE_POINTS = [
         [0, -117], [5, -110], [7.5, -100], [8, -88], [7, -70], [5.8, -48], [4, -25], [2, -5],
         [4, 12], [6.5, 25], [7.5, 33], [5, 40], [0, 46], [-5, 40], [-7.5, 33], [-6.5, 25],
         [-4, 12], [-2, -5], [-4, -25], [-5.8, -48], [-7, -70], [-8, -88], [-7.5, -100], [-5, -110],
-    ];
+    ] as Array<Array<Numeric> >;
 
     private const HAND_CORE_POINTS = [
         [0, -114], [4, -108], [6, -99], [6.5, -88], [5.7, -70], [4.5, -48], [3, -25], [1, -5],
         [3, 12], [5, 25], [6, 32], [4, 38], [0, 43], [-4, 38], [-6, 32], [-5, 25],
         [-3, 12], [-1, -5], [-3, -25], [-4.5, -48], [-5.7, -70], [-6.5, -88], [-6, -99], [-4, -108],
-    ];
+    ] as Array<Array<Numeric> >;
 
     private function updateAccentColor() as Void {
         var theme = Application.Properties.getValue("Theme") as Number;
@@ -437,8 +437,7 @@ class HibiscusView extends WatchUi.WatchFace {
             return "--";
         }
 
-        var iterator = SensorHistory.getElevationHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST });
-        var sample = iterator != null ? iterator.next() : null;
+        var sample = SensorHistory.getElevationHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST }).next();
         if (sample == null || sample.data == null) {
             return "--";
         }
@@ -466,8 +465,7 @@ class HibiscusView extends WatchUi.WatchFace {
             return "--";
         }
 
-        var iterator = SensorHistory.getStressHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST });
-        var sample = iterator != null ? iterator.next() : null;
+        var sample = SensorHistory.getStressHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST }).next();
         return (sample != null && sample.data != null) ? sample.data.format("%d") : "--";
     }
 
@@ -516,8 +514,7 @@ class HibiscusView extends WatchUi.WatchFace {
             return null;
         }
 
-        var iterator = SensorHistory.getHeartRateHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST });
-        var sample = iterator != null ? iterator.next() : null;
+        var sample = SensorHistory.getHeartRateHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST }).next();
         return sample != null ? sample.data : null;
     }
 

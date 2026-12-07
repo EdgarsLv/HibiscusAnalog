@@ -3,8 +3,8 @@ import Toybox.Lang;
 import Toybox.WatchUi;
 
 // Theme property values, in display order.
-const THEME_NAMES = [Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen, Rez.Strings.ThemeBlue];
-const THEME_VALUES = [0, 1, 2, 3];
+const THEME_NAMES = [Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen, Rez.Strings.ThemeBlue] as Array<ResourceId>;
+const THEME_VALUES = [0, 1, 2, 3] as Array<Number>;
 
 // Ring1Metric/Ring2Metric/Ring3Metric property values, in display order.
 // Must stay in sync with the METRIC_* constants in HibiscusView.mc.
@@ -19,16 +19,16 @@ const METRIC_NAMES = [
     Rez.Strings.MetricActiveMinutes,
     Rez.Strings.MetricStress,
     Rez.Strings.MetricBattery,
-];
-const METRIC_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+] as Array<ResourceId>;
+const METRIC_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as Array<Number>;
 
 // METRIC_NAMES/METRIC_VALUES filtered down to what isMetricSupported() (see
 // HibiscusView.mc) says this device actually has, so an unsupported metric is
 // never selectable in the first place — the other half of the two-places
 // guard described in CLAUDE.md; the render-path half lives in
 // HibiscusView.metricValueText().
-function supportedMetricNames() as Array {
-    var names = [];
+function supportedMetricNames() as Array<ResourceId> {
+    var names = [] as Array<ResourceId>;
     for (var i = 0; i < METRIC_VALUES.size(); i++) {
         if (isMetricSupported(METRIC_VALUES[i])) {
             names.add(METRIC_NAMES[i]);
@@ -37,8 +37,8 @@ function supportedMetricNames() as Array {
     return names;
 }
 
-function supportedMetricValues() as Array {
-    var values = [];
+function supportedMetricValues() as Array<Number> {
+    var values = [] as Array<Number>;
     for (var i = 0; i < METRIC_VALUES.size(); i++) {
         if (isMetricSupported(METRIC_VALUES[i])) {
             values.add(METRIC_VALUES[i]);
@@ -87,7 +87,7 @@ class HibiscusSettingsMenu extends WatchUi.Menu2 {
 
     // Adds a MenuItem showing the current value's name as its sub-label;
     // HibiscusSettingsMenuDelegate.onSelect() opens the matching picker.
-    private function addValueItem(title, names as Array, values as Array, propertyKey as String, id as Symbol) as Void {
+    private function addValueItem(title as ResourceId, names as Array<ResourceId>, values as Array<Number>, propertyKey as String, id as Symbol) as Void {
         var current = Application.Properties.getValue(propertyKey);
         var index = values.indexOf(current);
         var name = index >= 0 ? names[index] : names[0];
@@ -127,7 +127,7 @@ class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         }
     }
 
-    private function pushValuePicker(title, names as Array, values as Array, propertyKey as String, parentItem as WatchUi.MenuItem) as Void {
+    private function pushValuePicker(title as ResourceId, names as Array<ResourceId>, values as Array<Number>, propertyKey as String, parentItem as WatchUi.MenuItem) as Void {
         WatchUi.pushView(
             new HibiscusValueMenu(title, names, values, propertyKey),
             new HibiscusValueMenuDelegate(propertyKey, names, values, parentItem),
@@ -141,7 +141,7 @@ class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
 // writes the chosen value back to `propertyKey` on selection.
 class HibiscusValueMenu extends WatchUi.Menu2 {
 
-    function initialize(title, names as Array, values as Array, propertyKey as String) {
+    function initialize(title as ResourceId, names as Array<ResourceId>, values as Array<Number>, propertyKey as String) {
         Menu2.initialize({ :title => title });
 
         var current = Application.Properties.getValue(propertyKey);
@@ -160,14 +160,14 @@ class HibiscusValueMenu extends WatchUi.Menu2 {
 class HibiscusValueMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     private var _propertyKey as String;
-    private var _names as Array;
-    private var _values as Array;
+    private var _names as Array<ResourceId>;
+    private var _values as Array<Number>;
     // The parent menu's item that opened this picker (e.g. "Theme"), so its
     // sub-label can be refreshed to match the new selection before popping
     // back — otherwise it keeps showing the value it was constructed with.
     private var _parentItem as WatchUi.MenuItem;
 
-    function initialize(propertyKey as String, names as Array, values as Array, parentItem as WatchUi.MenuItem) {
+    function initialize(propertyKey as String, names as Array<ResourceId>, values as Array<Number>, parentItem as WatchUi.MenuItem) {
         Menu2InputDelegate.initialize();
         _propertyKey = propertyKey;
         _names = names;
