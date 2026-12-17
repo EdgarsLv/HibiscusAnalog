@@ -7,6 +7,7 @@
   <!-- Generated together by tools/New-HibiscusLayers.ps1. Keep both layers aligned. -->
   <bitmap id="BackgroundImage" filename="HibiscusBase.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" />
   <bitmap id="FlowerMask" filename="HibiscusFlowers.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="EdgeShadow" filename="EdgeShadow.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
 
   <!-- Metric icons, tinted at runtime (needs automaticPalette="false" + png).
        Default 5.8% of the screen; heart/floors/steps/notifications are

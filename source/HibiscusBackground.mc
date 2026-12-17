@@ -32,6 +32,7 @@ class HibiscusBackground extends WatchUi.Drawable {
 
     private var _base as BitmapResource;
     private var _flowers as BitmapResource;
+    private var _edgeShadow as BitmapResource;
 
     function initialize() {
         var dictionary = {
@@ -41,11 +42,14 @@ class HibiscusBackground extends WatchUi.Drawable {
         Drawable.initialize(dictionary);
         _base = WatchUi.loadResource(Rez.Drawables.BackgroundImage) as BitmapResource;
         _flowers = WatchUi.loadResource(Rez.Drawables.FlowerMask) as BitmapResource;
+        _edgeShadow = WatchUi.loadResource(Rez.Drawables.EdgeShadow) as BitmapResource;
     }
 
     function draw(dc as Dc) as Void {
         dc.drawBitmap(0, 0, _base);
         dc.drawBitmap2(0, 0, _flowers, { :tintColor => themeColors()[0] });
+        // Shade the artwork beneath the hour markers, hands and metrics.
+        dc.drawBitmap(0, 0, _edgeShadow);
     }
 
 }
