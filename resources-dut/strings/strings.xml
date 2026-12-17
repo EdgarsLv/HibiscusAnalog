@@ -21,6 +21,21 @@
   <string id="ThemeMint">Mintgroen</string>
   <string id="ThemeSkyBlue">Hemelsblauw</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Bordeaux</string>
+  <string id="ThemeRoseGold">Roségoud</string>
+  <string id="ThemeLavender">Lavendel</string>
+  <string id="ThemeEmerald">Smaragdgroen</string>
+  <string id="ThemeSapphire">Saffierblauw</string>
+  <string id="ThemeIceBlue">IJsblauw</string>
+  <string id="AccentTitle">Accentkleur</string>
+  <string id="MatchTheme">Volgens thema</string>
+  <string id="HandStyleTitle">Wijzerstijl</string>
+  <string id="HandClassic">Klassiek</string>
+  <string id="HandSkeleton">Skelet</string>
+  <string id="HandModern">Modern</string>
+  <string id="MinimalistTitle">Minimalistische modus</string>
+  <string id="CalorieScaleTitle">Calorieschaal</string>
+  <string id="Selected">Geselecteerd</string>
 
   <string id="Ring1Title">Ring 1 (boven)</string>
   <string id="Ring2Title">Ring 2 (midden)</string>

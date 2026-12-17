@@ -21,6 +21,21 @@
   <string id="ThemeMint">ミント</string>
   <string id="ThemeSkyBlue">空色</string>
   <string id="ThemeMagenta">マゼンタ</string>
+  <string id="ThemeBurgundy">バーガンディ</string>
+  <string id="ThemeRoseGold">ローズゴールド</string>
+  <string id="ThemeLavender">ラベンダー</string>
+  <string id="ThemeEmerald">エメラルド</string>
+  <string id="ThemeSapphire">サファイア</string>
+  <string id="ThemeIceBlue">アイスブルー</string>
+  <string id="AccentTitle">アクセントカラー</string>
+  <string id="MatchTheme">テーマに合わせる</string>
+  <string id="HandStyleTitle">針のスタイル</string>
+  <string id="HandClassic">クラシック</string>
+  <string id="HandSkeleton">スケルトン</string>
+  <string id="HandModern">モダン</string>
+  <string id="MinimalistTitle">シンプルモード</string>
+  <string id="CalorieScaleTitle">カロリー目盛り</string>
+  <string id="Selected">選択中</string>
 
   <string id="Ring1Title">リング1（上）</string>
   <string id="Ring2Title">リング2（中央）</string>

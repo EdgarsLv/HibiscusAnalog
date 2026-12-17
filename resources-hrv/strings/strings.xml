@@ -21,6 +21,21 @@
   <string id="ThemeMint">Mentol zelena</string>
   <string id="ThemeSkyBlue">Nebesko plava</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Bordo</string>
+  <string id="ThemeRoseGold">Ružičasto zlato</string>
+  <string id="ThemeLavender">Lavanda</string>
+  <string id="ThemeEmerald">Smaragdna</string>
+  <string id="ThemeSapphire">Safirna</string>
+  <string id="ThemeIceBlue">Ledeno plava</string>
+  <string id="AccentTitle">Boja naglaska</string>
+  <string id="MatchTheme">Prema temi</string>
+  <string id="HandStyleTitle">Stil kazaljki</string>
+  <string id="HandClassic">Klasične</string>
+  <string id="HandSkeleton">Šuplje</string>
+  <string id="HandModern">Moderne</string>
+  <string id="MinimalistTitle">Minimalistički način</string>
+  <string id="CalorieScaleTitle">Skala kalorija</string>
+  <string id="Selected">Odabrano</string>
 
   <string id="Ring1Title">Prsten 1 (gornji)</string>
   <string id="Ring2Title">Prsten 2 (srednji)</string>

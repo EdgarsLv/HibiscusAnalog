@@ -21,6 +21,21 @@
   <string id="ThemeMint">Ментово</string>
   <string id="ThemeSkyBlue">Небесносиньо</string>
   <string id="ThemeMagenta">Магента</string>
+  <string id="ThemeBurgundy">Бордо</string>
+  <string id="ThemeRoseGold">Розово злато</string>
+  <string id="ThemeLavender">Лавандулово</string>
+  <string id="ThemeEmerald">Изумрудено</string>
+  <string id="ThemeSapphire">Сапфирено</string>
+  <string id="ThemeIceBlue">Леденосиньо</string>
+  <string id="AccentTitle">Цвят на акцента</string>
+  <string id="MatchTheme">Като темата</string>
+  <string id="HandStyleTitle">Стил на стрелките</string>
+  <string id="HandClassic">Класически</string>
+  <string id="HandSkeleton">Скелетон</string>
+  <string id="HandModern">Модерен</string>
+  <string id="MinimalistTitle">Минималистичен режим</string>
+  <string id="CalorieScaleTitle">Скала за калории</string>
+  <string id="Selected">Избрано</string>
 
   <string id="Ring1Title">Пръстен 1 (горен)</string>
   <string id="Ring2Title">Пръстен 2 (среден)</string>

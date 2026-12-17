@@ -21,6 +21,21 @@
   <string id="ThemeMint">Verde menta</string>
   <string id="ThemeSkyBlue">Azul cielo</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Burdeos</string>
+  <string id="ThemeRoseGold">Oro rosa</string>
+  <string id="ThemeLavender">Lavanda</string>
+  <string id="ThemeEmerald">Esmeralda</string>
+  <string id="ThemeSapphire">Zafiro</string>
+  <string id="ThemeIceBlue">Azul hielo</string>
+  <string id="AccentTitle">Color de acento</string>
+  <string id="MatchTheme">Según el tema</string>
+  <string id="HandStyleTitle">Estilo de agujas</string>
+  <string id="HandClassic">Clásico</string>
+  <string id="HandSkeleton">Esqueleto</string>
+  <string id="HandModern">Moderno</string>
+  <string id="MinimalistTitle">Modo minimalista</string>
+  <string id="CalorieScaleTitle">Escala de calorías</string>
+  <string id="Selected">Seleccionado</string>
 
   <string id="Ring1Title">Anillo 1 (superior)</string>
   <string id="Ring2Title">Anillo 2 (medio)</string>

@@ -17,7 +17,13 @@ const THEME_COLORS = [
     [0xFF6655, 0xFF5947],             // Coral
     [0x56FFAB, 0x23CA81],             // Mint
     [0x42C3FF, 0x1C9FEF],             // Sky blue
-    [0xF000D5, 0xF000D5]              // Magenta
+    [0xF000D5, 0xF000D5],             // Magenta
+    [0xA21946, 0xC22954],             // Burgundy
+    [0xEBAD98, 0xD38170],             // Rose gold
+    [0xC4A0FF, 0xAC80EE],             // Lavender
+    [0x00AB62, 0x00AB62],             // Emerald
+    [0x2946D9, 0x4261E6],             // Sapphire
+    [0xAEEDFF, 0x64BCD9]              // Ice blue
 ] as Array<Array<Number> >;
 
 function themeColors() as Array<Number> {
@@ -28,11 +34,19 @@ function themeColors() as Array<Number> {
     return THEME_COLORS[0];
 }
 
+// -1 keeps the original behavior of following the flower theme.
+function dialAccent() as Number {
+    var accent = Application.Properties.getValue("Accent");
+    if (accent instanceof Lang.Number && accent >= 0 && accent < THEME_COLORS.size()) {
+        return THEME_COLORS[accent][1];
+    }
+    return themeColors()[1];
+}
+
 class HibiscusBackground extends WatchUi.Drawable {
 
     private var _base as BitmapResource;
     private var _flowers as BitmapResource;
-    private var _edgeShadow as BitmapResource;
 
     function initialize() {
         var dictionary = {
@@ -42,14 +56,11 @@ class HibiscusBackground extends WatchUi.Drawable {
         Drawable.initialize(dictionary);
         _base = WatchUi.loadResource(Rez.Drawables.BackgroundImage) as BitmapResource;
         _flowers = WatchUi.loadResource(Rez.Drawables.FlowerMask) as BitmapResource;
-        _edgeShadow = WatchUi.loadResource(Rez.Drawables.EdgeShadow) as BitmapResource;
     }
 
     function draw(dc as Dc) as Void {
         dc.drawBitmap(0, 0, _base);
         dc.drawBitmap2(0, 0, _flowers, { :tintColor => themeColors()[0] });
-        // Shade the artwork beneath the hour markers, hands and metrics.
-        dc.drawBitmap(0, 0, _edgeShadow);
     }
 
 }

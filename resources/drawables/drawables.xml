@@ -7,7 +7,19 @@
   <!-- Generated together by tools/New-HibiscusLayers.ps1. Keep both layers aligned. -->
   <bitmap id="BackgroundImage" filename="HibiscusBase.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" />
   <bitmap id="FlowerMask" filename="HibiscusFlowers.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="EdgeShadow" filename="EdgeShadow.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+
+  <!-- tools/New-DialArt.ps1. Hand and shadow pairs share a fixed pivot and rotate at runtime. -->
+  <bitmap id="DialDetails" filename="DialDetails.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="FlowerOutline" filename="FlowerOutline.png" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="MetricWell" filename="MetricWell.png" scaleX="20.19%" scaleY="20.19%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="CenterCap" filename="CenterCap.png" scaleX="6.25%" scaleY="6.25%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="NeedleShadow" filename="NeedleShadow.png" automaticPalette="false" packingFormat="png" />
+  <bitmap id="ClassicHand" filename="ClassicHand.png" automaticPalette="false" packingFormat="png" />
+  <bitmap id="ClassicShadow" filename="ClassicShadow.png" automaticPalette="false" packingFormat="png" />
+  <bitmap id="SkeletonHand" filename="SkeletonHand.png" automaticPalette="false" packingFormat="png" />
+  <bitmap id="SkeletonShadow" filename="SkeletonShadow.png" automaticPalette="false" packingFormat="png" />
+  <bitmap id="ModernHand" filename="ModernHand.png" automaticPalette="false" packingFormat="png" />
+  <bitmap id="ModernShadow" filename="ModernShadow.png" automaticPalette="false" packingFormat="png" />
 
   <!-- Metric icons, tinted at runtime (needs automaticPalette="false" + png).
        Default 5.8% of the screen; heart/floors/steps/notifications are

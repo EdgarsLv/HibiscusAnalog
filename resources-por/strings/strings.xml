@@ -21,6 +21,21 @@
   <string id="ThemeMint">Verde-menta</string>
   <string id="ThemeSkyBlue">Azul-celeste</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Bordô</string>
+  <string id="ThemeRoseGold">Ouro rosa</string>
+  <string id="ThemeLavender">Lavanda</string>
+  <string id="ThemeEmerald">Esmeralda</string>
+  <string id="ThemeSapphire">Safira</string>
+  <string id="ThemeIceBlue">Azul gelo</string>
+  <string id="AccentTitle">Cor de destaque</string>
+  <string id="MatchTheme">Seguir tema</string>
+  <string id="HandStyleTitle">Estilo dos ponteiros</string>
+  <string id="HandClassic">Clássico</string>
+  <string id="HandSkeleton">Esqueleto</string>
+  <string id="HandModern">Moderno</string>
+  <string id="MinimalistTitle">Modo minimalista</string>
+  <string id="CalorieScaleTitle">Escala de calorias</string>
+  <string id="Selected">Selecionado</string>
 
   <string id="Ring1Title">Anel 1 (superior)</string>
   <string id="Ring2Title">Anel 2 (meio)</string>

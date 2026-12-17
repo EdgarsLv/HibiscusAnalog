@@ -21,6 +21,21 @@
   <string id="ThemeMint">Mintgrønn</string>
   <string id="ThemeSkyBlue">Himmelblå</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Burgunder</string>
+  <string id="ThemeRoseGold">Roségull</string>
+  <string id="ThemeLavender">Lavendel</string>
+  <string id="ThemeEmerald">Smaragdgrønn</string>
+  <string id="ThemeSapphire">Safirblå</string>
+  <string id="ThemeIceBlue">Isblå</string>
+  <string id="AccentTitle">Aksentfarge</string>
+  <string id="MatchTheme">Følg tema</string>
+  <string id="HandStyleTitle">Viserstil</string>
+  <string id="HandClassic">Klassisk</string>
+  <string id="HandSkeleton">Skjelett</string>
+  <string id="HandModern">Moderne</string>
+  <string id="MinimalistTitle">Minimalistisk modus</string>
+  <string id="CalorieScaleTitle">Kaloriskala</string>
+  <string id="Selected">Valgt</string>
 
   <string id="Ring1Title">Ring 1 (øverst)</string>
   <string id="Ring2Title">Ring 2 (midten)</string>

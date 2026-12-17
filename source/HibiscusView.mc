@@ -15,7 +15,7 @@ import Toybox.WatchUi;
 // set — e.g. `floorsClimbed` needs a barometric altimeter and is entirely
 // absent (not just null) from the compiled API on devices like vivoactive6;
 // accessing it directly crashes with "Could not find symbol 'floorsClimbed'".
-// Called from both HibiscusView.metricValueText() (render path, falls back to
+// Called from both HibiscusView.metricReading() (render path, falls back to
 // "--") and HibiscusSettingsMenu's per-ring picker (filters the choices
 // offered) — both must use this same function so they can't drift apart; see
 // CLAUDE.md's "API level vs. actual feature support" section.
@@ -57,8 +57,14 @@ class HibiscusView extends WatchUi.WatchFace {
     private var _dayOfWeekNames as Array<String>?;
     private var _monthNames as Array<String>?;
     private var _isAwake as Boolean = true;
-    // SVG icon bitmaps for the metric rings, indexed by METRIC_* id (one
-    // variant per device resolution — see resources-round-*/drawables/).
+    private var _style as Number = -1;
+    private var _hand as BitmapResource?;
+    private var _needleShadow as BitmapResource?;
+    private var _handShadow as BitmapResource?;
+    private var _well as BitmapResource?;
+    private var _cap as BitmapResource?;
+    // Only one full-screen overlay is needed at a time.
+    private var _overlay as BitmapResource?;
     private var _metricIcons as Array<BitmapResource>?;
 
     // Metric ids for the Ring1Metric/Ring2Metric/Ring3Metric properties and
@@ -96,8 +102,7 @@ class HibiscusView extends WatchUi.WatchFace {
     private const SECOND_HAND_WIDTH = 2; // px
 
     // ---- Layout: center hub ----
-    private const HUB_OUTER_RADIUS = 8; // px, black ring
-    private const HUB_INNER_RADIUS = 4; // px, red center
+    private const HUB_INNER_RADIUS = 4;
 
     // ---- Layout: hour ticks ----
     private const TICK_LENGTH = 15; // px
@@ -106,19 +111,12 @@ class HibiscusView extends WatchUi.WatchFace {
     private const TICK_WIDTH_NORMAL = 3; // px, all other hours
 
     // ---- Layout: metric rings (right side) ----
-    // Each metric (heart rate / steps / calories) is one static split ring —
-    // a light gray base circle, with the right half colored accent (red) and
-    // the left half dark (this side sits on the background artwork's white
-    // half) — with the icon bitmap and the metric's value stacked inside it
-    // (icon above center, value below).
-    private const RING_X_OFFSET = 120; // px, horizontal offset from center
-    private const RING_Y_OFFSET = -85; // px, vertical offset from center (heart rate)
-    private const RING_2_Y_OFFSET = 0; // px, vertical offset from center (steps)
-    private const RING_3_Y_OFFSET = 85; // px, vertical offset from center (calories)
+    private const RING_X_OFFSET = 114; // px, horizontal offset from center
+    private const RING_Y_OFFSET = -85; // px, upper ring
+    private const RING_2_Y_OFFSET = 0; // px, middle ring
+    private const RING_3_Y_OFFSET = 85; // px, lower ring
     private const RING_RADIUS = 36; // px
     private const RING_WIDTH = 4; // px, arc thickness
-    private const RING_TOP_DEGREES = 90; // math degrees, CCW from 3 o'clock
-    private const RING_BOTTOM_GAP_DEGREES = 30; // degrees each side stops short of the bottom (270)
     private const RING_ICON_Y_OFFSET = -14; // px, icon center, relative to the ring's own center
     private const RING_VALUE_Y_OFFSET = -7; // px, value text top, relative to the ring's own center
     // ---- Layout: date ----
@@ -145,6 +143,10 @@ class HibiscusView extends WatchUi.WatchFace {
     function onLayout(dc as Dc) as Void {
         setLayout(Rez.Layouts.WatchFace(dc));
         _scale = new UiScale(dc);
+        _needleShadow = WatchUi.loadResource(Rez.Drawables.NeedleShadow) as BitmapResource;
+        _well = WatchUi.loadResource(Rez.Drawables.MetricWell) as BitmapResource;
+        _cap = WatchUi.loadResource(Rez.Drawables.CenterCap) as BitmapResource;
+        _overlay = null;
         _valueFont = WatchUi.loadResource(Rez.Fonts.ValueFont) as FontResource;
         _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
 
@@ -205,67 +207,110 @@ class HibiscusView extends WatchUi.WatchFace {
         // in always-on mode), so they always match the current layout.
         Touch.clear();
 
-        if (!_isAwake) {
-            drawAlwaysOn(dc);
-            return;
+        if (_overlay == null) {
+            var id = _isAwake ? Rez.Drawables.DialDetails : Rez.Drawables.FlowerOutline;
+            _overlay = WatchUi.loadResource(id) as BitmapResource;
         }
-
-        // Call the parent onUpdate function to redraw the layout (background)
-        View.onUpdate(dc);
-
-        drawAnalogHands(dc);
-    }
-
-    private const HAND_OUTER_POINTS = [
-        [0, -120], [6, -112], [9, -101], [9.5, -88], [8.5, -70], [7, -48], [5, -25], [3, -5],
-        [5, 12], [8, 25], [9, 34], [6, 42], [0, 49], [-6, 42], [-9, 34], [-8, 25],
-        [-5, 12], [-3, -5], [-5, -25], [-7, -48], [-8.5, -70], [-9.5, -88], [-9, -101], [-6, -112],
-    ] as Array<Array<Numeric> >;
-
-    private const HAND_WHITE_POINTS = [
-        [0, -117], [5, -110], [7.5, -100], [8, -88], [7, -70], [5.8, -48], [4, -25], [2, -5],
-        [4, 12], [6.5, 25], [7.5, 33], [5, 40], [0, 46], [-5, 40], [-7.5, 33], [-6.5, 25],
-        [-4, 12], [-2, -5], [-4, -25], [-5.8, -48], [-7, -70], [-8, -88], [-7.5, -100], [-5, -110],
-    ] as Array<Array<Numeric> >;
-
-    private const HAND_CORE_POINTS = [
-        [0, -114], [4, -108], [6, -99], [6.5, -88], [5.7, -70], [4.5, -48], [3, -25], [1, -5],
-        [3, 12], [5, 25], [6, 32], [4, 38], [0, 43], [-4, 38], [-6, 32], [-5, 25],
-        [-3, 12], [-1, -5], [-3, -25], [-4.5, -48], [-5.7, -70], [-6.5, -88], [-6, -99], [-4, -108],
-    ] as Array<Array<Numeric> >;
-
-    private function drawAnalogHands(dc as Dc) as Void {
-        COLOR_ACCENT = themeColors()[1];
-
-        var clockTime = System.getClockTime();
-        var hours = clockTime.hour % 12;
-        var minutes = clockTime.min;
-        var seconds = clockTime.sec;
-
+        var time = System.getClockTime();
         var centerX = dc.getWidth() / 2;
         var centerY = dc.getHeight() / 2;
-        var clockRadius = centerX < centerY ? centerX : centerY;
+        var radius = centerX < centerY ? centerX : centerY;
         var scale = _scale as UiScale;
+        COLOR_ACCENT = dialAccent();
+        loadHands(handStyle());
 
-        drawHourTicks(dc, centerX, centerY, clockRadius, scale, false);
+        if (_isAwake) {
+            View.onUpdate(dc);
+            dc.drawBitmap(0, 0, _overlay as BitmapResource);
+        } else {
+            // Shift the whole composition every minute, including the hub.
+            var shift = AOD_PIXEL_SHIFTS[time.min % AOD_PIXEL_SHIFTS.size()];
+            centerX += shift[0];
+            centerY += shift[1];
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+            dc.clear();
+            dc.drawBitmap2(shift[0], shift[1], _overlay as BitmapResource,
+                { :tintColor => dimColor(themeColors()[0], 0.55) });
+        }
 
+        if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
+        drawHourTicks(dc, centerX, centerY, radius, scale, !_isAwake);
+        if (_isAwake && !Application.Properties.getValue("Minimalist")) {
+            drawFields(dc, centerX, centerY, scale);
+        }
+        drawAnalogHands(dc, centerX, centerY, radius, time);
+        if (dc has :setAntiAlias) { dc.setAntiAlias(false); }
+    }
+
+    private function handStyle() as Number {
+        var style = Application.Properties.getValue("HandStyle");
+        return (style == 1 || style == 2) ? style as Number : 0;
+    }
+
+    private function loadHands(style as Number) as Void {
+        if (style == _style) { return; }
+        var face = Rez.Drawables.ClassicHand;
+        var shadow = Rez.Drawables.ClassicShadow;
+        if (style == 1) {
+            face = Rez.Drawables.SkeletonHand;
+            shadow = Rez.Drawables.SkeletonShadow;
+        } else if (style == 2) {
+            face = Rez.Drawables.ModernHand;
+            shadow = Rez.Drawables.ModernShadow;
+        }
+        _hand = WatchUi.loadResource(face) as BitmapResource;
+        _handShadow = WatchUi.loadResource(shadow) as BitmapResource;
+        _style = style;
+    }
+
+    private function drawHand(dc as Dc, cx as Number, cy as Number, angle as Float,
+                              lengthScale as Float, widthScale as Float) as Void {
+        // tools/DialArt.cs draws at 2x with a pivot at (36, 256).
+        var transform = new Graphics.AffineTransform();
+        transform.rotate(angle);
+        transform.scale(widthScale / 2.0, lengthScale / 2.0);
+        transform.translate(-36.0, -256.0);
+        var options = { :transform => transform, :filterMode => Graphics.FILTER_MODE_BILINEAR };
+        var scale = _scale as UiScale;
+        if (_isAwake) {
+            dc.drawBitmap2(cx + scale.x(2), cy + scale.y(3), _handShadow as BitmapResource, options);
+        }
+        dc.drawBitmap2(cx, cy, _hand as BitmapResource, options);
+
+        // A short enamel insert leaves the skeleton opening clear.
+        var start = _style == 1 ? 103 : (_style == 2 ? 18 : 70);
+        var end = _style == 1 ? 109 : (_style == 2 ? 79 : 99);
+        var dx = lengthScale * Math.sin(angle);
+        var dy = -lengthScale * Math.cos(angle);
+        dc.setPenWidth(Math.round(widthScale * (_style == 2 ? 3 : 2)).toNumber());
+        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.drawLine(cx + start * dx, cy + start * dy, cx + end * dx, cy + end * dy);
+    }
+
+    private function drawFields(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
         if (Application.Properties.getValue("ShowDate")) {
             drawDate(dc, centerX, centerY, scale);
         }
 
         if (Application.Properties.getValue("ShowMetrics")) {
+            var info = ActivityMonitor.getInfo();
             var ring1Metric = Application.Properties.getValue("Ring1Metric") as Number;
             var ring2Metric = Application.Properties.getValue("Ring2Metric") as Number;
             var ring3Metric = Application.Properties.getValue("Ring3Metric") as Number;
 
-            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, ring1Metric);
-            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, ring2Metric);
-            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, ring3Metric);
+            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, ring1Metric, info);
+            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, ring2Metric, info);
+            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, ring3Metric, info);
         }
+    }
 
+    private function drawAnalogHands(dc as Dc, centerX as Number, centerY as Number,
+                                     clockRadius as Number, clockTime as System.ClockTime) as Void {
+        var scale = _scale as UiScale;
+        var hours = clockTime.hour % 12;
+        var minutes = clockTime.min;
         var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
         var minuteAngle = minutes * (2 * Math.PI / 60);
-        var secondAngle = seconds * (2 * Math.PI / 60);
 
         var hourLengthScale = (clockRadius * HOUR_HAND_LENGTH_RATIO) / HAND_TIP_LENGTH;
         var minuteLengthScale = (clockRadius * MINUTE_HAND_LENGTH_RATIO) / HAND_TIP_LENGTH;
@@ -273,11 +318,18 @@ class HibiscusView extends WatchUi.WatchFace {
         drawHand(dc, centerX, centerY, hourAngle, hourLengthScale, hourLengthScale);
         drawHand(dc, centerX, centerY, minuteAngle, minuteLengthScale, hourLengthScale * MINUTE_HAND_WIDTH_RATIO);
 
-        if (Application.Properties.getValue("ShowSeconds")) {
+        if (_isAwake && Application.Properties.getValue("ShowSeconds")) {
+            var secondAngle = clockTime.sec * (2 * Math.PI / 60);
             var secondLength = clockRadius * SECOND_HAND_LENGTH_RATIO;
             var secondTail = scale.x(SECOND_HAND_TAIL_LENGTH);
+            var shadow = new Graphics.AffineTransform();
+            shadow.rotate(secondAngle);
+            shadow.scale(scale.scaleX, scale.scaleY);
+            shadow.translate(-6.0, -180.0);
+            dc.drawBitmap2(centerX + scale.x(2), centerY + scale.y(3), _needleShadow as BitmapResource,
+                { :transform => shadow, :filterMode => Graphics.FILTER_MODE_BILINEAR });
             dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(scale.x(SECOND_HAND_WIDTH).toNumber());
+            dc.setPenWidth(Math.round(scale.x(SECOND_HAND_WIDTH)).toNumber());
             dc.drawLine(
                 centerX - secondTail * Math.sin(secondAngle),
                 centerY + secondTail * Math.cos(secondAngle),
@@ -286,40 +338,29 @@ class HibiscusView extends WatchUi.WatchFace {
             );
         }
 
-        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(centerX, centerY, scale.x(HUB_OUTER_RADIUS));
-
+        var cap = _cap as BitmapResource;
+        dc.drawBitmap(centerX - cap.getWidth() / 2, centerY - cap.getHeight() / 2, cap);
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(centerX, centerY, scale.x(HUB_INNER_RADIUS));
+        dc.setPenWidth(1);
+
+        // Darken the actual hand artwork and hour markers together for AMOLED.
+        if (!_isAwake && dc has :setFill && Graphics has :createColor) {
+            dc.setFill(Graphics.createColor(86, 0, 0, 0));
+            dc.fillRectangle(0, 0, dc.getWidth(), dc.getHeight());
+        }
     }
 
-    // Short hour marks around the rim: accent at the cardinal hours (12/3/6/9),
-    // otherwise black on the white half (1/2/4/5) and white on the black half
-    // (7/8/10/11), matching the background artwork's split coloring. In
-    // always-on mode there's no artwork behind them, so the non-cardinal
-    // marks all go light gray instead.
+    // The full dial already contains the metal markers. Inlay only the four
+    // cardinal markers, and draw a sparse set of strokes in always-on mode.
     private function drawHourTicks(dc as Dc, centerX as Number, centerY as Number, clockRadius as Number, scale as UiScale, alwaysOn as Boolean) as Void {
-        var tickLength = scale.x(TICK_LENGTH);
-        var outerRadius = clockRadius - scale.x(TICK_EDGE_INSET);
-        var innerRadius = outerRadius - tickLength;
-
+        var outerRadius = clockRadius - scale.x(alwaysOn ? TICK_EDGE_INSET : 9);
+        var innerRadius = outerRadius - scale.x(alwaysOn ? TICK_LENGTH : 14);
         for (var hour = 1; hour <= 12; hour++) {
-            var color;
-            var penWidth;
-
-            if (hour == 12 || hour == 3 || hour == 6 || hour == 9) {
-                color = COLOR_ACCENT;
-                penWidth = scale.x(TICK_WIDTH_ACCENT).toNumber();
-            } else if (alwaysOn) {
-                color = COLOR_GRAY_LIGHT;
-                penWidth = scale.x(TICK_WIDTH_NORMAL).toNumber();
-            } else if (hour == 1 || hour == 2 || hour == 4 || hour == 5) {
-                color = COLOR_DARK;
-                penWidth = scale.x(TICK_WIDTH_NORMAL).toNumber();
-            } else {
-                color = COLOR_LIGHT;
-                penWidth = scale.x(TICK_WIDTH_NORMAL).toNumber();
-            }
+            var cardinal = hour % 3 == 0;
+            if (!alwaysOn && !cardinal) { continue; }
+            var color = cardinal ? COLOR_ACCENT : COLOR_GRAY_LIGHT;
+            var penWidth = scale.x(cardinal ? TICK_WIDTH_ACCENT : TICK_WIDTH_NORMAL).toNumber();
 
             var angle = hour * (2 * Math.PI / 12);
             var sinA = Math.sin(angle);
@@ -336,85 +377,93 @@ class HibiscusView extends WatchUi.WatchFace {
         }
     }
 
-    // One metric: static split-ring (light gray base circle, accent on the right
-    // half, dark on the left half, both top to almost-bottom) with the
-    // metric's icon and value stacked inside it (icon above center, value in
-    // xtiny font below). `metricId` selects both the data source and icon —
-    // see the METRIC_* constants.
-    private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale, yOffset as Number, metricId as Number) as Void {
-        var ringX = centerX + scale.x(RING_X_OFFSET);
-        var ringY = centerY + scale.y(yOffset);
+    // A recessed track carries the colored portion clockwise from twelve.
+    // With no reference scale, a small index marks the top of the well.
+    private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale,
+                                    yOffset as Number, metricId as Number, info as ActivityMonitor.Info) as Void {
+        var ringX = centerX + Math.round(scale.x(RING_X_OFFSET)).toNumber();
+        var ringY = centerY + Math.round(scale.y(yOffset)).toNumber();
         var radius = scale.x(RING_RADIUS);
-        var bottom = RING_TOP_DEGREES + 180;
-        var rightEnd = bottom + RING_BOTTOM_GAP_DEGREES;
-        var leftEnd = bottom - RING_BOTTOM_GAP_DEGREES;
+        var well = _well as BitmapResource;
+        dc.drawBitmap(ringX - well.getWidth() / 2, ringY - well.getHeight() / 2, well);
 
-        dc.setPenWidth(scale.x(RING_WIDTH).toNumber());
-
-        dc.setColor(COLOR_GRAY_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, 0, 360);
-
+        var reading = metricReading(metricId, info);
+        var progress = reading[1];
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, RING_TOP_DEGREES, rightEnd);
-
-        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, leftEnd, RING_TOP_DEGREES);
+        if (progress != null && progress > 0) {
+            dc.setPenWidth(Math.round(scale.x(RING_WIDTH)).toNumber());
+            if (progress >= 1.0) {
+                dc.drawCircle(ringX, ringY, radius);
+            } else {
+                dc.drawArc(ringX, ringY, radius, Graphics.ARC_CLOCKWISE, 90, 90 - progress * 360);
+            }
+        } else if (progress == null && !reading[0].equals("--")) {
+            dc.fillCircle(ringX, ringY - radius, scale.x(2));
+        }
 
         var icons = _metricIcons as Array<BitmapResource>;
-        var iconBitmap = (metricId >= 0 && metricId < icons.size()) ? icons[metricId] : icons[METRIC_HEART_RATE];
-        var iconColor = isMetricSupported(metricId) ? COLOR_DARK : COLOR_GRAY_LIGHT;
+        var icon = (metricId >= 0 && metricId < icons.size()) ? icons[metricId] : icons[METRIC_HEART_RATE];
+        var ink = reading[0].equals("--") ? 0x666B71 : 0x11151A;
+        dc.drawBitmap2(ringX - icon.getWidth() / 2,
+            ringY + scale.y(RING_ICON_Y_OFFSET) - icon.getHeight() / 2,
+            icon, { :tintColor => ink });
 
-        var iconCenterY = ringY + scale.y(RING_ICON_Y_OFFSET);
-        dc.drawBitmap2(
-            ringX - iconBitmap.getWidth() / 2,
-            iconCenterY - iconBitmap.getHeight() / 2,
-            iconBitmap,
-            { :tintColor => iconColor }
-        );
-
-        dc.setColor(iconColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX, ringY + scale.y(RING_VALUE_Y_OFFSET), _valueFont as FontResource, metricValueText(metricId), Graphics.TEXT_JUSTIFY_CENTER);
-
-        // Touch-and-hold opens Garmin's own screen for this metric
+        dc.setColor(ink, Graphics.COLOR_TRANSPARENT);
+        var font = _valueFont as FontResource;
+        var valueY = ringY + scale.y(RING_VALUE_Y_OFFSET);
+        if (dc.getTextWidthInPixels(reading[0], font) > scale.x(51)) {
+            valueY -= scale.y(3);
+        }
+        dc.drawText(ringX, valueY, font, reading[0], Graphics.TEXT_JUSTIFY_CENTER);
         Touch.addAround(ringX, ringY, radius, radius, Touch.metricType(metricId));
     }
 
-    // Formats the current value for a METRIC_* id as display text, or "--"
-    // when the data source has nothing available yet.
-    private function metricValueText(metricId as Number) as String {
-        if (!isMetricSupported(metricId)) {
-            return "--";
-        }
+    private function fraction(value as Numeric?, goal as Numeric?) as Float? {
+        if (value == null || goal == null || goal <= 0 || value < 0) { return null; }
+        return value >= goal ? 1.0 : value.toFloat() / goal;
+    }
 
-        if (metricId == METRIC_HEART_RATE) {
-            var heartRate = currentHeartRate();
-            return heartRate != null ? heartRate.format("%d") : "--";
-        } else if (metricId == METRIC_STEPS) {
-            var steps = ActivityMonitor.getInfo().steps;
-            return steps != null ? steps.format("%d") : "--";
-        } else if (metricId == METRIC_CALORIES) {
-            var calories = ActivityMonitor.getInfo().calories;
-            return calories != null ? calories.format("%d") : "--";
-        } else if (metricId == METRIC_ALTITUDE) {
-            return altitudeText();
-        } else if (metricId == METRIC_DISTANCE) {
-            return distanceText();
-        } else if (metricId == METRIC_FLOORS) {
-            var floors = ActivityMonitor.getInfo().floorsClimbed;
-            return floors != null ? floors.format("%d") : "--";
-        } else if (metricId == METRIC_NOTIFICATIONS) {
-            var count = System.getDeviceSettings().notificationCount;
-            return count != null ? count.format("%d") : "--";
-        } else if (metricId == METRIC_ACTIVE_MINUTES) {
-            var activeMinutes = ActivityMonitor.getInfo().activeMinutesDay;
-            return activeMinutes != null ? activeMinutes.total.format("%d") : "--";
-        } else if (metricId == METRIC_STRESS) {
-            return stressText();
-        } else if (metricId == METRIC_BATTERY) {
-            return System.getSystemStats().battery.format("%d") + "%";
+    // The displayed text and progress always come from the same sample.
+    private function metricReading(id as Number, info as ActivityMonitor.Info) as [String, Float?] {
+        if (!isMetricSupported(id)) { return ["--", null]; }
+        var value = null as Numeric?;
+        var goal = null as Numeric?;
+        if (id == METRIC_HEART_RATE) {
+            value = currentHeartRate();
+        } else if (id == METRIC_STEPS) {
+            value = info.steps;
+            if (info has :stepGoal) { goal = info.stepGoal; }
+        } else if (id == METRIC_CALORIES) {
+            value = info.calories;
+            goal = Application.Properties.getValue("CalorieScale") as Number;
+        } else if (id == METRIC_ALTITUDE) {
+            return [altitudeText(), null];
+        } else if (id == METRIC_DISTANCE) {
+            return [distanceText(info.distance), null];
+        } else if (id == METRIC_FLOORS) {
+            value = info.floorsClimbed;
+            if (info has :floorsClimbedGoal) { goal = info.floorsClimbedGoal; }
+        } else if (id == METRIC_NOTIFICATIONS) {
+            value = System.getDeviceSettings().notificationCount;
+        } else if (id == METRIC_ACTIVE_MINUTES) {
+            var active = info.activeMinutesDay;
+            if (active != null) { value = active.total; }
+            // Today's reading against one day's share of the weekly goal.
+            if (info has :activeMinutesWeekGoal && info.activeMinutesWeekGoal != null) {
+                goal = info.activeMinutesWeekGoal / 7.0;
+            }
+        } else if (id == METRIC_STRESS) {
+            var sample = SensorHistory.getStressHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST }).next();
+            if (sample != null && sample.data != null && sample.data >= 0) { value = sample.data; }
+            goal = 100;
+        } else if (id == METRIC_BATTERY) {
+            value = System.getSystemStats().battery;
+            goal = 100;
         }
-
-        return "--";
+        if (value == null) { return ["--", null]; }
+        var text = value.format("%d");
+        if (id == METRIC_BATTERY) { text += "%"; }
+        return [text, fraction(value, goal)];
     }
 
     // Latest elevation sample, converted to feet if the device is set to
@@ -436,24 +485,13 @@ class HibiscusView extends WatchUi.WatchFace {
 
     // Today's distance (ActivityMonitor.Info.distance is centimeters),
     // converted to miles if the device is set to statute units.
-    private function distanceText() as String {
-        var distanceCm = ActivityMonitor.getInfo().distance;
+    private function distanceText(distanceCm as Numeric?) as String {
         if (distanceCm == null) {
             return "--";
         }
 
         var isStatute = System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE;
         return isStatute ? (distanceCm / 160934.4).format("%.1f") : (distanceCm / 100000.0).format("%.1f");
-    }
-
-    // Latest stress score sample (0-100), or null if unavailable.
-    private function stressText() as String {
-        if (!(Toybox has :SensorHistory) || !(SensorHistory has :getStressHistory)) {
-            return "--";
-        }
-
-        var sample = SensorHistory.getStressHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST }).next();
-        return (sample != null && sample.data != null) ? sample.data.format("%d") : "--";
     }
 
     // Three-line date: day-of-week, then the day-of-month number (much
@@ -519,37 +557,6 @@ class HibiscusView extends WatchUi.WatchFace {
         return sample != null ? sample.data : null;
     }
 
-    // Draws the traced hand shape (black outer rim, white ring, black core)
-    // rotated to `angle`, scaled lengthwise by `lengthScale` and crosswise by
-    // `widthScale` (kept independent so a longer hand isn't also wider).
-    private function drawHand(dc as Dc, centerX as Number, centerY as Number, angle as Float, lengthScale as Float, widthScale as Float) as Void {
-        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(transformPoints(HAND_OUTER_POINTS, centerX, centerY, angle, lengthScale, widthScale));
-
-        dc.setColor(COLOR_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(transformPoints(HAND_WHITE_POINTS, centerX, centerY, angle, lengthScale, widthScale));
-
-        dc.setColor(COLOR_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(transformPoints(HAND_CORE_POINTS, centerX, centerY, angle, lengthScale, widthScale));
-    }
-
-    private function transformPoints(localPoints as Array<Array<Numeric> >, centerX as Number, centerY as Number, angle as Float, lengthScale as Float, widthScale as Float) as Array {
-        var cosA = Math.cos(angle);
-        var sinA = Math.sin(angle);
-
-        var points = new [localPoints.size()];
-        for (var i = 0; i < localPoints.size(); i++) {
-            var lx = localPoints[i][0] * widthScale;
-            var ly = localPoints[i][1] * lengthScale;
-            points[i] = [
-                centerX + lx * cosA - ly * sinA,
-                centerY + lx * sinA + ly * cosA,
-            ];
-        }
-
-        return points;
-    }
-
     // Called when this View is removed from the screen. Save the
     // state of this View here. This includes freeing resources from
     // memory.
@@ -558,12 +565,14 @@ class HibiscusView extends WatchUi.WatchFace {
 
     // The user has just looked at their watch. Timers and animations may be started here.
     function onExitSleep() as Void {
+        _overlay = null;
         _isAwake = true;
         WatchUi.requestUpdate();
     }
 
     // Terminate any active timers and prepare for slow updates.
     function onEnterSleep() as Void {
+        _overlay = null;
         _isAwake = false;
         WatchUi.requestUpdate();
     }
@@ -575,62 +584,10 @@ class HibiscusView extends WatchUi.WatchFace {
         [0, 0], [3, 1], [-2, 3], [-4, 0], [-1, -3], [2, -2],
     ];
 
-    // Always-on (AMOLED sleep) frame, drawn from onUpdate() while !_isAwake.
-    // Garmin caps always-on at ~10% lit pixels, so no background photo, rings,
-    // date or seconds: hour marks plus the real hand shapes as thin
-    // accent-colored outlines (filled hands would light too much). Everything
-    // shifts a few pixels each minute against burn-in.
-    private function drawAlwaysOn(dc as Dc) as Void {
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-        dc.clear();
-        COLOR_ACCENT = dimColor(themeColors()[1], AOD_DIM_FACTOR);
-
-        var clockTime = System.getClockTime();
-        var hours = clockTime.hour % 12;
-        var minutes = clockTime.min;
-
-        var shift = AOD_PIXEL_SHIFTS[minutes % AOD_PIXEL_SHIFTS.size()];
-        var centerX = dc.getWidth() / 2 + shift[0];
-        var centerY = dc.getHeight() / 2 + shift[1];
-        var clockRadius = (dc.getWidth() < dc.getHeight() ? dc.getWidth() : dc.getHeight()) / 2;
-        var scale = _scale as UiScale;
-
-        drawHourTicks(dc, centerX, centerY, clockRadius, scale, true);
-
-        var hourAngle = (hours + minutes / 60.0) * (2 * Math.PI / 12);
-        var minuteAngle = minutes * (2 * Math.PI / 60);
-        var hourLengthScale = (clockRadius * HOUR_HAND_LENGTH_RATIO) / HAND_TIP_LENGTH;
-        var minuteLengthScale = (clockRadius * MINUTE_HAND_LENGTH_RATIO) / HAND_TIP_LENGTH;
-
-        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        drawHandOutline(dc, centerX, centerY, hourAngle, hourLengthScale, hourLengthScale);
-        drawHandOutline(dc, centerX, centerY, minuteAngle, minuteLengthScale, hourLengthScale * MINUTE_HAND_WIDTH_RATIO);
-
-        dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(centerX, centerY, scale.x(HUB_INNER_RADIUS + 1));
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.drawCircle(centerX, centerY, scale.x(HUB_INNER_RADIUS - 1));
-    }
-
-    private const AOD_DIM_FACTOR = 0.7; // always-on accent brightness, fraction of the normal theme color
-
     private function dimColor(color as Number, factor as Float) as Number {
         var r = (((color >> 16) & 0xFF) * factor).toNumber();
         var g = (((color >> 8) & 0xFF) * factor).toNumber();
         var b = ((color & 0xFF) * factor).toNumber();
         return (r << 16) | (g << 8) | b;
     }
-
-    // Dc has no drawPolygon, so trace the hand's outer contour edge by edge.
-    private function drawHandOutline(dc as Dc, centerX as Number, centerY as Number, angle as Float, lengthScale as Float, widthScale as Float) as Void {
-        var points = transformPoints(HAND_OUTER_POINTS, centerX, centerY, angle, lengthScale, widthScale);
-        var count = points.size();
-        for (var i = 0; i < count; i++) {
-            var from = points[i] as Array<Numeric>;
-            var to = points[(i + 1) % count] as Array<Numeric>;
-            dc.drawLine(from[0], from[1], to[0], to[1]);
-        }
-    }
-
 }

@@ -21,6 +21,21 @@
   <string id="ThemeMint">Xanh bạc hà</string>
   <string id="ThemeSkyBlue">Xanh da trời</string>
   <string id="ThemeMagenta">Hồng cánh sen</string>
+  <string id="ThemeBurgundy">Đỏ rượu</string>
+  <string id="ThemeRoseGold">Vàng hồng</string>
+  <string id="ThemeLavender">Tím oải hương</string>
+  <string id="ThemeEmerald">Xanh lục bảo</string>
+  <string id="ThemeSapphire">Xanh sapphire</string>
+  <string id="ThemeIceBlue">Xanh băng</string>
+  <string id="AccentTitle">Màu nhấn</string>
+  <string id="MatchTheme">Theo chủ đề</string>
+  <string id="HandStyleTitle">Kiểu kim</string>
+  <string id="HandClassic">Cổ điển</string>
+  <string id="HandSkeleton">Rỗng</string>
+  <string id="HandModern">Hiện đại</string>
+  <string id="MinimalistTitle">Chế độ tối giản</string>
+  <string id="CalorieScaleTitle">Thang calo</string>
+  <string id="Selected">Đã chọn</string>
 
   <string id="Ring1Title">Vòng 1 (trên)</string>
   <string id="Ring2Title">Vòng 2 (giữa)</string>

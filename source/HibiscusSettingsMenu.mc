@@ -7,9 +7,27 @@ import Toybox.WatchUi;
 const THEME_NAMES = [
     Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen, Rez.Strings.ThemeBlue,
     Rez.Strings.ThemePink, Rez.Strings.ThemePurple, Rez.Strings.ThemeTurquoise, Rez.Strings.ThemeGold,
-    Rez.Strings.ThemeCoral, Rez.Strings.ThemeMint, Rez.Strings.ThemeSkyBlue, Rez.Strings.ThemeMagenta
+    Rez.Strings.ThemeCoral, Rez.Strings.ThemeMint, Rez.Strings.ThemeSkyBlue, Rez.Strings.ThemeMagenta,
+    Rez.Strings.ThemeBurgundy, Rez.Strings.ThemeRoseGold, Rez.Strings.ThemeLavender,
+    Rez.Strings.ThemeEmerald, Rez.Strings.ThemeSapphire, Rez.Strings.ThemeIceBlue
 ] as Array<ResourceId>;
-const THEME_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as Array<Number>;
+const THEME_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] as Array<Number>;
+const HAND_NAMES = [Rez.Strings.HandClassic, Rez.Strings.HandSkeleton, Rez.Strings.HandModern] as Array<ResourceId>;
+const HAND_VALUES = [0, 1, 2] as Array<Number>;
+const CALORIE_NAMES = [
+    Rez.Strings.Kcal1500, Rez.Strings.Kcal2000, Rez.Strings.Kcal2500,
+    Rez.Strings.Kcal3000, Rez.Strings.Kcal3500, Rez.Strings.Kcal4000
+] as Array<ResourceId>;
+const CALORIE_VALUES = [1500, 2000, 2500, 3000, 3500, 4000] as Array<Number>;
+
+// Build these only while displaying settings.
+function accentNames() as Array<ResourceId> {
+    return ([Rez.Strings.MatchTheme] as Array<ResourceId>).addAll(THEME_NAMES);
+}
+
+function accentValues() as Array<Number> {
+    return ([-1] as Array<Number>).addAll(THEME_VALUES);
+}
 
 // Ring1Metric/Ring2Metric/Ring3Metric property values, in display order.
 // Must stay in sync with the METRIC_* constants in HibiscusView.mc.
@@ -52,13 +70,15 @@ function supportedMetricValues() as Array<Number> {
     return values;
 }
 
-// Preview the flower tint, including themes with a darker dial accent.
+// Show the exact tint used by the selected layer.
 class HibiscusThemeSwatch extends WatchUi.Drawable {
-    private var _color as Number;
+    private var _id as Number;
+    private var _accent as Boolean;
 
-    function initialize(theme as Number) {
+    function initialize(id as Number, accent as Boolean) {
         Drawable.initialize({});
-        _color = THEME_COLORS[theme][0];
+        _id = id;
+        _accent = accent;
     }
 
     function draw(dc as Graphics.Dc) as Void {
@@ -68,7 +88,8 @@ class HibiscusThemeSwatch extends WatchUi.Drawable {
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
         }
-        dc.setColor(_color, Graphics.COLOR_TRANSPARENT);
+        var colors = _id == -1 ? themeColors() : THEME_COLORS[_id];
+        dc.setColor(colors[_accent ? 1 : 0], Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(w / 2, h / 2, radius);
     }
 }
@@ -104,6 +125,14 @@ class HibiscusSettingsMenu extends WatchUi.Menu2 {
 
         addValueItem(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme", :theme);
 
+        addValueItem(Rez.Strings.AccentTitle, accentNames(), accentValues(), "Accent", :accent);
+        addValueItem(Rez.Strings.HandStyleTitle, HAND_NAMES, HAND_VALUES, "HandStyle", :handStyle);
+        addItem(new WatchUi.ToggleMenuItem(
+            Rez.Strings.MinimalistTitle, null, :minimalist,
+            Application.Properties.getValue("Minimalist") as Boolean, {}
+        ));
+        addValueItem(Rez.Strings.CalorieScaleTitle, CALORIE_NAMES, CALORIE_VALUES, "CalorieScale", :calorieScale);
+
         var metricNames = supportedMetricNames();
         var metricValues = supportedMetricValues();
         addValueItem(Rez.Strings.Ring1Title, metricNames, metricValues, "Ring1Metric", :ring1Metric);
@@ -119,8 +148,8 @@ class HibiscusSettingsMenu extends WatchUi.Menu2 {
         if (index < 0) {
             index = 0;
         }
-        if (id == :theme) {
-            addItem(new WatchUi.IconMenuItem(title, names[index], id, new HibiscusThemeSwatch(values[index]), null));
+        if (id == :theme || id == :accent) {
+            addItem(new WatchUi.IconMenuItem(title, names[index], id, new HibiscusThemeSwatch(values[index], id == :accent), null));
         } else {
             addItem(new WatchUi.MenuItem(title, names[index], id, {}));
         }
@@ -149,6 +178,15 @@ class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             WatchUi.requestUpdate();
         } else if (item.getId() == :theme) {
             pushValuePicker(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme", item);
+        } else if (item.getId() == :accent) {
+            pushValuePicker(Rez.Strings.AccentTitle, accentNames(), accentValues(), "Accent", item);
+        } else if (item.getId() == :handStyle) {
+            pushValuePicker(Rez.Strings.HandStyleTitle, HAND_NAMES, HAND_VALUES, "HandStyle", item);
+        } else if (item.getId() == :minimalist) {
+            Application.Properties.setValue("Minimalist", (item as WatchUi.ToggleMenuItem).isEnabled());
+            WatchUi.requestUpdate();
+        } else if (item.getId() == :calorieScale) {
+            pushValuePicker(Rez.Strings.CalorieScaleTitle, CALORIE_NAMES, CALORIE_VALUES, "CalorieScale", item);
         } else if (item.getId() == :ring1Metric) {
             pushValuePicker(Rez.Strings.Ring1Title, supportedMetricNames(), supportedMetricValues(), "Ring1Metric", item);
         } else if (item.getId() == :ring2Metric) {
@@ -177,9 +215,9 @@ class HibiscusValueMenu extends WatchUi.Menu2 {
 
         var current = Application.Properties.getValue(propertyKey);
         for (var i = 0; i < names.size(); i++) {
-            var subLabel = values[i].equals(current) ? "Selected" : null;
-            if (propertyKey.equals("Theme")) {
-                addItem(new WatchUi.IconMenuItem(names[i], subLabel, i, new HibiscusThemeSwatch(values[i]), null));
+            var subLabel = values[i].equals(current) ? Rez.Strings.Selected : null;
+            if (propertyKey.equals("Theme") || propertyKey.equals("Accent")) {
+                addItem(new WatchUi.IconMenuItem(names[i], subLabel, i, new HibiscusThemeSwatch(values[i], propertyKey.equals("Accent")), null));
             } else {
                 addItem(new WatchUi.MenuItem(names[i], subLabel, i, {}));
             }
@@ -210,8 +248,8 @@ class HibiscusValueMenuDelegate extends WatchUi.Menu2InputDelegate {
         var index = item.getId() as Number;
         Application.Properties.setValue(_propertyKey, _values[index]);
         _parentItem.setSubLabel(_names[index]);
-        if (_propertyKey.equals("Theme")) {
-            (_parentItem as WatchUi.IconMenuItem).setIcon(new HibiscusThemeSwatch(_values[index]));
+        if (_parentItem instanceof WatchUi.IconMenuItem) {
+            (_parentItem as WatchUi.IconMenuItem).setIcon(new HibiscusThemeSwatch(_values[index], _propertyKey.equals("Accent")));
         }
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);

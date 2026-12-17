@@ -21,6 +21,21 @@
   <string id="ThemeMint">Vert menthe</string>
   <string id="ThemeSkyBlue">Bleu ciel</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Bordeaux</string>
+  <string id="ThemeRoseGold">Or rose</string>
+  <string id="ThemeLavender">Lavande</string>
+  <string id="ThemeEmerald">Émeraude</string>
+  <string id="ThemeSapphire">Saphir</string>
+  <string id="ThemeIceBlue">Bleu glacier</string>
+  <string id="AccentTitle">Couleur d’accent</string>
+  <string id="MatchTheme">Selon le thème</string>
+  <string id="HandStyleTitle">Style des aiguilles</string>
+  <string id="HandClassic">Classique</string>
+  <string id="HandSkeleton">Squelette</string>
+  <string id="HandModern">Moderne</string>
+  <string id="MinimalistTitle">Mode minimaliste</string>
+  <string id="CalorieScaleTitle">Échelle des calories</string>
+  <string id="Selected">Sélectionné</string>
 
   <string id="Ring1Title">Anneau 1 (haut)</string>
   <string id="Ring2Title">Anneau 2 (milieu)</string>

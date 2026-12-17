@@ -21,6 +21,21 @@
   <string id="ThemeMint">Мятный</string>
   <string id="ThemeSkyBlue">Небесно-голубой</string>
   <string id="ThemeMagenta">Маджента</string>
+  <string id="ThemeBurgundy">Бордовый</string>
+  <string id="ThemeRoseGold">Розовое золото</string>
+  <string id="ThemeLavender">Лавандовый</string>
+  <string id="ThemeEmerald">Изумрудный</string>
+  <string id="ThemeSapphire">Сапфировый</string>
+  <string id="ThemeIceBlue">Ледяной голубой</string>
+  <string id="AccentTitle">Цвет акцента</string>
+  <string id="MatchTheme">Как в теме</string>
+  <string id="HandStyleTitle">Стиль стрелок</string>
+  <string id="HandClassic">Классические</string>
+  <string id="HandSkeleton">Скелетон</string>
+  <string id="HandModern">Современные</string>
+  <string id="MinimalistTitle">Минимализм</string>
+  <string id="CalorieScaleTitle">Шкала калорий</string>
+  <string id="Selected">Выбрано</string>
 
   <string id="Ring1Title">Кольцо 1 (верх)</string>
   <string id="Ring2Title">Кольцо 2 (середина)</string>

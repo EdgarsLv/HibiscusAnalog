@@ -21,6 +21,21 @@
   <string id="ThemeMint">薄荷綠</string>
   <string id="ThemeSkyBlue">天藍色</string>
   <string id="ThemeMagenta">洋紅色</string>
+  <string id="ThemeBurgundy">酒紅色</string>
+  <string id="ThemeRoseGold">玫瑰金</string>
+  <string id="ThemeLavender">薰衣草紫</string>
+  <string id="ThemeEmerald">祖母綠</string>
+  <string id="ThemeSapphire">寶石藍</string>
+  <string id="ThemeIceBlue">冰藍色</string>
+  <string id="AccentTitle">強調色</string>
+  <string id="MatchTheme">跟隨主題</string>
+  <string id="HandStyleTitle">指針樣式</string>
+  <string id="HandClassic">經典</string>
+  <string id="HandSkeleton">鏤空</string>
+  <string id="HandModern">現代</string>
+  <string id="MinimalistTitle">極簡模式</string>
+  <string id="CalorieScaleTitle">卡路里刻度</string>
+  <string id="Selected">已選取</string>
 
   <string id="Ring1Title">第1環（上）</string>
   <string id="Ring2Title">第2環（中）</string>

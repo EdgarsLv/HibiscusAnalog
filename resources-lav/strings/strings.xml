@@ -21,6 +21,21 @@
   <string id="ThemeMint">Piparmētru</string>
   <string id="ThemeSkyBlue">Debeszils</string>
   <string id="ThemeMagenta">Fuksīna</string>
+  <string id="ThemeBurgundy">Bordo</string>
+  <string id="ThemeRoseGold">Rozā zelts</string>
+  <string id="ThemeLavender">Lavandas</string>
+  <string id="ThemeEmerald">Smaragdzaļš</string>
+  <string id="ThemeSapphire">Safīrzils</string>
+  <string id="ThemeIceBlue">Leduszils</string>
+  <string id="AccentTitle">Akcenta krāsa</string>
+  <string id="MatchTheme">Kā tēmai</string>
+  <string id="HandStyleTitle">Rādītāju stils</string>
+  <string id="HandClassic">Klasisks</string>
+  <string id="HandSkeleton">Dobs</string>
+  <string id="HandModern">Moderns</string>
+  <string id="MinimalistTitle">Minimālisma režīms</string>
+  <string id="CalorieScaleTitle">Kaloriju skala</string>
+  <string id="Selected">Atlasīts</string>
 
   <string id="Ring1Title">1. riņķis (augšējais)</string>
   <string id="Ring2Title">2. riņķis (vidējais)</string>

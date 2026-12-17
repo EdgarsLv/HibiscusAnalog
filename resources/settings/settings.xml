@@ -28,6 +28,59 @@
       <listEntry value="9">@Strings.ThemeMint</listEntry>
       <listEntry value="10">@Strings.ThemeSkyBlue</listEntry>
       <listEntry value="11">@Strings.ThemeMagenta</listEntry>
+      <listEntry value="12">@Strings.ThemeBurgundy</listEntry>
+      <listEntry value="13">@Strings.ThemeRoseGold</listEntry>
+      <listEntry value="14">@Strings.ThemeLavender</listEntry>
+      <listEntry value="15">@Strings.ThemeEmerald</listEntry>
+      <listEntry value="16">@Strings.ThemeSapphire</listEntry>
+      <listEntry value="17">@Strings.ThemeIceBlue</listEntry>
+    </settingConfig>
+  </setting>
+
+  <setting propertyKey="@Properties.Accent" title="@Strings.AccentTitle">
+    <settingConfig type="list">
+      <listEntry value="-1">@Strings.MatchTheme</listEntry>
+      <listEntry value="0">@Strings.ThemeRed</listEntry>
+      <listEntry value="1">@Strings.ThemeOrange</listEntry>
+      <listEntry value="2">@Strings.ThemeGreen</listEntry>
+      <listEntry value="3">@Strings.ThemeBlue</listEntry>
+      <listEntry value="4">@Strings.ThemePink</listEntry>
+      <listEntry value="5">@Strings.ThemePurple</listEntry>
+      <listEntry value="6">@Strings.ThemeTurquoise</listEntry>
+      <listEntry value="7">@Strings.ThemeGold</listEntry>
+      <listEntry value="8">@Strings.ThemeCoral</listEntry>
+      <listEntry value="9">@Strings.ThemeMint</listEntry>
+      <listEntry value="10">@Strings.ThemeSkyBlue</listEntry>
+      <listEntry value="11">@Strings.ThemeMagenta</listEntry>
+      <listEntry value="12">@Strings.ThemeBurgundy</listEntry>
+      <listEntry value="13">@Strings.ThemeRoseGold</listEntry>
+      <listEntry value="14">@Strings.ThemeLavender</listEntry>
+      <listEntry value="15">@Strings.ThemeEmerald</listEntry>
+      <listEntry value="16">@Strings.ThemeSapphire</listEntry>
+      <listEntry value="17">@Strings.ThemeIceBlue</listEntry>
+    </settingConfig>
+  </setting>
+
+  <setting propertyKey="@Properties.HandStyle" title="@Strings.HandStyleTitle">
+    <settingConfig type="list">
+      <listEntry value="0">@Strings.HandClassic</listEntry>
+      <listEntry value="1">@Strings.HandSkeleton</listEntry>
+      <listEntry value="2">@Strings.HandModern</listEntry>
+    </settingConfig>
+  </setting>
+
+  <setting propertyKey="@Properties.Minimalist" title="@Strings.MinimalistTitle">
+    <settingConfig type="boolean" />
+  </setting>
+
+  <setting propertyKey="@Properties.CalorieScale" title="@Strings.CalorieScaleTitle">
+    <settingConfig type="list">
+      <listEntry value="1500">@Strings.Kcal1500</listEntry>
+      <listEntry value="2000">@Strings.Kcal2000</listEntry>
+      <listEntry value="2500">@Strings.Kcal2500</listEntry>
+      <listEntry value="3000">@Strings.Kcal3000</listEntry>
+      <listEntry value="3500">@Strings.Kcal3500</listEntry>
+      <listEntry value="4000">@Strings.Kcal4000</listEntry>
     </settingConfig>
   </setting>
 

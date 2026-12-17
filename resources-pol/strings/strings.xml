@@ -21,6 +21,21 @@
   <string id="ThemeMint">Miętowy</string>
   <string id="ThemeSkyBlue">Błękitny</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Bordowy</string>
+  <string id="ThemeRoseGold">Różowe złoto</string>
+  <string id="ThemeLavender">Lawendowy</string>
+  <string id="ThemeEmerald">Szmaragdowy</string>
+  <string id="ThemeSapphire">Szafirowy</string>
+  <string id="ThemeIceBlue">Lodowy błękit</string>
+  <string id="AccentTitle">Kolor akcentu</string>
+  <string id="MatchTheme">Jak motyw</string>
+  <string id="HandStyleTitle">Styl wskazówek</string>
+  <string id="HandClassic">Klasyczny</string>
+  <string id="HandSkeleton">Szkieletowy</string>
+  <string id="HandModern">Nowoczesny</string>
+  <string id="MinimalistTitle">Tryb minimalistyczny</string>
+  <string id="CalorieScaleTitle">Skala kalorii</string>
+  <string id="Selected">Wybrano</string>
 
   <string id="Ring1Title">Pierścień 1 (górny)</string>
   <string id="Ring2Title">Pierścień 2 (środkowy)</string>

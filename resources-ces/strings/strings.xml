@@ -21,6 +21,21 @@
   <string id="ThemeMint">Mátová</string>
   <string id="ThemeSkyBlue">Nebesky modrá</string>
   <string id="ThemeMagenta">Purpurová</string>
+  <string id="ThemeBurgundy">Vínová</string>
+  <string id="ThemeRoseGold">Růžové zlato</string>
+  <string id="ThemeLavender">Levandulová</string>
+  <string id="ThemeEmerald">Smaragdová</string>
+  <string id="ThemeSapphire">Safírová</string>
+  <string id="ThemeIceBlue">Ledově modrá</string>
+  <string id="AccentTitle">Barva zvýraznění</string>
+  <string id="MatchTheme">Podle motivu</string>
+  <string id="HandStyleTitle">Styl ručiček</string>
+  <string id="HandClassic">Klasický</string>
+  <string id="HandSkeleton">Skeletový</string>
+  <string id="HandModern">Moderní</string>
+  <string id="MinimalistTitle">Minimalistický režim</string>
+  <string id="CalorieScaleTitle">Stupnice kalorií</string>
+  <string id="Selected">Vybráno</string>
 
   <string id="Ring1Title">Kruh 1 (horní)</string>
   <string id="Ring2Title">Kruh 2 (střední)</string>

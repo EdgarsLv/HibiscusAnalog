@@ -21,6 +21,21 @@
   <string id="ThemeMint">Mintunvihreä</string>
   <string id="ThemeSkyBlue">Taivaansininen</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Viininpunainen</string>
+  <string id="ThemeRoseGold">Ruusukulta</string>
+  <string id="ThemeLavender">Laventeli</string>
+  <string id="ThemeEmerald">Smaragdi</string>
+  <string id="ThemeSapphire">Safiiri</string>
+  <string id="ThemeIceBlue">Jäänsininen</string>
+  <string id="AccentTitle">Korostusväri</string>
+  <string id="MatchTheme">Teeman mukaan</string>
+  <string id="HandStyleTitle">Viisarit</string>
+  <string id="HandClassic">Klassinen</string>
+  <string id="HandSkeleton">Avoin</string>
+  <string id="HandModern">Moderni</string>
+  <string id="MinimalistTitle">Pelkistetty tila</string>
+  <string id="CalorieScaleTitle">Kaloriasteikko</string>
+  <string id="Selected">Valittu</string>
 
   <string id="Ring1Title">Rengas 1 (ylä)</string>
   <string id="Ring2Title">Rengas 2 (keski)</string>

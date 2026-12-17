@@ -21,6 +21,21 @@
   <string id="ThemeMint">Mintgrün</string>
   <string id="ThemeSkyBlue">Himmelblau</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Burgunderrot</string>
+  <string id="ThemeRoseGold">Roségold</string>
+  <string id="ThemeLavender">Lavendel</string>
+  <string id="ThemeEmerald">Smaragdgrün</string>
+  <string id="ThemeSapphire">Saphirblau</string>
+  <string id="ThemeIceBlue">Eisblau</string>
+  <string id="AccentTitle">Akzentfarbe</string>
+  <string id="MatchTheme">Wie Design</string>
+  <string id="HandStyleTitle">Zeigerstil</string>
+  <string id="HandClassic">Klassisch</string>
+  <string id="HandSkeleton">Skelett</string>
+  <string id="HandModern">Modern</string>
+  <string id="MinimalistTitle">Minimalmodus</string>
+  <string id="CalorieScaleTitle">Kalorienskala</string>
+  <string id="Selected">Ausgewählt</string>
 
   <string id="Ring1Title">Ring 1 (oben)</string>
   <string id="Ring2Title">Ring 2 (Mitte)</string>

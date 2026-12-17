@@ -21,6 +21,21 @@
   <string id="ThemeMint">Verde mentă</string>
   <string id="ThemeSkyBlue">Albastru deschis</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Vișiniu</string>
+  <string id="ThemeRoseGold">Aur roz</string>
+  <string id="ThemeLavender">Lavandă</string>
+  <string id="ThemeEmerald">Smarald</string>
+  <string id="ThemeSapphire">Safir</string>
+  <string id="ThemeIceBlue">Albastru glacial</string>
+  <string id="AccentTitle">Culoare accent</string>
+  <string id="MatchTheme">După temă</string>
+  <string id="HandStyleTitle">Stilul acelor</string>
+  <string id="HandClassic">Clasic</string>
+  <string id="HandSkeleton">Schelet</string>
+  <string id="HandModern">Modern</string>
+  <string id="MinimalistTitle">Mod minimalist</string>
+  <string id="CalorieScaleTitle">Scară calorii</string>
+  <string id="Selected">Selectat</string>
 
   <string id="Ring1Title">Inel 1 (sus)</string>
   <string id="Ring2Title">Inel 2 (mijloc)</string>

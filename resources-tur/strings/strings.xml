@@ -21,6 +21,21 @@
   <string id="ThemeMint">Nane yeşili</string>
   <string id="ThemeSkyBlue">Gök mavisi</string>
   <string id="ThemeMagenta">Macenta</string>
+  <string id="ThemeBurgundy">Bordo</string>
+  <string id="ThemeRoseGold">Pembe altın</string>
+  <string id="ThemeLavender">Lavanta</string>
+  <string id="ThemeEmerald">Zümrüt</string>
+  <string id="ThemeSapphire">Safir</string>
+  <string id="ThemeIceBlue">Buz mavisi</string>
+  <string id="AccentTitle">Vurgu rengi</string>
+  <string id="MatchTheme">Temayla eşleştir</string>
+  <string id="HandStyleTitle">İbre stili</string>
+  <string id="HandClassic">Klasik</string>
+  <string id="HandSkeleton">İskelet</string>
+  <string id="HandModern">Modern</string>
+  <string id="MinimalistTitle">Minimalist mod</string>
+  <string id="CalorieScaleTitle">Kalori ölçeği</string>
+  <string id="Selected">Seçildi</string>
 
   <string id="Ring1Title">Halka 1 (üst)</string>
   <string id="Ring2Title">Halka 2 (orta)</string>

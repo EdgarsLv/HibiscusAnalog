@@ -21,6 +21,21 @@
   <string id="ThemeMint">Hijau mint</string>
   <string id="ThemeSkyBlue">Biru langit</string>
   <string id="ThemeMagenta">Magenta</string>
+  <string id="ThemeBurgundy">Merah anggur</string>
+  <string id="ThemeRoseGold">Emas mawar</string>
+  <string id="ThemeLavender">Lavender</string>
+  <string id="ThemeEmerald">Zamrud</string>
+  <string id="ThemeSapphire">Safir</string>
+  <string id="ThemeIceBlue">Biru es</string>
+  <string id="AccentTitle">Warna aksen</string>
+  <string id="MatchTheme">Ikuti tema</string>
+  <string id="HandStyleTitle">Gaya jarum</string>
+  <string id="HandClassic">Klasik</string>
+  <string id="HandSkeleton">Kerangka</string>
+  <string id="HandModern">Modern</string>
+  <string id="MinimalistTitle">Mode minimalis</string>
+  <string id="CalorieScaleTitle">Skala kalori</string>
+  <string id="Selected">Dipilih</string>
 
   <string id="Ring1Title">Cincin 1 (Atas)</string>
   <string id="Ring2Title">Cincin 2 (Tengah)</string>
