@@ -79,10 +79,7 @@ class HibiscusView extends WatchUi.WatchFace {
     private const COLOR_DARK = Graphics.COLOR_BLACK;
     private const COLOR_LIGHT = Graphics.COLOR_WHITE;
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
-    // Accent follows the Theme property (0 = red, 1 = orange, 2 = green,
-    // 3 = blue), matching the background image swapped in by
-    // Background.draw(); updated once per frame in drawAnalogHands() via
-    // updateAccentColor().
+    // Hand accents follow the same Theme IDs as the flower tints in HibiscusBackground.
     private const THEME_COLOR_RED = Graphics.COLOR_RED;
     private const THEME_COLOR_ORANGE = Graphics.COLOR_ORANGE;
     private const THEME_COLOR_GREEN = Graphics.COLOR_GREEN;
