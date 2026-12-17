@@ -36,6 +36,12 @@
   <string id="MinimalistTitle">Minimalista mód</string>
   <string id="CalorieScaleTitle">Kalóriaskála</string>
   <string id="Selected">Kiválasztva</string>
+  <string id="Kcal1500">1500 kcal</string>
+  <string id="Kcal2000">2000 kcal</string>
+  <string id="Kcal2500">2500 kcal</string>
+  <string id="Kcal3000">3000 kcal</string>
+  <string id="Kcal3500">3500 kcal</string>
+  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">1. gyűrű (felső)</string>
   <string id="Ring2Title">2. gyűrű (középső)</string>

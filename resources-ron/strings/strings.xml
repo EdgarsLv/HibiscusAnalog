@@ -36,6 +36,12 @@
   <string id="MinimalistTitle">Mod minimalist</string>
   <string id="CalorieScaleTitle">Scară calorii</string>
   <string id="Selected">Selectat</string>
+  <string id="Kcal1500">1500 kcal</string>
+  <string id="Kcal2000">2000 kcal</string>
+  <string id="Kcal2500">2500 kcal</string>
+  <string id="Kcal3000">3000 kcal</string>
+  <string id="Kcal3500">3500 kcal</string>
+  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Inel 1 (sus)</string>
   <string id="Ring2Title">Inel 2 (mijloc)</string>

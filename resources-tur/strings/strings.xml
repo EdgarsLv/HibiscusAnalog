@@ -36,6 +36,12 @@
   <string id="MinimalistTitle">Minimalist mod</string>
   <string id="CalorieScaleTitle">Kalori ölçeği</string>
   <string id="Selected">Seçildi</string>
+  <string id="Kcal1500">1500 kcal</string>
+  <string id="Kcal2000">2000 kcal</string>
+  <string id="Kcal2500">2500 kcal</string>
+  <string id="Kcal3000">3000 kcal</string>
+  <string id="Kcal3500">3500 kcal</string>
+  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Halka 1 (üst)</string>
   <string id="Ring2Title">Halka 2 (orta)</string>

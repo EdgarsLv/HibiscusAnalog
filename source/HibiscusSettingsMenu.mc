@@ -148,11 +148,7 @@ class HibiscusSettingsMenu extends WatchUi.Menu2 {
         if (index < 0) {
             index = 0;
         }
-        if (id == :theme || id == :accent) {
-            addItem(new WatchUi.IconMenuItem(title, names[index], id, new HibiscusThemeSwatch(values[index], id == :accent), null));
-        } else {
-            addItem(new WatchUi.MenuItem(title, names[index], id, {}));
-        }
+        addItem(new WatchUi.MenuItem(title, names[index], id, {}));
     }
 
 }
@@ -248,9 +244,6 @@ class HibiscusValueMenuDelegate extends WatchUi.Menu2InputDelegate {
         var index = item.getId() as Number;
         Application.Properties.setValue(_propertyKey, _values[index]);
         _parentItem.setSubLabel(_names[index]);
-        if (_parentItem instanceof WatchUi.IconMenuItem) {
-            (_parentItem as WatchUi.IconMenuItem).setIcon(new HibiscusThemeSwatch(_values[index], _propertyKey.equals("Accent")));
-        }
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
     }

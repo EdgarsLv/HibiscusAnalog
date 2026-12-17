@@ -36,6 +36,12 @@
   <string id="MinimalistTitle">Минималистичен режим</string>
   <string id="CalorieScaleTitle">Скала за калории</string>
   <string id="Selected">Избрано</string>
+  <string id="Kcal1500">1500 ккал</string>
+  <string id="Kcal2000">2000 ккал</string>
+  <string id="Kcal2500">2500 ккал</string>
+  <string id="Kcal3000">3000 ккал</string>
+  <string id="Kcal3500">3500 ккал</string>
+  <string id="Kcal4000">4000 ккал</string>
 
   <string id="Ring1Title">Пръстен 1 (горен)</string>
   <string id="Ring2Title">Пръстен 2 (среден)</string>

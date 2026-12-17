@@ -82,8 +82,6 @@ class HibiscusView extends WatchUi.WatchFace {
     private const METRIC_BATTERY = 9; // System.getSystemStats().battery (watch battery, not body battery)
 
     // ---- Colors ----
-    private const COLOR_DARK = Graphics.COLOR_BLACK;
-    private const COLOR_LIGHT = Graphics.COLOR_WHITE;
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
     private var COLOR_ACCENT as Number = Graphics.COLOR_RED;
 
@@ -229,8 +227,9 @@ class HibiscusView extends WatchUi.WatchFace {
             centerY += shift[1];
             dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
             dc.clear();
+            // The final AMOLED dimming pass also covers the flower outlines.
             dc.drawBitmap2(shift[0], shift[1], _overlay as BitmapResource,
-                { :tintColor => dimColor(themeColors()[0], 0.55) });
+                { :tintColor => themeColors()[0] });
         }
 
         if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
@@ -583,11 +582,4 @@ class HibiscusView extends WatchUi.WatchFace {
     private const AOD_PIXEL_SHIFTS = [
         [0, 0], [3, 1], [-2, 3], [-4, 0], [-1, -3], [2, -2],
     ];
-
-    private function dimColor(color as Number, factor as Float) as Number {
-        var r = (((color >> 16) & 0xFF) * factor).toNumber();
-        var g = (((color >> 8) & 0xFF) * factor).toNumber();
-        var b = ((color & 0xFF) * factor).toNumber();
-        return (r << 16) | (g << 8) | b;
-    }
 }

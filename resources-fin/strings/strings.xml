@@ -36,6 +36,12 @@
   <string id="MinimalistTitle">Pelkistetty tila</string>
   <string id="CalorieScaleTitle">Kaloriasteikko</string>
   <string id="Selected">Valittu</string>
+  <string id="Kcal1500">1500 kcal</string>
+  <string id="Kcal2000">2000 kcal</string>
+  <string id="Kcal2500">2500 kcal</string>
+  <string id="Kcal3000">3000 kcal</string>
+  <string id="Kcal3500">3500 kcal</string>
+  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Rengas 1 (ylä)</string>
   <string id="Ring2Title">Rengas 2 (keski)</string>

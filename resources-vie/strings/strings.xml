@@ -36,6 +36,12 @@
   <string id="MinimalistTitle">Chế độ tối giản</string>
   <string id="CalorieScaleTitle">Thang calo</string>
   <string id="Selected">Đã chọn</string>
+  <string id="Kcal1500">1500 kcal</string>
+  <string id="Kcal2000">2000 kcal</string>
+  <string id="Kcal2500">2500 kcal</string>
+  <string id="Kcal3000">3000 kcal</string>
+  <string id="Kcal3500">3500 kcal</string>
+  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Vòng 1 (trên)</string>
   <string id="Ring2Title">Vòng 2 (giữa)</string>

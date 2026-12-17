@@ -36,6 +36,12 @@
   <string id="MinimalistTitle">Минимализм</string>
   <string id="CalorieScaleTitle">Шкала калорий</string>
   <string id="Selected">Выбрано</string>
+  <string id="Kcal1500">1500 ккал</string>
+  <string id="Kcal2000">2000 ккал</string>
+  <string id="Kcal2500">2500 ккал</string>
+  <string id="Kcal3000">3000 ккал</string>
+  <string id="Kcal3500">3500 ккал</string>
+  <string id="Kcal4000">4000 ккал</string>
 
   <string id="Ring1Title">Кольцо 1 (верх)</string>
   <string id="Ring2Title">Кольцо 2 (середина)</string>

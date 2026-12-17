@@ -36,6 +36,12 @@
   <string id="MinimalistTitle">極簡模式</string>
   <string id="CalorieScaleTitle">卡路里刻度</string>
   <string id="Selected">已選取</string>
+  <string id="Kcal1500">1500 大卡</string>
+  <string id="Kcal2000">2000 大卡</string>
+  <string id="Kcal2500">2500 大卡</string>
+  <string id="Kcal3000">3000 大卡</string>
+  <string id="Kcal3500">3500 大卡</string>
+  <string id="Kcal4000">4000 大卡</string>
 
   <string id="Ring1Title">第1環（上）</string>
   <string id="Ring2Title">第2環（中）</string>
