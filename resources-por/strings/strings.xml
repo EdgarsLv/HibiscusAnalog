@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Laranja</string>
   <string id="ThemeGreen">Verde</string>
   <string id="ThemeBlue">Azul</string>
+  <string id="ThemePink">Rosa</string>
+  <string id="ThemePurple">Roxo</string>
+  <string id="ThemeTurquoise">Turquesa</string>
+  <string id="ThemeGold">Dourado</string>
+  <string id="ThemeCoral">Coral</string>
+  <string id="ThemeMint">Verde-menta</string>
+  <string id="ThemeSkyBlue">Azul-celeste</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">Anel 1 (superior)</string>
   <string id="Ring2Title">Anel 2 (meio)</string>

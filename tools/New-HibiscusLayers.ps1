@@ -1,11 +1,13 @@
-# Run with Windows PowerShell to regenerate the two watch resources.
+# The two generated PNGs are checked in. To regenerate from a red source,
+# run .\tools\New-HibiscusLayers.ps1 -Source .\HibiscusRed.png
+param([Parameter(Mandatory)][string]$Source)
+
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $art = Join-Path $PSScriptRoot '..\resources\drawables'
 
-# The four exports are slightly misaligned. Use just the red one so the
-# shading in the base and the edges of the flowers match pixel for pixel.
-$base = [Drawing.Bitmap]::new((Join-Path $art 'HibiscusRed.png'))
+# Derive both layers from the same artwork to keep their edges aligned.
+$base = [Drawing.Bitmap]::new((Resolve-Path -LiteralPath $Source).Path)
 $mask = [Drawing.Bitmap]::new($base.Width, $base.Height)
 try {
     for ($y = 0; $y -lt $base.Height; $y++) {

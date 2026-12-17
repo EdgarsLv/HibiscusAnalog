@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Narancs</string>
   <string id="ThemeGreen">Zöld</string>
   <string id="ThemeBlue">Kék</string>
+  <string id="ThemePink">Rózsaszín</string>
+  <string id="ThemePurple">Lila</string>
+  <string id="ThemeTurquoise">Türkiz</string>
+  <string id="ThemeGold">Arany</string>
+  <string id="ThemeCoral">Korall</string>
+  <string id="ThemeMint">Mentazöld</string>
+  <string id="ThemeSkyBlue">Égszínkék</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">1. gyűrű (felső)</string>
   <string id="Ring2Title">2. gyűrű (középső)</string>

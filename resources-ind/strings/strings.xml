@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Oranye</string>
   <string id="ThemeGreen">Hijau</string>
   <string id="ThemeBlue">Biru</string>
+  <string id="ThemePink">Merah muda</string>
+  <string id="ThemePurple">Ungu</string>
+  <string id="ThemeTurquoise">Toska</string>
+  <string id="ThemeGold">Emas</string>
+  <string id="ThemeCoral">Koral</string>
+  <string id="ThemeMint">Hijau mint</string>
+  <string id="ThemeSkyBlue">Biru langit</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">Cincin 1 (Atas)</string>
   <string id="Ring2Title">Cincin 2 (Tengah)</string>

@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Oransje</string>
   <string id="ThemeGreen">Grønn</string>
   <string id="ThemeBlue">Blå</string>
+  <string id="ThemePink">Rosa</string>
+  <string id="ThemePurple">Lilla</string>
+  <string id="ThemeTurquoise">Turkis</string>
+  <string id="ThemeGold">Gull</string>
+  <string id="ThemeCoral">Korall</string>
+  <string id="ThemeMint">Mintgrønn</string>
+  <string id="ThemeSkyBlue">Himmelblå</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">Ring 1 (øverst)</string>
   <string id="Ring2Title">Ring 2 (midten)</string>

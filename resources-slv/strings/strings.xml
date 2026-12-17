@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Oranžna</string>
   <string id="ThemeGreen">Zelena</string>
   <string id="ThemeBlue">Modra</string>
+  <string id="ThemePink">Rožnata</string>
+  <string id="ThemePurple">Vijolična</string>
+  <string id="ThemeTurquoise">Turkizna</string>
+  <string id="ThemeGold">Zlata</string>
+  <string id="ThemeCoral">Koralna</string>
+  <string id="ThemeMint">Metina</string>
+  <string id="ThemeSkyBlue">Nebesno modra</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">Obroč 1 (zgornji)</string>
   <string id="Ring2Title">Obroč 2 (srednji)</string>

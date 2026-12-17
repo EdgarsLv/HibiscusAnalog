@@ -3,8 +3,12 @@ import Toybox.Lang;
 import Toybox.WatchUi;
 
 // Theme property values, in display order.
-const THEME_NAMES = [Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen, Rez.Strings.ThemeBlue] as Array<ResourceId>;
-const THEME_VALUES = [0, 1, 2, 3] as Array<Number>;
+const THEME_NAMES = [
+    Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen, Rez.Strings.ThemeBlue,
+    Rez.Strings.ThemePink, Rez.Strings.ThemePurple, Rez.Strings.ThemeTurquoise, Rez.Strings.ThemeGold,
+    Rez.Strings.ThemeCoral, Rez.Strings.ThemeMint, Rez.Strings.ThemeSkyBlue, Rez.Strings.ThemeMagenta
+] as Array<ResourceId>;
+const THEME_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as Array<Number>;
 
 // Ring1Metric/Ring2Metric/Ring3Metric property values, in display order.
 // Must stay in sync with the METRIC_* constants in HibiscusView.mc.

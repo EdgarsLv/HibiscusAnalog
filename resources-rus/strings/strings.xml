@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Оранжевый</string>
   <string id="ThemeGreen">Зелёный</string>
   <string id="ThemeBlue">Синий</string>
+  <string id="ThemePink">Розовый</string>
+  <string id="ThemePurple">Фиолетовый</string>
+  <string id="ThemeTurquoise">Бирюзовый</string>
+  <string id="ThemeGold">Золотой</string>
+  <string id="ThemeCoral">Коралловый</string>
+  <string id="ThemeMint">Мятный</string>
+  <string id="ThemeSkyBlue">Небесно-голубой</string>
+  <string id="ThemeMagenta">Маджента</string>
 
   <string id="Ring1Title">Кольцо 1 (верх)</string>
   <string id="Ring2Title">Кольцо 2 (середина)</string>

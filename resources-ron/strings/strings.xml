@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Portocaliu</string>
   <string id="ThemeGreen">Verde</string>
   <string id="ThemeBlue">Albastru</string>
+  <string id="ThemePink">Roz</string>
+  <string id="ThemePurple">Mov</string>
+  <string id="ThemeTurquoise">Turcoaz</string>
+  <string id="ThemeGold">Auriu</string>
+  <string id="ThemeCoral">Coral</string>
+  <string id="ThemeMint">Verde mentă</string>
+  <string id="ThemeSkyBlue">Albastru deschis</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">Inel 1 (sus)</string>
   <string id="Ring2Title">Inel 2 (mijloc)</string>

@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Pomarańczowy</string>
   <string id="ThemeGreen">Zielony</string>
   <string id="ThemeBlue">Niebieski</string>
+  <string id="ThemePink">Różowy</string>
+  <string id="ThemePurple">Fioletowy</string>
+  <string id="ThemeTurquoise">Turkusowy</string>
+  <string id="ThemeGold">Złoty</string>
+  <string id="ThemeCoral">Koralowy</string>
+  <string id="ThemeMint">Miętowy</string>
+  <string id="ThemeSkyBlue">Błękitny</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">Pierścień 1 (górny)</string>
   <string id="Ring2Title">Pierścień 2 (środkowy)</string>

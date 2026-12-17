@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Oranžová</string>
   <string id="ThemeGreen">Zelená</string>
   <string id="ThemeBlue">Modrá</string>
+  <string id="ThemePink">Růžová</string>
+  <string id="ThemePurple">Fialová</string>
+  <string id="ThemeTurquoise">Tyrkysová</string>
+  <string id="ThemeGold">Zlatá</string>
+  <string id="ThemeCoral">Korálová</string>
+  <string id="ThemeMint">Mátová</string>
+  <string id="ThemeSkyBlue">Nebesky modrá</string>
+  <string id="ThemeMagenta">Purpurová</string>
 
   <string id="Ring1Title">Kruh 1 (horní)</string>
   <string id="Ring2Title">Kruh 2 (střední)</string>

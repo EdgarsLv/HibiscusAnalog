@@ -13,6 +13,14 @@
   <string id="ThemeOrange">橙色</string>
   <string id="ThemeGreen">绿色</string>
   <string id="ThemeBlue">蓝色</string>
+  <string id="ThemePink">粉色</string>
+  <string id="ThemePurple">紫色</string>
+  <string id="ThemeTurquoise">绿松石色</string>
+  <string id="ThemeGold">金色</string>
+  <string id="ThemeCoral">珊瑚色</string>
+  <string id="ThemeMint">薄荷绿</string>
+  <string id="ThemeSkyBlue">天蓝色</string>
+  <string id="ThemeMagenta">品红色</string>
 
   <string id="Ring1Title">第1环（上）</string>
   <string id="Ring2Title">第2环（中）</string>

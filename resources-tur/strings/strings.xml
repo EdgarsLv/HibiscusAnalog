@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Turuncu</string>
   <string id="ThemeGreen">Yeşil</string>
   <string id="ThemeBlue">Mavi</string>
+  <string id="ThemePink">Pembe</string>
+  <string id="ThemePurple">Mor</string>
+  <string id="ThemeTurquoise">Turkuaz</string>
+  <string id="ThemeGold">Altın</string>
+  <string id="ThemeCoral">Mercan</string>
+  <string id="ThemeMint">Nane yeşili</string>
+  <string id="ThemeSkyBlue">Gök mavisi</string>
+  <string id="ThemeMagenta">Macenta</string>
 
   <string id="Ring1Title">Halka 1 (üst)</string>
   <string id="Ring2Title">Halka 2 (orta)</string>

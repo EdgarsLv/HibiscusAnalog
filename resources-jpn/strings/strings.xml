@@ -13,6 +13,14 @@
   <string id="ThemeOrange">オレンジ</string>
   <string id="ThemeGreen">緑</string>
   <string id="ThemeBlue">青</string>
+  <string id="ThemePink">ピンク</string>
+  <string id="ThemePurple">紫</string>
+  <string id="ThemeTurquoise">ターコイズ</string>
+  <string id="ThemeGold">ゴールド</string>
+  <string id="ThemeCoral">コーラル</string>
+  <string id="ThemeMint">ミント</string>
+  <string id="ThemeSkyBlue">空色</string>
+  <string id="ThemeMagenta">マゼンタ</string>
 
   <string id="Ring1Title">リング1（上）</string>
   <string id="Ring2Title">リング2（中央）</string>

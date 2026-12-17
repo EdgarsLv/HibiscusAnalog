@@ -20,6 +20,14 @@
       <listEntry value="1">@Strings.ThemeOrange</listEntry>
       <listEntry value="2">@Strings.ThemeGreen</listEntry>
       <listEntry value="3">@Strings.ThemeBlue</listEntry>
+      <listEntry value="4">@Strings.ThemePink</listEntry>
+      <listEntry value="5">@Strings.ThemePurple</listEntry>
+      <listEntry value="6">@Strings.ThemeTurquoise</listEntry>
+      <listEntry value="7">@Strings.ThemeGold</listEntry>
+      <listEntry value="8">@Strings.ThemeCoral</listEntry>
+      <listEntry value="9">@Strings.ThemeMint</listEntry>
+      <listEntry value="10">@Strings.ThemeSkyBlue</listEntry>
+      <listEntry value="11">@Strings.ThemeMagenta</listEntry>
     </settingConfig>
   </setting>
 

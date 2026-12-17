@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Oranžs</string>
   <string id="ThemeGreen">Zaļš</string>
   <string id="ThemeBlue">Zils</string>
+  <string id="ThemePink">Rozā</string>
+  <string id="ThemePurple">Violets</string>
+  <string id="ThemeTurquoise">Tirkīza</string>
+  <string id="ThemeGold">Zeltains</string>
+  <string id="ThemeCoral">Koraļļu</string>
+  <string id="ThemeMint">Piparmētru</string>
+  <string id="ThemeSkyBlue">Debeszils</string>
+  <string id="ThemeMagenta">Fuksīna</string>
 
   <string id="Ring1Title">1. riņķis (augšējais)</string>
   <string id="Ring2Title">2. riņķis (vidējais)</string>

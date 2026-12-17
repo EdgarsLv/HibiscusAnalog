@@ -79,12 +79,7 @@ class HibiscusView extends WatchUi.WatchFace {
     private const COLOR_DARK = Graphics.COLOR_BLACK;
     private const COLOR_LIGHT = Graphics.COLOR_WHITE;
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
-    // Hand accents follow the same Theme IDs as the flower tints in HibiscusBackground.
-    private const THEME_COLOR_RED = Graphics.COLOR_RED;
-    private const THEME_COLOR_ORANGE = Graphics.COLOR_ORANGE;
-    private const THEME_COLOR_GREEN = Graphics.COLOR_GREEN;
-    private const THEME_COLOR_BLUE = 0x1370FA;
-    private var COLOR_ACCENT as Number = THEME_COLOR_RED;
+    private var COLOR_ACCENT as Number = Graphics.COLOR_RED;
 
     // ---- Layout: hour/minute hands ----
     // Hand shape traced from resources/drawables/garmin_lance_clock_hand.svg
@@ -239,21 +234,8 @@ class HibiscusView extends WatchUi.WatchFace {
         [-3, 12], [-1, -5], [-3, -25], [-4.5, -48], [-5.7, -70], [-6.5, -88], [-6, -99], [-4, -108],
     ] as Array<Array<Numeric> >;
 
-    private function updateAccentColor() as Void {
-        var theme = Application.Properties.getValue("Theme") as Number;
-        if (theme == 1) {
-            COLOR_ACCENT = THEME_COLOR_ORANGE;
-        } else if (theme == 2) {
-            COLOR_ACCENT = THEME_COLOR_GREEN;
-        } else if (theme == 3) {
-            COLOR_ACCENT = THEME_COLOR_BLUE;
-        } else {
-            COLOR_ACCENT = THEME_COLOR_RED;
-        }
-    }
-
     private function drawAnalogHands(dc as Dc) as Void {
-        updateAccentColor();
+        COLOR_ACCENT = themeColors()[1];
 
         var clockTime = System.getClockTime();
         var hours = clockTime.hour % 12;
@@ -311,7 +293,7 @@ class HibiscusView extends WatchUi.WatchFace {
         dc.fillCircle(centerX, centerY, scale.x(HUB_INNER_RADIUS));
     }
 
-    // Short hour marks around the rim: red at the cardinal hours (12/3/6/9),
+    // Short hour marks around the rim: accent at the cardinal hours (12/3/6/9),
     // otherwise black on the white half (1/2/4/5) and white on the black half
     // (7/8/10/11), matching the background artwork's split coloring. In
     // always-on mode there's no artwork behind them, so the non-cardinal
@@ -354,7 +336,7 @@ class HibiscusView extends WatchUi.WatchFace {
         }
     }
 
-    // One metric: static split-ring (light gray base circle, red on the right
+    // One metric: static split-ring (light gray base circle, accent on the right
     // half, dark on the left half, both top to almost-bottom) with the
     // metric's icon and value stacked inside it (icon above center, value in
     // xtiny font below). `metricId` selects both the data source and icon —
@@ -601,8 +583,7 @@ class HibiscusView extends WatchUi.WatchFace {
     private function drawAlwaysOn(dc as Dc) as Void {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
-        updateAccentColor();
-        COLOR_ACCENT = dimColor(COLOR_ACCENT, AOD_DIM_FACTOR);
+        COLOR_ACCENT = dimColor(themeColors()[1], AOD_DIM_FACTOR);
 
         var clockTime = System.getClockTime();
         var hours = clockTime.hour % 12;

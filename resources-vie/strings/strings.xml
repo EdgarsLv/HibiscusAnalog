@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Cam</string>
   <string id="ThemeGreen">Xanh lá</string>
   <string id="ThemeBlue">Xanh dương</string>
+  <string id="ThemePink">Hồng</string>
+  <string id="ThemePurple">Tím</string>
+  <string id="ThemeTurquoise">Xanh ngọc</string>
+  <string id="ThemeGold">Vàng kim</string>
+  <string id="ThemeCoral">San hô</string>
+  <string id="ThemeMint">Xanh bạc hà</string>
+  <string id="ThemeSkyBlue">Xanh da trời</string>
+  <string id="ThemeMagenta">Hồng cánh sen</string>
 
   <string id="Ring1Title">Vòng 1 (trên)</string>
   <string id="Ring2Title">Vòng 2 (giữa)</string>

@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Oranje</string>
   <string id="ThemeGreen">Groen</string>
   <string id="ThemeBlue">Blauw</string>
+  <string id="ThemePink">Roze</string>
+  <string id="ThemePurple">Paars</string>
+  <string id="ThemeTurquoise">Turkoois</string>
+  <string id="ThemeGold">Goud</string>
+  <string id="ThemeCoral">Koraal</string>
+  <string id="ThemeMint">Mintgroen</string>
+  <string id="ThemeSkyBlue">Hemelsblauw</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">Ring 1 (boven)</string>
   <string id="Ring2Title">Ring 2 (midden)</string>

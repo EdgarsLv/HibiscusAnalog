@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Oranssi</string>
   <string id="ThemeGreen">Vihreä</string>
   <string id="ThemeBlue">Sininen</string>
+  <string id="ThemePink">Vaaleanpunainen</string>
+  <string id="ThemePurple">Violetti</string>
+  <string id="ThemeTurquoise">Turkoosi</string>
+  <string id="ThemeGold">Kulta</string>
+  <string id="ThemeCoral">Korallinpunainen</string>
+  <string id="ThemeMint">Mintunvihreä</string>
+  <string id="ThemeSkyBlue">Taivaansininen</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">Rengas 1 (ylä)</string>
   <string id="Ring2Title">Rengas 2 (keski)</string>

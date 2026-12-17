@@ -13,6 +13,14 @@
   <string id="ThemeOrange">Oren</string>
   <string id="ThemeGreen">Hijau</string>
   <string id="ThemeBlue">Biru</string>
+  <string id="ThemePink">Merah jambu</string>
+  <string id="ThemePurple">Ungu</string>
+  <string id="ThemeTurquoise">Biru firus</string>
+  <string id="ThemeGold">Emas</string>
+  <string id="ThemeCoral">Karang</string>
+  <string id="ThemeMint">Hijau pudina</string>
+  <string id="ThemeSkyBlue">Biru langit</string>
+  <string id="ThemeMagenta">Magenta</string>
 
   <string id="Ring1Title">Gelang 1 (Atas)</string>
   <string id="Ring2Title">Gelang 2 (Tengah)</string>
