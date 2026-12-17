@@ -1,4 +1,5 @@
 import Toybox.Application;
+import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
@@ -51,6 +52,27 @@ function supportedMetricValues() as Array<Number> {
     return values;
 }
 
+// Preview the flower tint, including themes with a darker dial accent.
+class HibiscusThemeSwatch extends WatchUi.Drawable {
+    private var _color as Number;
+
+    function initialize(theme as Number) {
+        Drawable.initialize({});
+        _color = THEME_COLORS[theme][0];
+    }
+
+    function draw(dc as Graphics.Dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var radius = (w < h ? w : h) / 3;
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
+        dc.setColor(_color, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(w / 2, h / 2, radius);
+    }
+}
+
 class HibiscusSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
@@ -94,9 +116,14 @@ class HibiscusSettingsMenu extends WatchUi.Menu2 {
     private function addValueItem(title as ResourceId, names as Array<ResourceId>, values as Array<Number>, propertyKey as String, id as Symbol) as Void {
         var current = Application.Properties.getValue(propertyKey);
         var index = values.indexOf(current);
-        var name = index >= 0 ? names[index] : names[0];
-
-        addItem(new WatchUi.MenuItem(title, name, id, {}));
+        if (index < 0) {
+            index = 0;
+        }
+        if (id == :theme) {
+            addItem(new WatchUi.IconMenuItem(title, names[index], id, new HibiscusThemeSwatch(values[index]), null));
+        } else {
+            addItem(new WatchUi.MenuItem(title, names[index], id, {}));
+        }
     }
 
 }
@@ -150,12 +177,12 @@ class HibiscusValueMenu extends WatchUi.Menu2 {
 
         var current = Application.Properties.getValue(propertyKey);
         for (var i = 0; i < names.size(); i++) {
-            addItem(new WatchUi.MenuItem(
-                names[i],
-                values[i].equals(current) ? "Selected" : null,
-                i,
-                {}
-            ));
+            var subLabel = values[i].equals(current) ? "Selected" : null;
+            if (propertyKey.equals("Theme")) {
+                addItem(new WatchUi.IconMenuItem(names[i], subLabel, i, new HibiscusThemeSwatch(values[i]), null));
+            } else {
+                addItem(new WatchUi.MenuItem(names[i], subLabel, i, {}));
+            }
         }
     }
 
@@ -183,6 +210,9 @@ class HibiscusValueMenuDelegate extends WatchUi.Menu2InputDelegate {
         var index = item.getId() as Number;
         Application.Properties.setValue(_propertyKey, _values[index]);
         _parentItem.setSubLabel(_names[index]);
+        if (_propertyKey.equals("Theme")) {
+            (_parentItem as WatchUi.IconMenuItem).setIcon(new HibiscusThemeSwatch(_values[index]));
+        }
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
     }
