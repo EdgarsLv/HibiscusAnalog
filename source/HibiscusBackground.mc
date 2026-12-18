@@ -20,7 +20,8 @@ const THEME_COLORS = [
     [0xF000D5, 0xF000D5],             // Magenta
     [0xA21946, 0xC22954],             // Burgundy
     [0xEBAD98, 0xD38170],             // Rose gold
-    [0x4B6714, 0x4B6714]              // Olive
+    [0x4B6714, 0x4B6714],             // Olive
+    [0x7F2A10, 0x7F2A10]              // Mahogany
 ] as Array<Array<Number> >;
 
 function themeColors() as Array<Number> {

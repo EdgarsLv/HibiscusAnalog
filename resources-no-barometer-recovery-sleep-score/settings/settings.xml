@@ -24,6 +24,7 @@
         <listEntry value="12">@Strings.ThemeBurgundy</listEntry>
         <listEntry value="13">@Strings.ThemeRoseGold</listEntry>
         <listEntry value="14">@Strings.ThemeOlive</listEntry>
+        <listEntry value="15">@Strings.ThemeMahogany</listEntry>
       </settingConfig>
     </setting>
 
@@ -45,6 +46,7 @@
         <listEntry value="12">@Strings.ThemeBurgundy</listEntry>
         <listEntry value="13">@Strings.ThemeRoseGold</listEntry>
         <listEntry value="14">@Strings.ThemeOlive</listEntry>
+        <listEntry value="15">@Strings.ThemeMahogany</listEntry>
       </settingConfig>
     </setting>
   </group>

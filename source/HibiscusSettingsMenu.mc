@@ -8,9 +8,10 @@ const THEME_NAMES = [
     Rez.Strings.ThemeRed, Rez.Strings.ThemeOrange, Rez.Strings.ThemeGreen, Rez.Strings.ThemeBlue,
     Rez.Strings.ThemePink, Rez.Strings.ThemePurple, Rez.Strings.ThemeTurquoise, Rez.Strings.ThemeGold,
     Rez.Strings.ThemeCoral, Rez.Strings.ThemeMint, Rez.Strings.ThemeSkyBlue, Rez.Strings.ThemeMagenta,
-    Rez.Strings.ThemeBurgundy, Rez.Strings.ThemeRoseGold, Rez.Strings.ThemeOlive
+    Rez.Strings.ThemeBurgundy, Rez.Strings.ThemeRoseGold, Rez.Strings.ThemeOlive,
+    Rez.Strings.ThemeMahogany
 ] as Array<ResourceId>;
-const THEME_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] as Array<Number>;
+const THEME_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] as Array<Number>;
 const HAND_NAMES = [Rez.Strings.HandClassic, Rez.Strings.HandSkeleton, Rez.Strings.HandModern] as Array<ResourceId>;
 const HAND_VALUES = [0, 1, 2] as Array<Number>;
 
