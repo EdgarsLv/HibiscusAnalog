@@ -61,7 +61,15 @@
   <string id="MetricDistance">Distanse</string>
   <string id="MetricFloors">Etasjer</string>
   <string id="MetricNotifications">Varsler</string>
-  <string id="MetricActiveMinutes">Aktive minutter</string>
+  <string id="MetricIntensityDay">Intensitetsmin. (i dag)</string>
+  <string id="MetricIntensityWeek">Intensitetsmin. (uke)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Respirasjon</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Restitusjonstid</string>
+  <string id="MetricSleepScore">Søvnpoeng</string>
+  <string id="MetricSunrise">Soloppgang</string>
+  <string id="MetricSunset">Solnedgang</string>
   <string id="MetricStress">Stress</string>
   <string id="MetricBattery">Batteri</string>
 

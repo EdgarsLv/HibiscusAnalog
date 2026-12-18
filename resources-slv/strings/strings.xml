@@ -61,7 +61,15 @@
   <string id="MetricDistance">Razdalja</string>
   <string id="MetricFloors">Nadstropja</string>
   <string id="MetricNotifications">Obvestila</string>
-  <string id="MetricActiveMinutes">Aktivne minute</string>
+  <string id="MetricIntensityDay">Min. intenzivnosti (danes)</string>
+  <string id="MetricIntensityWeek">Min. intenzivnosti (teden)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Dihanje</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Čas za okrevanje</string>
+  <string id="MetricSleepScore">Ocena spanja</string>
+  <string id="MetricSunrise">Sončni vzhod</string>
+  <string id="MetricSunset">Sončni zahod</string>
   <string id="MetricStress">Stres</string>
   <string id="MetricBattery">Baterija</string>
 

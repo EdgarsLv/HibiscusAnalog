@@ -61,7 +61,15 @@
   <string id="MetricDistance">Distanță</string>
   <string id="MetricFloors">Etaje</string>
   <string id="MetricNotifications">Notificări</string>
-  <string id="MetricActiveMinutes">Minute active</string>
+  <string id="MetricIntensityDay">Min. de intensitate (azi)</string>
+  <string id="MetricIntensityWeek">Min. de intensitate (săptămână)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Respirație</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Timp de recuperare</string>
+  <string id="MetricSleepScore">Scor somn</string>
+  <string id="MetricSunrise">Răsărit</string>
+  <string id="MetricSunset">Apus</string>
   <string id="MetricStress">Stres</string>
   <string id="MetricBattery">Baterie</string>
 

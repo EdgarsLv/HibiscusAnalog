@@ -67,27 +67,34 @@ module Touch {
         return null;
     }
 
-    // Garmin complication for a METRIC_* id (see HibiscusView), or null.
-    // Distance has no glance of its own, so it opens Steps.
+    // Garmin screen for a Metrics id (see HibiscusMetrics.mc), or null.
+    // Distance has no glance of its own, so it opens Steps. Newer types are
+    // checked with `has`: referencing one older firmware lacks crashes.
     function metricType(metricId as Number) as Complications.Type? {
-        if (metricId == 0) {
-            return Complications.COMPLICATION_TYPE_HEART_RATE;
-        } else if (metricId == 1 || metricId == 4) {
-            return Complications.COMPLICATION_TYPE_STEPS; // steps, distance
-        } else if (metricId == 2) {
-            return Complications.COMPLICATION_TYPE_CALORIES;
-        } else if (metricId == 3) {
-            return Complications.COMPLICATION_TYPE_ALTITUDE;
-        } else if (metricId == 5) {
-            return Complications.COMPLICATION_TYPE_FLOORS_CLIMBED;
-        } else if (metricId == 6) {
-            return Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT;
-        } else if (metricId == 7) {
-            return Complications.COMPLICATION_TYPE_INTENSITY_MINUTES;
-        } else if (metricId == 8) {
-            return Complications.COMPLICATION_TYPE_STRESS;
-        } else if (metricId == 9) {
-            return Complications.COMPLICATION_TYPE_BATTERY;
+        switch (metricId) {
+            case Metrics.HEART_RATE: return Complications.COMPLICATION_TYPE_HEART_RATE;
+            case Metrics.STEPS:
+            case Metrics.DISTANCE: return Complications.COMPLICATION_TYPE_STEPS;
+            case Metrics.CALORIES: return Complications.COMPLICATION_TYPE_CALORIES;
+            case Metrics.ALTITUDE: return Complications.COMPLICATION_TYPE_ALTITUDE;
+            case Metrics.FLOORS: return Complications.COMPLICATION_TYPE_FLOORS_CLIMBED;
+            case Metrics.NOTIFICATIONS: return Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT;
+            case Metrics.INTENSITY_DAY:
+            case Metrics.INTENSITY_WEEK: return Complications.COMPLICATION_TYPE_INTENSITY_MINUTES;
+            case Metrics.STRESS: return Complications.COMPLICATION_TYPE_STRESS;
+            case Metrics.BATTERY: return Complications.COMPLICATION_TYPE_BATTERY;
+            case Metrics.BODY_BATTERY: return Complications.COMPLICATION_TYPE_BODY_BATTERY;
+            case Metrics.SUNRISE: return Complications.COMPLICATION_TYPE_SUNRISE;
+            case Metrics.SUNSET: return Complications.COMPLICATION_TYPE_SUNSET;
+        }
+        if (metricId == Metrics.RESPIRATION && Metrics.hasComplication(:COMPLICATION_TYPE_RESPIRATION_RATE)) {
+            return Complications.COMPLICATION_TYPE_RESPIRATION_RATE;
+        } else if (metricId == Metrics.PULSE_OX && Metrics.hasComplication(:COMPLICATION_TYPE_PULSE_OX)) {
+            return Complications.COMPLICATION_TYPE_PULSE_OX;
+        } else if (metricId == Metrics.RECOVERY && Metrics.hasComplication(:COMPLICATION_TYPE_RECOVERY_TIME)) {
+            return Complications.COMPLICATION_TYPE_RECOVERY_TIME;
+        } else if (metricId == Metrics.SLEEP_SCORE && Metrics.hasComplication(:COMPLICATION_TYPE_SLEEP_SCORE)) {
+            return Complications.COMPLICATION_TYPE_SLEEP_SCORE;
         }
         return null;
     }

@@ -61,7 +61,15 @@
   <string id="MetricDistance">Attālums</string>
   <string id="MetricFloors">Stāvi</string>
   <string id="MetricNotifications">Paziņojumi</string>
-  <string id="MetricActiveMinutes">Aktīvās minūtes</string>
+  <string id="MetricIntensityDay">Intensitātes min. (šodien)</string>
+  <string id="MetricIntensityWeek">Intensitātes min. (nedēļa)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Elpošana</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Atjaunošanās laiks</string>
+  <string id="MetricSleepScore">Miega rādītājs</string>
+  <string id="MetricSunrise">Saullēkts</string>
+  <string id="MetricSunset">Saulriets</string>
   <string id="MetricStress">Stress</string>
   <string id="MetricBattery">Baterija</string>
 

@@ -61,7 +61,15 @@
   <string id="MetricDistance">Khoảng cách</string>
   <string id="MetricFloors">Số tầng</string>
   <string id="MetricNotifications">Thông báo</string>
-  <string id="MetricActiveMinutes">Phút hoạt động</string>
+  <string id="MetricIntensityDay">Phút cường độ (hôm nay)</string>
+  <string id="MetricIntensityWeek">Phút cường độ (tuần)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Hô hấp</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Thời gian phục hồi</string>
+  <string id="MetricSleepScore">Điểm giấc ngủ</string>
+  <string id="MetricSunrise">Mặt trời mọc</string>
+  <string id="MetricSunset">Mặt trời lặn</string>
   <string id="MetricStress">Căng thẳng</string>
   <string id="MetricBattery">Pin</string>
 

@@ -24,27 +24,34 @@ function accentValues() as Array<Number> {
     return ([-1] as Array<Number>).addAll(THEME_VALUES);
 }
 
-// Ring1Metric/Ring2Metric/Ring3Metric property values, in display order.
-// Must stay in sync with the METRIC_* constants in HibiscusView.mc.
+// Ring1Metric/Ring2Metric/Ring3Metric property values (Metrics ids, see
+// HibiscusMetrics.mc), in menu order; METRIC_NAMES[i] names METRIC_VALUES[i].
 const METRIC_NAMES = [
     Rez.Strings.MetricHeartRate,
     Rez.Strings.MetricSteps,
-    Rez.Strings.MetricCalories,
-    Rez.Strings.MetricAltitude,
     Rez.Strings.MetricDistance,
+    Rez.Strings.MetricCalories,
     Rez.Strings.MetricFloors,
-    Rez.Strings.MetricNotifications,
-    Rez.Strings.MetricActiveMinutes,
+    Rez.Strings.MetricIntensityDay,
+    Rez.Strings.MetricIntensityWeek,
+    Rez.Strings.MetricBodyBattery,
     Rez.Strings.MetricStress,
+    Rez.Strings.MetricSleepScore,
+    Rez.Strings.MetricRecovery,
+    Rez.Strings.MetricPulseOx,
+    Rez.Strings.MetricRespiration,
+    Rez.Strings.MetricAltitude,
+    Rez.Strings.MetricSunrise,
+    Rez.Strings.MetricSunset,
+    Rez.Strings.MetricNotifications,
     Rez.Strings.MetricBattery,
 ] as Array<ResourceId>;
-const METRIC_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as Array<Number>;
+const METRIC_VALUES = [0, 1, 4, 2, 5, 7, 10, 11, 8, 15, 14, 13, 12, 3, 16, 17, 6, 9] as Array<Number>;
 
 // METRIC_NAMES/METRIC_VALUES filtered down to what isMetricSupported() (see
-// HibiscusView.mc) says this device actually has, so an unsupported metric is
+// HibiscusMetrics.mc) says this device actually has, so an unsupported metric is
 // never selectable in the first place — the other half of the two-places
-// guard described in CLAUDE.md; the render-path half lives in
-// HibiscusView.metricValueText().
+// guard; the render-path half lives in Metrics.read().
 function supportedMetricNames() as Array<ResourceId> {
     var names = [] as Array<ResourceId>;
     for (var i = 0; i < METRIC_VALUES.size(); i++) {

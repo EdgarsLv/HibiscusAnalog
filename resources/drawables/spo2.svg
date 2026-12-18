@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="3.17 3.17 17.66 15.38" fill="none">
+  <!-- segmented outer ring -->
+  <path d="M4.15 10.2A8 8 0 0 1 10.2 4.15" stroke="#fff" stroke-width="1.8" stroke-linecap="butt"/>
+  <path d="M13.8 4.15A8 8 0 0 1 19.85 10.2" stroke="#fff" stroke-width="1.8" stroke-linecap="butt"/>
+  <path d="M19.85 13.8A8 8 0 0 1 17.35 17.75" stroke="#fff" stroke-width="1.8" stroke-linecap="butt"/>
+  <path d="M6.65 17.75A8 8 0 0 1 4.15 13.8" stroke="#fff" stroke-width="1.8" stroke-linecap="butt"/>
+
+  <!-- blood drop -->
+  <path d="M12 6.2C12 6.2 8.35 10.25 8.35 13.65A3.65 3.65 0 0 0 15.65 13.65C15.65 10.25 12 6.2 12 6.2Z"
+        stroke="#fff" stroke-width="1.55" stroke-linejoin="miter"/>
+
+  <!-- O -->
+  <ellipse cx="11.15" cy="13.1" rx="1.25" ry="1.65"
+           stroke="#fff" stroke-width="1.05"/>
+
+  <!-- subscript 2 -->
+  <path d="M12.9 14.65H14.55M12.95 14.6C13.05 14.1 13.4 13.8 13.85 13.48C14.3 13.16 14.52 12.9 14.52 12.55C14.52 12.15 14.25 11.92 13.86 11.92C13.48 11.92 13.22 12.12 13.03 12.4"
+        stroke="#fff" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

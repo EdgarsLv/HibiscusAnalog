@@ -61,7 +61,15 @@
   <string id="MetricDistance">Distancia</string>
   <string id="MetricFloors">Pisos</string>
   <string id="MetricNotifications">Notificaciones</string>
-  <string id="MetricActiveMinutes">Minutos activos</string>
+  <string id="MetricIntensityDay">Min. de intensidad (hoy)</string>
+  <string id="MetricIntensityWeek">Min. de intensidad (semana)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Respiración</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Tiempo de recuperación</string>
+  <string id="MetricSleepScore">Puntuación de sueño</string>
+  <string id="MetricSunrise">Salida del sol</string>
+  <string id="MetricSunset">Puesta del sol</string>
   <string id="MetricStress">Estrés</string>
   <string id="MetricBattery">Batería</string>
 

@@ -10,45 +10,6 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
-// Whether METRIC_* id `metricId` (see HibiscusView's constants) is actually
-// available on this device. `ActivityMonitor.Info` fields are not a fixed
-// set — e.g. `floorsClimbed` needs a barometric altimeter and is entirely
-// absent (not just null) from the compiled API on devices like vivoactive6;
-// accessing it directly crashes with "Could not find symbol 'floorsClimbed'".
-// Called from both HibiscusView.metricReading() (render path, falls back to
-// "--") and HibiscusSettingsMenu's per-ring picker (filters the choices
-// offered) — both must use this same function so they can't drift apart; see
-// CLAUDE.md's "API level vs. actual feature support" section.
-function isMetricSupported(metricId as Number) as Boolean {
-    if (metricId == 1) { // Steps — assumed universal
-        return true;
-    } else if (metricId == 0) { // Heart Rate
-        return Toybox has :SensorHistory && SensorHistory has :getHeartRateHistory;
-    } else if (metricId == 3) { // Altitude
-        return Toybox has :SensorHistory && SensorHistory has :getElevationHistory;
-    } else if (metricId == 8) { // Stress
-        return Toybox has :SensorHistory && SensorHistory has :getStressHistory;
-    } else if (metricId == 6) { // Notifications
-        return System.getDeviceSettings() has :notificationCount;
-    } else if (metricId == 9) { // Battery
-        return System.getSystemStats() has :battery;
-    }
-
-    // ActivityMonitor.Info-backed: 2 Calories, 4 Distance, 5 Floors, 7 Active Minutes
-    var info = ActivityMonitor.getInfo();
-    if (metricId == 2) {
-        return info has :calories;
-    } else if (metricId == 4) {
-        return info has :distance;
-    } else if (metricId == 5) {
-        return info has :floorsClimbed;
-    } else if (metricId == 7) {
-        return info has :activeMinutesDay;
-    }
-
-    return false;
-}
-
 class HibiscusView extends WatchUi.WatchFace {
 
     private var _scale as UiScale?;
@@ -65,21 +26,10 @@ class HibiscusView extends WatchUi.WatchFace {
     private var _cap as BitmapResource?;
     // Only one full-screen overlay is needed at a time.
     private var _overlay as BitmapResource?;
-    private var _metricIcons as Array<BitmapResource>?;
-
-    // Metric ids for the Ring1Metric/Ring2Metric/Ring3Metric properties and
-    // HibiscusSettingsMenu.mc's per-ring picker (METRIC_NAMES/METRIC_VALUES
-    // there — keep both lists in sync). Index into _metricIcons too.
-    private const METRIC_HEART_RATE = 0; // SensorHistory.getHeartRateHistory()
-    private const METRIC_STEPS = 1; // ActivityMonitor.Info.steps
-    private const METRIC_CALORIES = 2; // ActivityMonitor.Info.calories
-    private const METRIC_ALTITUDE = 3; // SensorHistory.getElevationHistory()
-    private const METRIC_DISTANCE = 4; // ActivityMonitor.Info.distance (cm -> km/mi)
-    private const METRIC_FLOORS = 5; // ActivityMonitor.Info.floorsClimbed
-    private const METRIC_NOTIFICATIONS = 6; // System.getDeviceSettings().notificationCount
-    private const METRIC_ACTIVE_MINUTES = 7; // ActivityMonitor.Info.activeMinutesDay.total
-    private const METRIC_STRESS = 8; // SensorHistory.getStressHistory()
-    private const METRIC_BATTERY = 9; // System.getSystemStats().battery (watch battery, not body battery)
+    // Icon of each ring's metric (rings 1-3), loaded only for the metrics
+    // shown; reloaded when a ring's metric changes.
+    private var _ringIcons as Array<BitmapResource?> = [null, null, null] as Array<BitmapResource?>;
+    private var _ringIconIds as Array<Number> = [-1, -1, -1] as Array<Number>;
 
     // ---- Colors ----
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
@@ -176,20 +126,6 @@ class HibiscusView extends WatchUi.WatchFace {
             Application.loadResource(Rez.Strings.MON10) as String,
             Application.loadResource(Rez.Strings.MON11) as String,
             Application.loadResource(Rez.Strings.MON12) as String,
-        ];
-
-        // Indexed by METRIC_* id — keep this order in sync with the constants above.
-        _metricIcons = [
-            WatchUi.loadResource(Rez.Drawables.IconHeart) as BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.IconSteps) as BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.IconCalories) as BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.IconAltitude) as BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.IconDistance) as BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.IconFloors) as BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.IconNotifications) as BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.IconActiveMinutes) as BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.IconStress) as BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.IconBattery) as BitmapResource,
         ];
     }
 
@@ -297,9 +233,9 @@ class HibiscusView extends WatchUi.WatchFace {
             var ring2Metric = Application.Properties.getValue("Ring2Metric") as Number;
             var ring3Metric = Application.Properties.getValue("Ring3Metric") as Number;
 
-            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, ring1Metric, info);
-            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, ring2Metric, info);
-            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, ring3Metric, info);
+            drawMetricRing(dc, centerX, centerY, scale, RING_Y_OFFSET, 0, ring1Metric, info);
+            drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, 1, ring2Metric, info);
+            drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, 2, ring3Metric, info);
         }
     }
 
@@ -379,14 +315,14 @@ class HibiscusView extends WatchUi.WatchFace {
     // A recessed track carries the colored portion clockwise from twelve.
     // With no reference scale, a small index marks the top of the well.
     private function drawMetricRing(dc as Dc, centerX as Number, centerY as Number, scale as UiScale,
-                                    yOffset as Number, metricId as Number, info as ActivityMonitor.Info) as Void {
+                                    yOffset as Number, slot as Number, metricId as Number, info as ActivityMonitor.Info) as Void {
         var ringX = centerX + Math.round(scale.x(RING_X_OFFSET)).toNumber();
         var ringY = centerY + Math.round(scale.y(yOffset)).toNumber();
         var radius = scale.x(RING_RADIUS);
         var well = _well as BitmapResource;
         dc.drawBitmap(ringX - well.getWidth() / 2, ringY - well.getHeight() / 2, well);
 
-        var reading = metricReading(metricId, info);
+        var reading = Metrics.read(metricId, info);
         var progress = reading[1];
         dc.setColor(COLOR_ACCENT, Graphics.COLOR_TRANSPARENT);
         if (progress != null && progress > 0) {
@@ -400,8 +336,7 @@ class HibiscusView extends WatchUi.WatchFace {
             dc.fillCircle(ringX, ringY - radius, scale.x(2));
         }
 
-        var icons = _metricIcons as Array<BitmapResource>;
-        var icon = (metricId >= 0 && metricId < icons.size()) ? icons[metricId] : icons[METRIC_HEART_RATE];
+        var icon = ringIcon(slot, metricId);
         var ink = reading[0].equals("--") ? 0x666B71 : 0x11151A;
         dc.drawBitmap2(ringX - icon.getWidth() / 2,
             ringY + scale.y(RING_ICON_Y_OFFSET) - icon.getHeight() / 2,
@@ -417,81 +352,15 @@ class HibiscusView extends WatchUi.WatchFace {
         Touch.addAround(ringX, ringY, radius, radius, Touch.metricType(metricId));
     }
 
-    private function fraction(value as Numeric?, goal as Numeric?) as Float? {
-        if (value == null || goal == null || goal <= 0 || value < 0) { return null; }
-        return value >= goal ? 1.0 : value.toFloat() / goal;
-    }
-
-    // The displayed text and progress always come from the same sample.
-    private function metricReading(id as Number, info as ActivityMonitor.Info) as [String, Float?] {
-        if (!isMetricSupported(id)) { return ["--", null]; }
-        var value = null as Numeric?;
-        var goal = null as Numeric?;
-        if (id == METRIC_HEART_RATE) {
-            value = currentHeartRate();
-        } else if (id == METRIC_STEPS) {
-            value = info.steps;
-            if (info has :stepGoal) { goal = info.stepGoal; }
-        } else if (id == METRIC_CALORIES) {
-            value = info.calories;
-            goal = Goals.get(Goals.CALORIES);
-        } else if (id == METRIC_ALTITUDE) {
-            return [altitudeText(), null];
-        } else if (id == METRIC_DISTANCE) {
-            var distance = distanceInUnits(info.distance);
-            if (distance == null) { return ["--", null]; }
-            return [distance.format("%.1f"), fraction(distance, Goals.get(Goals.DISTANCE))];
-        } else if (id == METRIC_FLOORS) {
-            value = info.floorsClimbed;
-            if (info has :floorsClimbedGoal) { goal = info.floorsClimbedGoal; }
-        } else if (id == METRIC_NOTIFICATIONS) {
-            value = System.getDeviceSettings().notificationCount;
-        } else if (id == METRIC_ACTIVE_MINUTES) {
-            var active = info.activeMinutesDay;
-            if (active != null) { value = active.total; }
-            // Today's reading against one day's share of the weekly goal.
-            if (info has :activeMinutesWeekGoal && info.activeMinutesWeekGoal != null) {
-                goal = info.activeMinutesWeekGoal / 7.0;
-            }
-        } else if (id == METRIC_STRESS) {
-            var sample = SensorHistory.getStressHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST }).next();
-            if (sample != null && sample.data != null && sample.data >= 0) { value = sample.data; }
-            goal = 100;
-        } else if (id == METRIC_BATTERY) {
-            value = System.getSystemStats().battery;
-            goal = 100;
+    // Icon for a ring's metric, loaded on first use and when the metric changes.
+    private function ringIcon(slot as Number, metricId as Number) as BitmapResource {
+        var icon = _ringIcons[slot];
+        if (icon == null || _ringIconIds[slot] != metricId) {
+            icon = WatchUi.loadResource(Metrics.icon(metricId)) as BitmapResource;
+            _ringIcons[slot] = icon;
+            _ringIconIds[slot] = metricId;
         }
-        if (value == null) { return ["--", null]; }
-        var text = value.format("%d");
-        if (id == METRIC_BATTERY) { text += "%"; }
-        return [text, fraction(value, goal)];
-    }
-
-    // Latest elevation sample, converted to feet if the device is set to
-    // statute units (elevation is reported in meters).
-    private function altitudeText() as String {
-        if (!(Toybox has :SensorHistory) || !(SensorHistory has :getElevationHistory)) {
-            return "--";
-        }
-
-        var sample = SensorHistory.getElevationHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST }).next();
-        if (sample == null || sample.data == null) {
-            return "--";
-        }
-
-        var meters = sample.data;
-        var isStatute = System.getDeviceSettings().elevationUnits == System.UNIT_STATUTE;
-        return isStatute ? (meters * 3.28084).format("%d") : meters.format("%d");
-    }
-
-    // Today's distance (ActivityMonitor.Info.distance is centimeters) in km,
-    // or miles if the device is set to statute units; null if unknown.
-    private function distanceInUnits(distanceCm as Numeric?) as Float? {
-        if (distanceCm == null) {
-            return null;
-        }
-        var isStatute = System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE;
-        return distanceCm / (isStatute ? 160934.4 : 100000.0);
+        return icon;
     }
 
     // Three-line date: day-of-week, then the day-of-month number (much
@@ -545,16 +414,6 @@ class HibiscusView extends WatchUi.WatchFace {
             monthY + dc.getFontHeight(DATE_MONTH_FONT) / 2.0,
             Complications.COMPLICATION_TYPE_CALENDAR_EVENTS
         );
-    }
-
-    // Latest heart rate sample, or null if the device/sim has none available.
-    private function currentHeartRate() as Number? {
-        if (!(Toybox has :SensorHistory) || !(SensorHistory has :getHeartRateHistory)) {
-            return null;
-        }
-
-        var sample = SensorHistory.getHeartRateHistory({ :period => 1, :order => SensorHistory.ORDER_NEWEST_FIRST }).next();
-        return sample != null ? sample.data : null;
     }
 
     // Called when this View is removed from the screen. Save the

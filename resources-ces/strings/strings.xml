@@ -61,7 +61,15 @@
   <string id="MetricDistance">Vzdálenost</string>
   <string id="MetricFloors">Patra</string>
   <string id="MetricNotifications">Oznámení</string>
-  <string id="MetricActiveMinutes">Aktivní minuty</string>
+  <string id="MetricIntensityDay">Intenzivní min. (dnes)</string>
+  <string id="MetricIntensityWeek">Intenzivní min. (týden)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Dýchání</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Doba zotavení</string>
+  <string id="MetricSleepScore">Skóre spánku</string>
+  <string id="MetricSunrise">Východ slunce</string>
+  <string id="MetricSunset">Západ slunce</string>
   <string id="MetricStress">Stres</string>
   <string id="MetricBattery">Baterie</string>
 

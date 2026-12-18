@@ -61,7 +61,15 @@
   <string id="MetricDistance">距离</string>
   <string id="MetricFloors">楼层</string>
   <string id="MetricNotifications">通知</string>
-  <string id="MetricActiveMinutes">活动分钟</string>
+  <string id="MetricIntensityDay">高强度分钟 (今日)</string>
+  <string id="MetricIntensityWeek">高强度分钟 (本周)</string>
+  <string id="MetricBodyBattery">身体电量</string>
+  <string id="MetricRespiration">呼吸</string>
+  <string id="MetricPulseOx">脉搏血氧</string>
+  <string id="MetricRecovery">恢复时间</string>
+  <string id="MetricSleepScore">睡眠分数</string>
+  <string id="MetricSunrise">日出</string>
+  <string id="MetricSunset">日落</string>
   <string id="MetricStress">压力</string>
   <string id="MetricBattery">电池</string>
 

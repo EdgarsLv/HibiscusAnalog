@@ -61,7 +61,15 @@
   <string id="MetricDistance">Matka</string>
   <string id="MetricFloors">Kerrokset</string>
   <string id="MetricNotifications">Ilmoitukset</string>
-  <string id="MetricActiveMinutes">Aktiiviset minuutit</string>
+  <string id="MetricIntensityDay">Teholliset min. (tänään)</string>
+  <string id="MetricIntensityWeek">Teholliset min. (viikko)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Hengitys</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Palautumisaika</string>
+  <string id="MetricSleepScore">Unipisteet</string>
+  <string id="MetricSunrise">Auringonnousu</string>
+  <string id="MetricSunset">Auringonlasku</string>
   <string id="MetricStress">Stressi</string>
   <string id="MetricBattery">Akku</string>
 

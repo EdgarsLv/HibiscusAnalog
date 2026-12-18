@@ -61,7 +61,15 @@
   <string id="MetricDistance">Відстань</string>
   <string id="MetricFloors">Поверхи</string>
   <string id="MetricNotifications">Сповіщення</string>
-  <string id="MetricActiveMinutes">Активні хвилини</string>
+  <string id="MetricIntensityDay">Хв. інтенсивності (сьогодні)</string>
+  <string id="MetricIntensityWeek">Хв. інтенсивності (тиждень)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Дихання</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Час відновлення</string>
+  <string id="MetricSleepScore">Оцінка сну</string>
+  <string id="MetricSunrise">Схід сонця</string>
+  <string id="MetricSunset">Захід сонця</string>
   <string id="MetricStress">Стрес</string>
   <string id="MetricBattery">Батарея</string>
 

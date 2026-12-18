@@ -61,7 +61,15 @@
   <string id="MetricDistance">Afstand</string>
   <string id="MetricFloors">Verdiepingen</string>
   <string id="MetricNotifications">Meldingen</string>
-  <string id="MetricActiveMinutes">Actieve minuten</string>
+  <string id="MetricIntensityDay">Intensiteitsmin. (vandaag)</string>
+  <string id="MetricIntensityWeek">Intensiteitsmin. (week)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Ademhaling</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Hersteltijd</string>
+  <string id="MetricSleepScore">Slaapscore</string>
+  <string id="MetricSunrise">Zonsopkomst</string>
+  <string id="MetricSunset">Zonsondergang</string>
   <string id="MetricStress">Stress</string>
   <string id="MetricBattery">Batterij</string>
 

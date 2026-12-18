@@ -61,7 +61,15 @@
   <string id="MetricDistance">Távolság</string>
   <string id="MetricFloors">Emeletek</string>
   <string id="MetricNotifications">Értesítések</string>
-  <string id="MetricActiveMinutes">Aktív percek</string>
+  <string id="MetricIntensityDay">Intenzitási p. (ma)</string>
+  <string id="MetricIntensityWeek">Intenzitási p. (hét)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Légzés</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Regenerációs idő</string>
+  <string id="MetricSleepScore">Alváspontszám</string>
+  <string id="MetricSunrise">Napkelte</string>
+  <string id="MetricSunset">Napnyugta</string>
   <string id="MetricStress">Stressz</string>
   <string id="MetricBattery">Akkumulátor</string>
 

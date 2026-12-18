@@ -61,7 +61,15 @@
   <string id="MetricDistance">Jarak</string>
   <string id="MetricFloors">Tingkat</string>
   <string id="MetricNotifications">Pemberitahuan</string>
-  <string id="MetricActiveMinutes">Minit Aktif</string>
+  <string id="MetricIntensityDay">Min. Intensiti (hari ini)</string>
+  <string id="MetricIntensityWeek">Min. Intensiti (minggu)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Pernafasan</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Masa Pemulihan</string>
+  <string id="MetricSleepScore">Skor Tidur</string>
+  <string id="MetricSunrise">Matahari Terbit</string>
+  <string id="MetricSunset">Matahari Terbenam</string>
   <string id="MetricStress">Tekanan</string>
   <string id="MetricBattery">Bateri</string>
 

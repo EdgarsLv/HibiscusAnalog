@@ -61,7 +61,15 @@
   <string id="MetricDistance">Udaljenost</string>
   <string id="MetricFloors">Katovi</string>
   <string id="MetricNotifications">Obavijesti</string>
-  <string id="MetricActiveMinutes">Aktivne minute</string>
+  <string id="MetricIntensityDay">Min. intenziteta (danas)</string>
+  <string id="MetricIntensityWeek">Min. intenziteta (tjedan)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Disanje</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Vrijeme oporavka</string>
+  <string id="MetricSleepScore">Ocjena sna</string>
+  <string id="MetricSunrise">Izlazak sunca</string>
+  <string id="MetricSunset">Zalazak sunca</string>
   <string id="MetricStress">Stres</string>
   <string id="MetricBattery">Baterija</string>
 

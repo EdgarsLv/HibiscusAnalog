@@ -61,7 +61,15 @@
   <string id="MetricDistance">Mesafe</string>
   <string id="MetricFloors">Kat</string>
   <string id="MetricNotifications">Bildirimler</string>
-  <string id="MetricActiveMinutes">Aktif Dakika</string>
+  <string id="MetricIntensityDay">Yoğun dk. (bugün)</string>
+  <string id="MetricIntensityWeek">Yoğun dk. (hafta)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Solunum</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Toparlanma Süresi</string>
+  <string id="MetricSleepScore">Uyku Puanı</string>
+  <string id="MetricSunrise">Gün Doğumu</string>
+  <string id="MetricSunset">Gün Batımı</string>
   <string id="MetricStress">Stres</string>
   <string id="MetricBattery">Pil</string>
 

@@ -61,7 +61,15 @@
   <string id="MetricDistance">Разстояние</string>
   <string id="MetricFloors">Етажи</string>
   <string id="MetricNotifications">Известия</string>
-  <string id="MetricActiveMinutes">Активни минути</string>
+  <string id="MetricIntensityDay">Мин. интензивност (днес)</string>
+  <string id="MetricIntensityWeek">Мин. интензивност (седмица)</string>
+  <string id="MetricBodyBattery">Body Battery</string>
+  <string id="MetricRespiration">Дишане</string>
+  <string id="MetricPulseOx">Pulse Ox</string>
+  <string id="MetricRecovery">Време за възстановяване</string>
+  <string id="MetricSleepScore">Оценка на съня</string>
+  <string id="MetricSunrise">Изгрев</string>
+  <string id="MetricSunset">Залез</string>
   <string id="MetricStress">Стрес</string>
   <string id="MetricBattery">Батерия</string>
 

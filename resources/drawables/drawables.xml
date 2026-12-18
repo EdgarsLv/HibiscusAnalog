@@ -32,6 +32,13 @@
   <bitmap id="IconFloors" filename="floors.svg" scaleX="5.3%" scaleY="5.3%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
   <bitmap id="IconNotifications" filename="notifications.svg" scaleX="6%" scaleY="6%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
   <bitmap id="IconActiveMinutes" filename="time.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconStress" filename="brain.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconStress" filename="stress.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
   <bitmap id="IconBattery" filename="bolt.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconBodyBattery" filename="body.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconRespiration" filename="lungs.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconPulseOx" filename="spo2.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconRecovery" filename="recovery.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSleepScore" filename="sleep-score.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSunrise" filename="solar--sunrise.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSunset" filename="solar--sunset.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
 </drawables>
