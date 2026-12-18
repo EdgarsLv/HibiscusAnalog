@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Pokaż datę</string>
   <string id="ShowSecondsTitle">Pokaż sekundy</string>
   <string id="SettingsTitle">Ustawienia</string>
+  <string id="ColorsTitle">Kolory</string>
+  <string id="StyleTitle">Styl</string>
+  <string id="FieldsTitle">Pola danych</string>
+  <string id="DisplayTitle">Wyświetlacz</string>
+  <string id="SummaryMetrics">Metryki</string>
+  <string id="SummaryDate">Data</string>
+  <string id="SummarySeconds">Sekundy</string>
+  <string id="RateTitle">Oceń tarczę</string>
+  <string id="RatePrompt">Czy chcesz wystawić ocenę?</string>
+  <string id="RateUnavailable">Ocena jest teraz niedostępna</string>
   <string id="ThemeTitle">Motyw</string>
   <string id="ThemeRed">Czerwony</string>
   <string id="ThemeOrange">Pomarańczowy</string>

@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Tarihi Göster</string>
   <string id="ShowSecondsTitle">Saniyeleri Göster</string>
   <string id="SettingsTitle">Ayarlar</string>
+  <string id="ColorsTitle">Renkler</string>
+  <string id="StyleTitle">Stil</string>
+  <string id="FieldsTitle">Veri alanları</string>
+  <string id="DisplayTitle">Ekran</string>
+  <string id="SummaryMetrics">Metrikler</string>
+  <string id="SummaryDate">Tarih</string>
+  <string id="SummarySeconds">Saniyeler</string>
+  <string id="RateTitle">Kadranı değerlendir</string>
+  <string id="RatePrompt">Değerlendirme yapmak ister misiniz?</string>
+  <string id="RateUnavailable">Değerlendirme şu anda kullanılamıyor</string>
   <string id="ThemeTitle">Tema</string>
   <string id="ThemeRed">Kırmızı</string>
   <string id="ThemeOrange">Turuncu</string>

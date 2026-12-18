@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">显示日期</string>
   <string id="ShowSecondsTitle">显示秒</string>
   <string id="SettingsTitle">设置</string>
+  <string id="ColorsTitle">颜色</string>
+  <string id="StyleTitle">样式</string>
+  <string id="FieldsTitle">数据字段</string>
+  <string id="DisplayTitle">显示</string>
+  <string id="SummaryMetrics">指标</string>
+  <string id="SummaryDate">日期</string>
+  <string id="SummarySeconds">秒</string>
+  <string id="RateTitle">评价表盘</string>
+  <string id="RatePrompt">要留下评分吗？</string>
+  <string id="RateUnavailable">目前无法评分</string>
   <string id="ThemeTitle">主题</string>
   <string id="ThemeRed">红色</string>
   <string id="ThemeOrange">橙色</string>

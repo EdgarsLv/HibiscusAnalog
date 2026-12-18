@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Vis dato</string>
   <string id="ShowSecondsTitle">Vis sekunder</string>
   <string id="SettingsTitle">Indstillinger</string>
+  <string id="ColorsTitle">Farver</string>
+  <string id="StyleTitle">Stil</string>
+  <string id="FieldsTitle">Datafelter</string>
+  <string id="DisplayTitle">Visning</string>
+  <string id="SummaryMetrics">Målinger</string>
+  <string id="SummaryDate">Dato</string>
+  <string id="SummarySeconds">Sekunder</string>
+  <string id="RateTitle">Bedøm urskive</string>
+  <string id="RatePrompt">Vil du give en bedømmelse?</string>
+  <string id="RateUnavailable">Bedømmelse er ikke tilgængelig nu</string>
   <string id="ThemeTitle">Tema</string>
   <string id="ThemeRed">Rød</string>
   <string id="ThemeOrange">Orange</string>

@@ -23,7 +23,7 @@ class HibiscusApp extends Application.AppBase {
 
     // On-device settings menu (long-press on the watch face)
     function getSettingsView() as [Views] or [Views, InputDelegates] or Null {
-        return [ new HibiscusSettingsMenu(), new HibiscusSettingsMenuDelegate() ];
+        return [ new HibiscusSettingsMenu(), new HibiscusSettingsMenuDelegate(null) ];
     }
 
     // New app settings have been received so trigger a UI update

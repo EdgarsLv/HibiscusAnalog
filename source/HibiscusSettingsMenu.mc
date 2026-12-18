@@ -94,102 +94,192 @@ class HibiscusThemeSwatch extends WatchUi.Drawable {
     }
 }
 
+// On-watch settings menu (long press on the watch face > Settings).
+// Settings are grouped by kind, each group shown with a summary of its
+// current values, so the main menu stays short. Style has only one setting,
+// so it is not a group: the item opens the hand list directly (it becomes a
+// group when a second shape setting is added).
+//
+//   Colors        Red, Match theme              -> Theme, Accent color
+//   Style         Classic                       -> hand style list
+//   Data Fields   Calories, Steps, Heart Rate   -> Ring 1-3, Calorie scale
+//   Display       Metrics, Date, Seconds        -> Show Metrics, Show Date,
+//                                                  Show Seconds, Minimalist mode
+//   Rate watch face                                (until Garmin's rating screen has opened)
+//
+// The same properties, in the same groups and order, are editable in the
+// Garmin Connect app (resources/settings/settings.xml).
 class HibiscusSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
         Menu2.initialize({ :title => Rez.Strings.SettingsTitle });
-
-        addItem(new WatchUi.ToggleMenuItem(
-            Rez.Strings.ShowMetricsTitle,
-            null,
-            :showMetrics,
-            Application.Properties.getValue("ShowMetrics") as Boolean,
-            {}
-        ));
-
-        addItem(new WatchUi.ToggleMenuItem(
-            Rez.Strings.ShowDateTitle,
-            null,
-            :showDate,
-            Application.Properties.getValue("ShowDate") as Boolean,
-            {}
-        ));
-
-        addItem(new WatchUi.ToggleMenuItem(
-            Rez.Strings.ShowSecondsTitle,
-            null,
-            :showSeconds,
-            Application.Properties.getValue("ShowSeconds") as Boolean,
-            {}
-        ));
-
-        addValueItem(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme", :theme);
-
-        addValueItem(Rez.Strings.AccentTitle, accentNames(), accentValues(), "Accent", :accent);
-        addValueItem(Rez.Strings.HandStyleTitle, HAND_NAMES, HAND_VALUES, "HandStyle", :handStyle);
-        addItem(new WatchUi.ToggleMenuItem(
-            Rez.Strings.MinimalistTitle, null, :minimalist,
-            Application.Properties.getValue("Minimalist") as Boolean, {}
-        ));
-        addValueItem(Rez.Strings.CalorieScaleTitle, CALORIE_NAMES, CALORIE_VALUES, "CalorieScale", :calorieScale);
-
-        var metricNames = supportedMetricNames();
-        var metricValues = supportedMetricValues();
-        addValueItem(Rez.Strings.Ring1Title, metricNames, metricValues, "Ring1Metric", :ring1Metric);
-        addValueItem(Rez.Strings.Ring2Title, metricNames, metricValues, "Ring2Metric", :ring2Metric);
-        addValueItem(Rez.Strings.Ring3Title, metricNames, metricValues, "Ring3Metric", :ring3Metric);
-    }
-
-    // Adds a MenuItem showing the current value's name as its sub-label;
-    // HibiscusSettingsMenuDelegate.onSelect() opens the matching picker.
-    private function addValueItem(title as ResourceId, names as Array<ResourceId>, values as Array<Number>, propertyKey as String, id as Symbol) as Void {
-        var current = Application.Properties.getValue(propertyKey);
-        var index = values.indexOf(current);
-        if (index < 0) {
-            index = 0;
+        addItem(new WatchUi.MenuItem(Rez.Strings.ColorsTitle, groupSummary(:colors), :colors, {}));
+        addItem(valueItem(Rez.Strings.StyleTitle, HAND_NAMES, HAND_VALUES, "HandStyle", :handStyle));
+        addItem(new WatchUi.MenuItem(Rez.Strings.FieldsTitle, groupSummary(:fields), :fields, {}));
+        addItem(new WatchUi.MenuItem(Rez.Strings.DisplayTitle, groupSummary(:display), :display, {}));
+        // Last, so it doesn't push the real settings down. Hidden once Garmin's
+        // rating screen has opened (see RateConfirmDelegate); the Approach S70
+        // has no review API.
+        if (WatchUi has :makeReviewTokenRequest && Application.Storage.getValue(RATING_SHOWN_KEY) != true) {
+            addItem(new WatchUi.MenuItem(Rez.Strings.RateTitle, null, :rate, {}));
         }
-        addItem(new WatchUi.MenuItem(title, names[index], id, {}));
     }
 
 }
 
-class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
+// Colors group: theme (background + accent) and the accent override.
+class HibiscusColorsMenu extends WatchUi.Menu2 {
 
     function initialize() {
+        Menu2.initialize({ :title => Rez.Strings.ColorsTitle });
+        addItem(valueItem(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme", :theme));
+        addItem(valueItem(Rez.Strings.AccentTitle, accentNames(), accentValues(), "Accent", :accent));
+    }
+
+}
+
+// Data Fields group: what each metric ring shows, and the calories goal.
+class HibiscusFieldsMenu extends WatchUi.Menu2 {
+
+    function initialize() {
+        Menu2.initialize({ :title => Rez.Strings.FieldsTitle });
+        var metricNames = supportedMetricNames();
+        var metricValues = supportedMetricValues();
+        addItem(valueItem(Rez.Strings.Ring1Title, metricNames, metricValues, "Ring1Metric", :ring1Metric));
+        addItem(valueItem(Rez.Strings.Ring2Title, metricNames, metricValues, "Ring2Metric", :ring2Metric));
+        addItem(valueItem(Rez.Strings.Ring3Title, metricNames, metricValues, "Ring3Metric", :ring3Metric));
+        addItem(valueItem(Rez.Strings.CalorieScaleTitle, CALORIE_NAMES, CALORIE_VALUES, "CalorieScale", :calorieScale));
+    }
+
+}
+
+// Display group: on/off toggles for what the face shows. Minimalist mode
+// hides the metrics and the date.
+class HibiscusDisplayMenu extends WatchUi.Menu2 {
+
+    function initialize() {
+        Menu2.initialize({ :title => Rez.Strings.DisplayTitle });
+        addItem(toggleItem(Rez.Strings.ShowMetricsTitle, "ShowMetrics", :showMetrics));
+        addItem(toggleItem(Rez.Strings.ShowDateTitle, "ShowDate", :showDate));
+        addItem(toggleItem(Rez.Strings.ShowSecondsTitle, "ShowSeconds", :showSeconds));
+        addItem(toggleItem(Rez.Strings.MinimalistTitle, "Minimalist", :minimalist));
+    }
+
+}
+
+// Main menu sub-label of a group: its most important current values.
+function groupSummary(group as Symbol) as String? {
+    if (group == :colors) {
+        return menuText(currentName(THEME_NAMES, THEME_VALUES, "Theme")) + ", "
+            + menuText(currentName(accentNames(), accentValues(), "Accent"));
+    } else if (group == :fields) {
+        // The three ring metrics, top to bottom
+        return menuText(currentName(METRIC_NAMES, METRIC_VALUES, "Ring1Metric")) + ", "
+            + menuText(currentName(METRIC_NAMES, METRIC_VALUES, "Ring2Metric")) + ", "
+            + menuText(currentName(METRIC_NAMES, METRIC_VALUES, "Ring3Metric"));
+    } else if (group == :display) {
+        // What is switched on (Minimalist mode replaces metrics and date)
+        var parts = [] as Array<ResourceId>;
+        if (isOn("Minimalist")) {
+            parts.add(Rez.Strings.MinimalistTitle);
+        } else {
+            if (isOn("ShowMetrics")) { parts.add(Rez.Strings.SummaryMetrics); }
+            if (isOn("ShowDate")) { parts.add(Rez.Strings.SummaryDate); }
+        }
+        if (isOn("ShowSeconds")) { parts.add(Rez.Strings.SummarySeconds); }
+        var text = "";
+        for (var i = 0; i < parts.size(); i++) {
+            text += (i > 0 ? ", " : "") + menuText(parts[i]);
+        }
+        return text.length() > 0 ? text : null;
+    }
+    return null;
+}
+
+function isOn(propertyKey as String) as Boolean {
+    return Application.Properties.getValue(propertyKey) == true;
+}
+
+function menuText(id as ResourceId) as String {
+    return WatchUi.loadResource(id) as String;
+}
+
+// Name of the property's current value (first entry if the stored value is unknown).
+function currentName(names as Array<ResourceId>, values as Array<Number>, propertyKey as String) as ResourceId {
+    var index = values.indexOf(Application.Properties.getValue(propertyKey));
+    return names[index < 0 ? 0 : index];
+}
+
+// MenuItem showing the current value's name as its sub-label; the delegate
+// opens the matching picker.
+function valueItem(title as ResourceId, names as Array<ResourceId>, values as Array<Number>, propertyKey as String, id as Symbol) as WatchUi.MenuItem {
+    return new WatchUi.MenuItem(title, currentName(names, values, propertyKey), id, {});
+}
+
+function toggleItem(title as ResourceId, propertyKey as String, id as Symbol) as WatchUi.ToggleMenuItem {
+    return new WatchUi.ToggleMenuItem(title, null, id, Application.Properties.getValue(propertyKey) as Boolean, {});
+}
+
+// Handles the main menu and the groups: opens groups and option lists, saves
+// toggles in place. groupItem = the main menu item of the open group (null on
+// the main menu); its summary is refreshed on back, so a change shows there
+// right away.
+class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
+
+    private var _groupItem as WatchUi.MenuItem?;
+
+    function initialize(groupItem as WatchUi.MenuItem?) {
         Menu2InputDelegate.initialize();
+        _groupItem = groupItem;
+    }
+
+    function onBack() as Void {
+        var groupItem = _groupItem;
+        if (groupItem != null) {
+            groupItem.setSubLabel(groupSummary(groupItem.getId() as Symbol));
+        }
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
-        if (item.getId() == :showMetrics) {
-            var toggleItem = item as WatchUi.ToggleMenuItem;
-            Application.Properties.setValue("ShowMetrics", toggleItem.isEnabled());
-            WatchUi.requestUpdate();
-        } else if (item.getId() == :showDate) {
-            var toggleItem = item as WatchUi.ToggleMenuItem;
-            Application.Properties.setValue("ShowDate", toggleItem.isEnabled());
-            WatchUi.requestUpdate();
-        } else if (item.getId() == :showSeconds) {
-            var toggleItem = item as WatchUi.ToggleMenuItem;
-            Application.Properties.setValue("ShowSeconds", toggleItem.isEnabled());
-            WatchUi.requestUpdate();
-        } else if (item.getId() == :theme) {
+        var id = item.getId();
+        if (id == :colors) {
+            WatchUi.pushView(new HibiscusColorsMenu(), new HibiscusSettingsMenuDelegate(item), WatchUi.SLIDE_LEFT);
+        } else if (id == :fields) {
+            WatchUi.pushView(new HibiscusFieldsMenu(), new HibiscusSettingsMenuDelegate(item), WatchUi.SLIDE_LEFT);
+        } else if (id == :display) {
+            WatchUi.pushView(new HibiscusDisplayMenu(), new HibiscusSettingsMenuDelegate(item), WatchUi.SLIDE_LEFT);
+        } else if (id == :rate) {
+            WatchUi.pushView(new WatchUi.Confirmation(menuText(Rez.Strings.RatePrompt)),
+                new RateConfirmDelegate(), WatchUi.SLIDE_IMMEDIATE);
+        } else if (id == :theme) {
             pushValuePicker(Rez.Strings.ThemeTitle, THEME_NAMES, THEME_VALUES, "Theme", item);
-        } else if (item.getId() == :accent) {
+        } else if (id == :accent) {
             pushValuePicker(Rez.Strings.AccentTitle, accentNames(), accentValues(), "Accent", item);
-        } else if (item.getId() == :handStyle) {
+        } else if (id == :handStyle) {
             pushValuePicker(Rez.Strings.HandStyleTitle, HAND_NAMES, HAND_VALUES, "HandStyle", item);
-        } else if (item.getId() == :minimalist) {
-            Application.Properties.setValue("Minimalist", (item as WatchUi.ToggleMenuItem).isEnabled());
-            WatchUi.requestUpdate();
-        } else if (item.getId() == :calorieScale) {
+        } else if (id == :calorieScale) {
             pushValuePicker(Rez.Strings.CalorieScaleTitle, CALORIE_NAMES, CALORIE_VALUES, "CalorieScale", item);
-        } else if (item.getId() == :ring1Metric) {
+        } else if (id == :ring1Metric) {
             pushValuePicker(Rez.Strings.Ring1Title, supportedMetricNames(), supportedMetricValues(), "Ring1Metric", item);
-        } else if (item.getId() == :ring2Metric) {
+        } else if (id == :ring2Metric) {
             pushValuePicker(Rez.Strings.Ring2Title, supportedMetricNames(), supportedMetricValues(), "Ring2Metric", item);
-        } else if (item.getId() == :ring3Metric) {
+        } else if (id == :ring3Metric) {
             pushValuePicker(Rez.Strings.Ring3Title, supportedMetricNames(), supportedMetricValues(), "Ring3Metric", item);
+        } else if (id == :showSeconds) {
+            saveToggle(item, "ShowSeconds");
+        } else if (id == :showMetrics) {
+            saveToggle(item, "ShowMetrics");
+        } else if (id == :showDate) {
+            saveToggle(item, "ShowDate");
+        } else if (id == :minimalist) {
+            saveToggle(item, "Minimalist");
         }
+    }
+
+    private function saveToggle(item as WatchUi.MenuItem, propertyKey as String) as Void {
+        Application.Properties.setValue(propertyKey, (item as WatchUi.ToggleMenuItem).isEnabled());
+        WatchUi.requestUpdate();
     }
 
     private function pushValuePicker(title as ResourceId, names as Array<ResourceId>, values as Array<Number>, propertyKey as String, parentItem as WatchUi.MenuItem) as Void {
@@ -198,6 +288,38 @@ class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             new HibiscusValueMenuDelegate(propertyKey, names, values, parentItem),
             WatchUi.SLIDE_LEFT
         );
+    }
+
+}
+
+// "Leave a rating?" yes/no (same as Turbine / WildCat). On yes, Garmin decides
+// whether this app may ask for a review now; if allowed, Garmin's own star
+// rating screen opens. Works with the Store version on a real watch, not
+// sideloaded builds; the simulator usually reports it as unavailable. Once the
+// rating screen has opened, RATING_SHOWN_KEY is saved and the menu item no
+// longer shows. Not in the Garmin Connect app: it is an action, not a setting.
+const RATING_SHOWN_KEY = "RatingShown";
+
+class RateConfirmDelegate extends WatchUi.ConfirmationDelegate {
+
+    function initialize() {
+        ConfirmationDelegate.initialize();
+    }
+
+    function onResponse(response as WatchUi.Confirm) as Boolean {
+        if (response == WatchUi.CONFIRM_YES) {
+            WatchUi.makeReviewTokenRequest(method(:onReviewToken));
+        }
+        return true;
+    }
+
+    function onReviewToken(status as WatchUi.ReviewRequestStatus, token as WatchUi.ReviewResponseToken?) as Void {
+        if (status == WatchUi.REVIEW_REQUEST_STATUS_GRANTED && token != null) {
+            Application.Storage.setValue(RATING_SHOWN_KEY, true);
+            WatchUi.startUserReview(token);
+        } else if (WatchUi has :showToast) {
+            WatchUi.showToast(Rez.Strings.RateUnavailable, null);
+        }
     }
 
 }

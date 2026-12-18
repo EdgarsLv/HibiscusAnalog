@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Näytä päivämäärä</string>
   <string id="ShowSecondsTitle">Näytä sekunnit</string>
   <string id="SettingsTitle">Asetukset</string>
+  <string id="ColorsTitle">Värit</string>
+  <string id="StyleTitle">Tyyli</string>
+  <string id="FieldsTitle">Tietokentät</string>
+  <string id="DisplayTitle">Näyttö</string>
+  <string id="SummaryMetrics">Mittarit</string>
+  <string id="SummaryDate">Päivämäärä</string>
+  <string id="SummarySeconds">Sekunnit</string>
+  <string id="RateTitle">Arvioi kellotaulu</string>
+  <string id="RatePrompt">Haluatko antaa arvion?</string>
+  <string id="RateUnavailable">Arviointi ei ole nyt käytettävissä</string>
   <string id="ThemeTitle">Teema</string>
   <string id="ThemeRed">Punainen</string>
   <string id="ThemeOrange">Oranssi</string>

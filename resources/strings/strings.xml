@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Show Date</string>
   <string id="ShowSecondsTitle">Show Seconds</string>
   <string id="SettingsTitle">Settings</string>
+  <string id="ColorsTitle">Colors</string>
+  <string id="StyleTitle">Style</string>
+  <string id="FieldsTitle">Data Fields</string>
+  <string id="DisplayTitle">Display</string>
+  <string id="SummaryMetrics">Metrics</string>
+  <string id="SummaryDate">Date</string>
+  <string id="SummarySeconds">Seconds</string>
+  <string id="RateTitle">Rate watch face</string>
+  <string id="RatePrompt">Leave a rating?</string>
+  <string id="RateUnavailable">Rating not available now</string>
   <string id="ThemeTitle">Theme</string>
   <string id="ThemeRed">Red</string>
   <string id="ThemeOrange">Orange</string>

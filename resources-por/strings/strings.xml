@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Mostrar data</string>
   <string id="ShowSecondsTitle">Mostrar segundos</string>
   <string id="SettingsTitle">Configurações</string>
+  <string id="ColorsTitle">Cores</string>
+  <string id="StyleTitle">Estilo</string>
+  <string id="FieldsTitle">Campos de dados</string>
+  <string id="DisplayTitle">Ecrã</string>
+  <string id="SummaryMetrics">Métricas</string>
+  <string id="SummaryDate">Data</string>
+  <string id="SummarySeconds">Segundos</string>
+  <string id="RateTitle">Avaliar mostrador</string>
+  <string id="RatePrompt">Deixar uma avaliação?</string>
+  <string id="RateUnavailable">Avaliação indisponível no momento</string>
   <string id="ThemeTitle">Tema</string>
   <string id="ThemeRed">Vermelho</string>
   <string id="ThemeOrange">Laranja</string>

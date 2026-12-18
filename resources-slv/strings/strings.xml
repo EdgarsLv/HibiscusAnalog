@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Prikaži datum</string>
   <string id="ShowSecondsTitle">Prikaži sekunde</string>
   <string id="SettingsTitle">Nastavitve</string>
+  <string id="ColorsTitle">Barve</string>
+  <string id="StyleTitle">Slog</string>
+  <string id="FieldsTitle">Podatkovna polja</string>
+  <string id="DisplayTitle">Prikaz</string>
+  <string id="SummaryMetrics">Metrike</string>
+  <string id="SummaryDate">Datum</string>
+  <string id="SummarySeconds">Sekunde</string>
+  <string id="RateTitle">Oceni številčnico</string>
+  <string id="RatePrompt">Želite oddati oceno?</string>
+  <string id="RateUnavailable">Ocenjevanje trenutno ni na voljo</string>
   <string id="ThemeTitle">Tema</string>
   <string id="ThemeRed">Rdeča</string>
   <string id="ThemeOrange">Oranžna</string>

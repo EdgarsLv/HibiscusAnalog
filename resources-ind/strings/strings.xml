@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Tampilkan Tanggal</string>
   <string id="ShowSecondsTitle">Tampilkan Detik</string>
   <string id="SettingsTitle">Pengaturan</string>
+  <string id="ColorsTitle">Warna</string>
+  <string id="StyleTitle">Gaya</string>
+  <string id="FieldsTitle">Kolom data</string>
+  <string id="DisplayTitle">Tampilan</string>
+  <string id="SummaryMetrics">Metrik</string>
+  <string id="SummaryDate">Tanggal</string>
+  <string id="SummarySeconds">Detik</string>
+  <string id="RateTitle">Nilai tampilan jam</string>
+  <string id="RatePrompt">Beri penilaian?</string>
+  <string id="RateUnavailable">Penilaian tidak tersedia saat ini</string>
   <string id="ThemeTitle">Tema</string>
   <string id="ThemeRed">Merah</string>
   <string id="ThemeOrange">Oranye</string>

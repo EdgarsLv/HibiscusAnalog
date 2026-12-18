@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Mostrar fecha</string>
   <string id="ShowSecondsTitle">Mostrar segundos</string>
   <string id="SettingsTitle">Ajustes</string>
+  <string id="ColorsTitle">Colores</string>
+  <string id="StyleTitle">Estilo</string>
+  <string id="FieldsTitle">Campos de datos</string>
+  <string id="DisplayTitle">Pantalla</string>
+  <string id="SummaryMetrics">Métricas</string>
+  <string id="SummaryDate">Fecha</string>
+  <string id="SummarySeconds">Segundos</string>
+  <string id="RateTitle">Valorar esfera</string>
+  <string id="RatePrompt">¿Dejar una valoración?</string>
+  <string id="RateUnavailable">Valoración no disponible ahora</string>
   <string id="ThemeTitle">Tema</string>
   <string id="ThemeRed">Rojo</string>
   <string id="ThemeOrange">Naranja</string>

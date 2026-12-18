@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Rādīt datumu</string>
   <string id="ShowSecondsTitle">Rādīt sekundes</string>
   <string id="SettingsTitle">Iestatījumi</string>
+  <string id="ColorsTitle">Krāsas</string>
+  <string id="StyleTitle">Stils</string>
+  <string id="FieldsTitle">Datu lauki</string>
+  <string id="DisplayTitle">Displejs</string>
+  <string id="SummaryMetrics">Rādītāji</string>
+  <string id="SummaryDate">Datums</string>
+  <string id="SummarySeconds">Sekundes</string>
+  <string id="RateTitle">Novērtēt ciparnīcu</string>
+  <string id="RatePrompt">Vai vēlaties atstāt vērtējumu?</string>
+  <string id="RateUnavailable">Vērtēšana pašlaik nav pieejama</string>
   <string id="ThemeTitle">Tēma</string>
   <string id="ThemeRed">Sarkans</string>
   <string id="ThemeOrange">Oranžs</string>

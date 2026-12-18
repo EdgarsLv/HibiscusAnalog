@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Показване на дата</string>
   <string id="ShowSecondsTitle">Показване на секунди</string>
   <string id="SettingsTitle">Настройки</string>
+  <string id="ColorsTitle">Цветове</string>
+  <string id="StyleTitle">Стил</string>
+  <string id="FieldsTitle">Полета с данни</string>
+  <string id="DisplayTitle">Дисплей</string>
+  <string id="SummaryMetrics">Метрики</string>
+  <string id="SummaryDate">Дата</string>
+  <string id="SummarySeconds">Секунди</string>
+  <string id="RateTitle">Оцени циферблата</string>
+  <string id="RatePrompt">Искате ли да оставите оценка?</string>
+  <string id="RateUnavailable">Оценката не е налична сега</string>
   <string id="ThemeTitle">Тема</string>
   <string id="ThemeRed">Червено</string>
   <string id="ThemeOrange">Оранжево</string>

@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Zobraziť dátum</string>
   <string id="ShowSecondsTitle">Zobraziť sekundy</string>
   <string id="SettingsTitle">Nastavenia</string>
+  <string id="ColorsTitle">Farby</string>
+  <string id="StyleTitle">Štýl</string>
+  <string id="FieldsTitle">Dátové polia</string>
+  <string id="DisplayTitle">Zobrazenie</string>
+  <string id="SummaryMetrics">Metriky</string>
+  <string id="SummaryDate">Dátum</string>
+  <string id="SummarySeconds">Sekundy</string>
+  <string id="RateTitle">Ohodnotiť ciferník</string>
+  <string id="RatePrompt">Chcete zanechať hodnotenie?</string>
+  <string id="RateUnavailable">Hodnotenie teraz nie je dostupné</string>
   <string id="ThemeTitle">Téma</string>
   <string id="ThemeRed">Červená</string>
   <string id="ThemeOrange">Oranžová</string>

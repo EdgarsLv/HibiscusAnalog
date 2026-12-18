@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Afișează data</string>
   <string id="ShowSecondsTitle">Afișează secunde</string>
   <string id="SettingsTitle">Setări</string>
+  <string id="ColorsTitle">Culori</string>
+  <string id="StyleTitle">Stil</string>
+  <string id="FieldsTitle">Câmpuri de date</string>
+  <string id="DisplayTitle">Afișaj</string>
+  <string id="SummaryMetrics">Metrici</string>
+  <string id="SummaryDate">Data</string>
+  <string id="SummarySeconds">Secunde</string>
+  <string id="RateTitle">Evaluează cadranul</string>
+  <string id="RatePrompt">Lași o evaluare?</string>
+  <string id="RateUnavailable">Evaluarea nu este disponibilă acum</string>
   <string id="ThemeTitle">Temă</string>
   <string id="ThemeRed">Roșu</string>
   <string id="ThemeOrange">Portocaliu</string>

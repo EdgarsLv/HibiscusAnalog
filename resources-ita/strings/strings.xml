@@ -8,6 +8,16 @@
   <string id="ShowDateTitle">Mostra data</string>
   <string id="ShowSecondsTitle">Mostra secondi</string>
   <string id="SettingsTitle">Impostazioni</string>
+  <string id="ColorsTitle">Colori</string>
+  <string id="StyleTitle">Stile</string>
+  <string id="FieldsTitle">Campi dati</string>
+  <string id="DisplayTitle">Display</string>
+  <string id="SummaryMetrics">Metriche</string>
+  <string id="SummaryDate">Data</string>
+  <string id="SummarySeconds">Secondi</string>
+  <string id="RateTitle">Valuta il quadrante</string>
+  <string id="RatePrompt">Vuoi lasciare una valutazione?</string>
+  <string id="RateUnavailable">Valutazione non disponibile ora</string>
   <string id="ThemeTitle">Tema</string>
   <string id="ThemeRed">Rosso</string>
   <string id="ThemeOrange">Arancione</string>
