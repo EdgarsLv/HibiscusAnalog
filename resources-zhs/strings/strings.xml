@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">品红色</string>
   <string id="ThemeBurgundy">酒红色</string>
   <string id="ThemeRoseGold">玫瑰金</string>
-  <string id="ThemeLavender">薰衣草紫</string>
-  <string id="ThemeEmerald">祖母绿</string>
-  <string id="ThemeSapphire">宝石蓝</string>
-  <string id="ThemeIceBlue">冰蓝色</string>
+  <string id="ThemeOlive">橄榄绿</string>
   <string id="AccentTitle">强调色</string>
   <string id="MatchTheme">跟随主题</string>
   <string id="HandStyleTitle">指针样式</string>

@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Magenta</string>
   <string id="ThemeBurgundy">Vinröd</string>
   <string id="ThemeRoseGold">Roséguld</string>
-  <string id="ThemeLavender">Lavendel</string>
-  <string id="ThemeEmerald">Smaragdgrön</string>
-  <string id="ThemeSapphire">Safirblå</string>
-  <string id="ThemeIceBlue">Isblå</string>
+  <string id="ThemeOlive">Oliv</string>
   <string id="AccentTitle">Accentfärg</string>
   <string id="MatchTheme">Följ tema</string>
   <string id="HandStyleTitle">Visarstil</string>

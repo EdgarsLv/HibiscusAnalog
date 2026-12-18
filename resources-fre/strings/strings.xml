@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Magenta</string>
   <string id="ThemeBurgundy">Bordeaux</string>
   <string id="ThemeRoseGold">Or rose</string>
-  <string id="ThemeLavender">Lavande</string>
-  <string id="ThemeEmerald">Émeraude</string>
-  <string id="ThemeSapphire">Saphir</string>
-  <string id="ThemeIceBlue">Bleu glacier</string>
+  <string id="ThemeOlive">Olive</string>
   <string id="AccentTitle">Couleur d’accent</string>
   <string id="MatchTheme">Selon le thème</string>
   <string id="HandStyleTitle">Style des aiguilles</string>

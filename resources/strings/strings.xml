@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Magenta</string>
   <string id="ThemeBurgundy">Burgundy</string>
   <string id="ThemeRoseGold">Rose Gold</string>
-  <string id="ThemeLavender">Lavender</string>
-  <string id="ThemeEmerald">Emerald</string>
-  <string id="ThemeSapphire">Sapphire</string>
-  <string id="ThemeIceBlue">Ice Blue</string>
+  <string id="ThemeOlive">Olive</string>
   <string id="AccentTitle">Accent color</string>
   <string id="MatchTheme">Match theme</string>
   <string id="HandStyleTitle">Hand style</string>

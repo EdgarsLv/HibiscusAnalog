@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Purpurová</string>
   <string id="ThemeBurgundy">Bordová</string>
   <string id="ThemeRoseGold">Ružové zlato</string>
-  <string id="ThemeLavender">Levanduľová</string>
-  <string id="ThemeEmerald">Smaragdová</string>
-  <string id="ThemeSapphire">Zafírová</string>
-  <string id="ThemeIceBlue">Ľadovomodrá</string>
+  <string id="ThemeOlive">Olivová</string>
   <string id="AccentTitle">Farba zvýraznenia</string>
   <string id="MatchTheme">Podľa motívu</string>
   <string id="HandStyleTitle">Štýl ručičiek</string>

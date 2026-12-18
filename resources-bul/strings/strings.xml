@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Магента</string>
   <string id="ThemeBurgundy">Бордо</string>
   <string id="ThemeRoseGold">Розово злато</string>
-  <string id="ThemeLavender">Лавандулово</string>
-  <string id="ThemeEmerald">Изумрудено</string>
-  <string id="ThemeSapphire">Сапфирено</string>
-  <string id="ThemeIceBlue">Леденосиньо</string>
+  <string id="ThemeOlive">Маслинено</string>
   <string id="AccentTitle">Цвят на акцента</string>
   <string id="MatchTheme">Като темата</string>
   <string id="HandStyleTitle">Стил на стрелките</string>

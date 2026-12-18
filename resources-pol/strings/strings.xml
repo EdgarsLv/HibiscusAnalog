@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Magenta</string>
   <string id="ThemeBurgundy">Bordowy</string>
   <string id="ThemeRoseGold">Różowe złoto</string>
-  <string id="ThemeLavender">Lawendowy</string>
-  <string id="ThemeEmerald">Szmaragdowy</string>
-  <string id="ThemeSapphire">Szafirowy</string>
-  <string id="ThemeIceBlue">Lodowy błękit</string>
+  <string id="ThemeOlive">Oliwkowy</string>
   <string id="AccentTitle">Kolor akcentu</string>
   <string id="MatchTheme">Jak motyw</string>
   <string id="HandStyleTitle">Styl wskazówek</string>

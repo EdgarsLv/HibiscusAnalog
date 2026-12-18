@@ -20,10 +20,7 @@ const THEME_COLORS = [
     [0xF000D5, 0xF000D5],             // Magenta
     [0xA21946, 0xC22954],             // Burgundy
     [0xEBAD98, 0xD38170],             // Rose gold
-    [0xC4A0FF, 0xAC80EE],             // Lavender
-    [0x00AB62, 0x00AB62],             // Emerald
-    [0x2946D9, 0x4261E6],             // Sapphire
-    [0xAEEDFF, 0x64BCD9]              // Ice blue
+    [0x4B6714, 0x4B6714]              // Olive
 ] as Array<Array<Number> >;
 
 function themeColors() as Array<Number> {

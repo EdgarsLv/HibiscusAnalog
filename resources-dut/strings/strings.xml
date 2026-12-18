@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Magenta</string>
   <string id="ThemeBurgundy">Bordeaux</string>
   <string id="ThemeRoseGold">Roségoud</string>
-  <string id="ThemeLavender">Lavendel</string>
-  <string id="ThemeEmerald">Smaragdgroen</string>
-  <string id="ThemeSapphire">Saffierblauw</string>
-  <string id="ThemeIceBlue">IJsblauw</string>
+  <string id="ThemeOlive">Olijf</string>
   <string id="AccentTitle">Accentkleur</string>
   <string id="MatchTheme">Volgens thema</string>
   <string id="HandStyleTitle">Wijzerstijl</string>

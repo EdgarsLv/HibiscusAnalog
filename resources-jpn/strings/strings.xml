@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">マゼンタ</string>
   <string id="ThemeBurgundy">バーガンディ</string>
   <string id="ThemeRoseGold">ローズゴールド</string>
-  <string id="ThemeLavender">ラベンダー</string>
-  <string id="ThemeEmerald">エメラルド</string>
-  <string id="ThemeSapphire">サファイア</string>
-  <string id="ThemeIceBlue">アイスブルー</string>
+  <string id="ThemeOlive">オリーブ</string>
   <string id="AccentTitle">アクセントカラー</string>
   <string id="MatchTheme">テーマに合わせる</string>
   <string id="HandStyleTitle">針のスタイル</string>

@@ -23,10 +23,7 @@
         <listEntry value="11">@Strings.ThemeMagenta</listEntry>
         <listEntry value="12">@Strings.ThemeBurgundy</listEntry>
         <listEntry value="13">@Strings.ThemeRoseGold</listEntry>
-        <listEntry value="14">@Strings.ThemeLavender</listEntry>
-        <listEntry value="15">@Strings.ThemeEmerald</listEntry>
-        <listEntry value="16">@Strings.ThemeSapphire</listEntry>
-        <listEntry value="17">@Strings.ThemeIceBlue</listEntry>
+        <listEntry value="14">@Strings.ThemeOlive</listEntry>
       </settingConfig>
     </setting>
 
@@ -47,10 +44,7 @@
         <listEntry value="11">@Strings.ThemeMagenta</listEntry>
         <listEntry value="12">@Strings.ThemeBurgundy</listEntry>
         <listEntry value="13">@Strings.ThemeRoseGold</listEntry>
-        <listEntry value="14">@Strings.ThemeLavender</listEntry>
-        <listEntry value="15">@Strings.ThemeEmerald</listEntry>
-        <listEntry value="16">@Strings.ThemeSapphire</listEntry>
-        <listEntry value="17">@Strings.ThemeIceBlue</listEntry>
+        <listEntry value="14">@Strings.ThemeOlive</listEntry>
       </settingConfig>
     </setting>
   </group>

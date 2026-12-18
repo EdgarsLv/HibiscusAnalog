@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Magenta</string>
   <string id="ThemeBurgundy">Viininpunainen</string>
   <string id="ThemeRoseGold">Ruusukulta</string>
-  <string id="ThemeLavender">Laventeli</string>
-  <string id="ThemeEmerald">Smaragdi</string>
-  <string id="ThemeSapphire">Safiiri</string>
-  <string id="ThemeIceBlue">Jäänsininen</string>
+  <string id="ThemeOlive">Oliivi</string>
   <string id="AccentTitle">Korostusväri</string>
   <string id="MatchTheme">Teeman mukaan</string>
   <string id="HandStyleTitle">Viisarit</string>

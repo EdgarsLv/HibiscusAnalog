@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Magenta</string>
   <string id="ThemeBurgundy">Bordô</string>
   <string id="ThemeRoseGold">Ouro rosa</string>
-  <string id="ThemeLavender">Lavanda</string>
-  <string id="ThemeEmerald">Esmeralda</string>
-  <string id="ThemeSapphire">Safira</string>
-  <string id="ThemeIceBlue">Azul gelo</string>
+  <string id="ThemeOlive">Oliva</string>
   <string id="AccentTitle">Cor de destaque</string>
   <string id="MatchTheme">Seguir tema</string>
   <string id="HandStyleTitle">Estilo dos ponteiros</string>

@@ -34,10 +34,7 @@
   <string id="ThemeMagenta">Magenta</string>
   <string id="ThemeBurgundy">Bordeaux</string>
   <string id="ThemeRoseGold">Oro rosa</string>
-  <string id="ThemeLavender">Lavanda</string>
-  <string id="ThemeEmerald">Smeraldo</string>
-  <string id="ThemeSapphire">Zaffiro</string>
-  <string id="ThemeIceBlue">Blu ghiaccio</string>
+  <string id="ThemeOlive">Oliva</string>
   <string id="AccentTitle">Colore dettagli</string>
   <string id="MatchTheme">Come il tema</string>
   <string id="HandStyleTitle">Stile lancette</string>
