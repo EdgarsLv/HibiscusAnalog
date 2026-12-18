@@ -144,6 +144,10 @@
       <settingConfig type="boolean" />
     </setting>
 
+    <setting propertyKey="@Properties.ShowStatus" title="@Strings.ShowStatusTitle">
+      <settingConfig type="boolean" />
+    </setting>
+
     <setting propertyKey="@Properties.Minimalist" title="@Strings.MinimalistTitle">
       <settingConfig type="boolean" />
     </setting>

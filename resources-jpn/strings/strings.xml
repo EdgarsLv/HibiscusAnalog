@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">メトリックを表示</string>
   <string id="ShowDateTitle">日付を表示</string>
   <string id="ShowSecondsTitle">秒を表示</string>
+  <string id="ShowStatusTitle">ステータスアイコンを表示</string>
   <string id="SettingsTitle">設定</string>
   <string id="ColorsTitle">カラー</string>
   <string id="FieldsTitle">データ項目</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">メトリック</string>
   <string id="SummaryDate">日付</string>
   <string id="SummarySeconds">秒</string>
+  <string id="SummaryStatus">ステータス</string>
   <string id="RateTitle">文字盤を評価</string>
   <string id="RatePrompt">評価を送信しますか？</string>
   <string id="RateUnavailable">現在は評価できません</string>

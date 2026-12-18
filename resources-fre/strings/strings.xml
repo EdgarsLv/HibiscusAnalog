@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Afficher les indicateurs</string>
   <string id="ShowDateTitle">Afficher la date</string>
   <string id="ShowSecondsTitle">Afficher les secondes</string>
+  <string id="ShowStatusTitle">Afficher les icônes d'état</string>
   <string id="SettingsTitle">Paramètres</string>
   <string id="ColorsTitle">Couleurs</string>
   <string id="FieldsTitle">Champs de données</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Indicateurs</string>
   <string id="SummaryDate">Date</string>
   <string id="SummarySeconds">Secondes</string>
+  <string id="SummaryStatus">État</string>
   <string id="RateTitle">Noter le cadran</string>
   <string id="RatePrompt">Laisser une note ?</string>
   <string id="RateUnavailable">Notation indisponible pour le moment</string>

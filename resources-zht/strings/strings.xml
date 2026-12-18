@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">顯示指標</string>
   <string id="ShowDateTitle">顯示日期</string>
   <string id="ShowSecondsTitle">顯示秒數</string>
+  <string id="ShowStatusTitle">顯示狀態圖示</string>
   <string id="SettingsTitle">設定</string>
   <string id="ColorsTitle">顏色</string>
   <string id="FieldsTitle">資料欄位</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">指標</string>
   <string id="SummaryDate">日期</string>
   <string id="SummarySeconds">秒數</string>
+  <string id="SummaryStatus">狀態</string>
   <string id="RateTitle">評價錶面</string>
   <string id="RatePrompt">要留下評分嗎？</string>
   <string id="RateUnavailable">目前無法評分</string>

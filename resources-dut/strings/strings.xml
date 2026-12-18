@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Metingen tonen</string>
   <string id="ShowDateTitle">Datum tonen</string>
   <string id="ShowSecondsTitle">Seconden tonen</string>
+  <string id="ShowStatusTitle">Statuspictogrammen tonen</string>
   <string id="SettingsTitle">Instellingen</string>
   <string id="ColorsTitle">Kleuren</string>
   <string id="FieldsTitle">Gegevensvelden</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Metingen</string>
   <string id="SummaryDate">Datum</string>
   <string id="SummarySeconds">Seconden</string>
+  <string id="SummaryStatus">Status</string>
   <string id="RateTitle">Wijzerplaat beoordelen</string>
   <string id="RatePrompt">Een beoordeling geven?</string>
   <string id="RateUnavailable">Beoordelen is nu niet mogelijk</string>

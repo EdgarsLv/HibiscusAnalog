@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Vis målinger</string>
   <string id="ShowDateTitle">Vis dato</string>
   <string id="ShowSecondsTitle">Vis sekunder</string>
+  <string id="ShowStatusTitle">Vis statusikoner</string>
   <string id="SettingsTitle">Innstillinger</string>
   <string id="ColorsTitle">Farger</string>
   <string id="FieldsTitle">Datafelt</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Målinger</string>
   <string id="SummaryDate">Dato</string>
   <string id="SummarySeconds">Sekunder</string>
+  <string id="SummaryStatus">Status</string>
   <string id="RateTitle">Vurder urskiven</string>
   <string id="RatePrompt">Vil du gi en vurdering?</string>
   <string id="RateUnavailable">Vurdering er ikke tilgjengelig nå</string>

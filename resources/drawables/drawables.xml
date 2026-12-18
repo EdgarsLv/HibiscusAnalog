@@ -21,6 +21,10 @@
   <bitmap id="ModernHand" filename="ModernHand.png" automaticPalette="false" packingFormat="png" />
   <bitmap id="ModernShadow" filename="ModernShadow.png" automaticPalette="false" packingFormat="png" />
 
+  <!-- Status icons right of the rings, tinted at runtime (dim / accent). -->
+  <bitmap id="StatusNotifications" filename="notifications.svg" scaleX="5%" scaleY="5%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="StatusBluetooth" filename="bluetooth-simple.svg" scaleX="5%" scaleY="5%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+
   <!-- Metric icons, tinted at runtime (needs automaticPalette="false" + png).
        Default 4.64% of the screen; heart/floors/steps/notifications/intensity are
        optically balanced (smaller/larger) to look the same size. -->

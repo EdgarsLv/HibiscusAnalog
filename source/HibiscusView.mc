@@ -32,6 +32,8 @@ class HibiscusView extends WatchUi.WatchFace {
     // _ringIconKeys = metric id * 2 + 1 for the large icon (see ringIcon()).
     private var _ringIcons as Array<BitmapResource?> = [null, null, null] as Array<BitmapResource?>;
     private var _ringIconKeys as Array<Number> = [-1, -1, -1] as Array<Number>;
+    private var _statusNotifications as BitmapResource?;
+    private var _statusBluetooth as BitmapResource?;
 
     // ---- Colors ----
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
@@ -79,11 +81,30 @@ class HibiscusView extends WatchUi.WatchFace {
     // Icon sizes are in drawables.xml (Icon* and Icon*Large).
     private const RING_GAP = 3; // px, between icon / value / unit ink
     private const RING_STACK_Y_OFFSET = 0; // px, moves the whole stack (+ = down)
+    // Short values put their unit next to the value ("36 H") when value + gap +
+    // unit fit in INLINE_MAX_WIDTH, otherwise the unit goes below the value.
+    private const RING_UNIT_INLINE_GAP = 2; // px, between value and unit
+    private const RING_UNIT_INLINE_MAX_WIDTH = 52; // px, widest value + unit line
     // Ink height of digits / capitals as a share of the font's ascent (all
     // glyphs sit on the baseline), measured from the .fnt files of every size.
     private const VALUE_DIGIT_RATIO = 0.70;
     private const UNIT_CAP_RATIO = 0.79;
     private const RING_UNIT_COLOR = 0x666B71; // grey, quieter than the value
+    // ---- Layout: status icons ----
+    // Right of the rings, in the gaps between them, mirrored around the
+    // middle ring (= screen center):
+    //     ( ring 1 )
+    //                 [bell]  <- STATUS_Y_OFFSET above center
+    //     ( ring 2 )
+    //                 [BT]    <- STATUS_Y_OFFSET below center
+    //     ( ring 3 )
+    //               |<-->| STATUS_X_OFFSET from center to the icon center
+    // Accent when active (unread notifications / phone connected), dim when not.
+    // Icon size: StatusNotifications / StatusBluetooth in drawables.xml.
+    private const STATUS_X_OFFSET = 160; // px
+    private const STATUS_Y_OFFSET = 42; // px
+    private const STATUS_INACTIVE_COLOR = 0x9A9EA3; // grey, a little lighter than the units
+
     // ---- Layout: date ----
     // Three stacked lines: day-of-week, then the day-of-month number (much
     // bigger, accent-colored), then the month. The day-of-month font is a
@@ -114,6 +135,8 @@ class HibiscusView extends WatchUi.WatchFace {
         _overlay = null;
         _valueFont = WatchUi.loadResource(Rez.Fonts.ValueFont) as FontResource;
         _unitFont = WatchUi.loadResource(Rez.Fonts.UnitFont) as FontResource;
+        _statusNotifications = WatchUi.loadResource(Rez.Drawables.StatusNotifications) as BitmapResource;
+        _statusBluetooth = WatchUi.loadResource(Rez.Drawables.StatusBluetooth) as BitmapResource;
         _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
 
         // Indexed to match Gregorian.info's FORMAT_SHORT numbering (1-based:
@@ -255,6 +278,29 @@ class HibiscusView extends WatchUi.WatchFace {
             drawMetricRing(dc, centerX, centerY, scale, RING_2_Y_OFFSET, 1, ring2Metric, info);
             drawMetricRing(dc, centerX, centerY, scale, RING_3_Y_OFFSET, 2, ring3Metric, info);
         }
+
+        if (Application.Properties.getValue("ShowStatus")) {
+            drawStatusIcons(dc, centerX, centerY, scale);
+        }
+    }
+
+    // Notifications above, Bluetooth below (see "Layout: status icons").
+    private function drawStatusIcons(dc as Dc, centerX as Number, centerY as Number, scale as UiScale) as Void {
+        var settings = System.getDeviceSettings();
+        var x = centerX + Math.round(scale.x(STATUS_X_OFFSET)).toNumber();
+        var dy = Math.round(scale.y(STATUS_Y_OFFSET)).toNumber();
+
+        var bell = _statusNotifications as BitmapResource;
+        drawStatusIcon(dc, bell, x, centerY - dy, settings.notificationCount > 0);
+        Touch.addAround(x, centerY - dy, bell.getWidth() / 2, bell.getHeight() / 2,
+            Touch.metricType(Metrics.NOTIFICATIONS));
+
+        drawStatusIcon(dc, _statusBluetooth as BitmapResource, x, centerY + dy, settings.phoneConnected);
+    }
+
+    private function drawStatusIcon(dc as Dc, icon as BitmapResource, x as Number, y as Number, active as Boolean) as Void {
+        dc.drawBitmap2(x - icon.getWidth() / 2, y - icon.getHeight() / 2, icon,
+            { :tintColor => active ? COLOR_ACCENT : STATUS_INACTIVE_COLOR });
     }
 
     private function drawAnalogHands(dc as Dc, centerX as Number, centerY as Number,
@@ -356,10 +402,16 @@ class HibiscusView extends WatchUi.WatchFace {
 
         var ink = reading[0].equals("--") ? 0x666B71 : 0x11151A;
         var unit = reading[2];
-        var hasUnit = unit.length() > 0;
-        var icon = ringIcon(slot, metricId, !hasUnit);
         var valueFont = _valueFont as FontResource;
         var unitFont = _unitFont as FontResource;
+        var valueWidth = dc.getTextWidthInPixels(reading[0], valueFont);
+        var unitWidth = unit.length() > 0 ? dc.getTextWidthInPixels(unit, unitFont) : 0;
+        var inlineGap = Math.round(scale.x(RING_UNIT_INLINE_GAP)).toNumber();
+        var inline = unitWidth > 0
+            && valueWidth + inlineGap + unitWidth <= scale.x(RING_UNIT_INLINE_MAX_WIDTH);
+        // Unit on its own line below the value; otherwise the larger icon
+        var hasUnit = unitWidth > 0 && !inline;
+        var icon = ringIcon(slot, metricId, !hasUnit);
 
         // Ink heights; text is drawn from its box top, the ink ends on the baseline
         var gap = scale.y(RING_GAP);
@@ -374,8 +426,17 @@ class HibiscusView extends WatchUi.WatchFace {
 
         var digitTop = top + icon.getHeight() + gap;
         dc.setColor(ink, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(ringX, Math.round(digitTop + digitHeight - valueAscent).toNumber(), valueFont,
-            reading[0], Graphics.TEXT_JUSTIFY_CENTER);
+        var baseline = Math.round(digitTop + digitHeight).toNumber();
+        if (inline) {
+            // value + unit centered as one line, sharing the baseline
+            var x = ringX - (valueWidth + inlineGap + unitWidth) / 2;
+            dc.drawText(x, baseline - valueAscent, valueFont, reading[0], Graphics.TEXT_JUSTIFY_LEFT);
+            dc.setColor(RING_UNIT_COLOR, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x + valueWidth + inlineGap, baseline - unitAscent, unitFont, unit,
+                Graphics.TEXT_JUSTIFY_LEFT);
+        } else {
+            dc.drawText(ringX, baseline - valueAscent, valueFont, reading[0], Graphics.TEXT_JUSTIFY_CENTER);
+        }
         if (hasUnit) {
             var capTop = digitTop + digitHeight + gap;
             dc.setColor(RING_UNIT_COLOR, Graphics.COLOR_TRANSPARENT);

@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Zobrazit metriky</string>
   <string id="ShowDateTitle">Zobrazit datum</string>
   <string id="ShowSecondsTitle">Zobrazit sekundy</string>
+  <string id="ShowStatusTitle">Zobrazit stavové ikony</string>
   <string id="SettingsTitle">Nastavení</string>
   <string id="ColorsTitle">Barvy</string>
   <string id="FieldsTitle">Datová pole</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Metriky</string>
   <string id="SummaryDate">Datum</string>
   <string id="SummarySeconds">Sekundy</string>
+  <string id="SummaryStatus">Stav</string>
   <string id="RateTitle">Ohodnotit ciferník</string>
   <string id="RatePrompt">Chcete zanechat hodnocení?</string>
   <string id="RateUnavailable">Hodnocení teď není dostupné</string>

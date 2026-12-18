@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">显示指标</string>
   <string id="ShowDateTitle">显示日期</string>
   <string id="ShowSecondsTitle">显示秒</string>
+  <string id="ShowStatusTitle">显示状态图标</string>
   <string id="SettingsTitle">设置</string>
   <string id="ColorsTitle">颜色</string>
   <string id="FieldsTitle">数据字段</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">指标</string>
   <string id="SummaryDate">日期</string>
   <string id="SummarySeconds">秒</string>
+  <string id="SummaryStatus">状态</string>
   <string id="RateTitle">评价表盘</string>
   <string id="RatePrompt">要留下评分吗？</string>
   <string id="RateUnavailable">目前无法评分</string>

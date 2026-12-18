@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Metriken anzeigen</string>
   <string id="ShowDateTitle">Datum anzeigen</string>
   <string id="ShowSecondsTitle">Sekunden anzeigen</string>
+  <string id="ShowStatusTitle">Statussymbole anzeigen</string>
   <string id="SettingsTitle">Einstellungen</string>
   <string id="ColorsTitle">Farben</string>
   <string id="FieldsTitle">Datenfelder</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Metriken</string>
   <string id="SummaryDate">Datum</string>
   <string id="SummarySeconds">Sekunden</string>
+  <string id="SummaryStatus">Status</string>
   <string id="RateTitle">Zifferblatt bewerten</string>
   <string id="RatePrompt">Bewertung abgeben?</string>
   <string id="RateUnavailable">Bewertung derzeit nicht möglich</string>

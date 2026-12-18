@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Mostra metriche</string>
   <string id="ShowDateTitle">Mostra data</string>
   <string id="ShowSecondsTitle">Mostra secondi</string>
+  <string id="ShowStatusTitle">Mostra icone di stato</string>
   <string id="SettingsTitle">Impostazioni</string>
   <string id="ColorsTitle">Colori</string>
   <string id="FieldsTitle">Campi dati</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Metriche</string>
   <string id="SummaryDate">Data</string>
   <string id="SummarySeconds">Secondi</string>
+  <string id="SummaryStatus">Stato</string>
   <string id="RateTitle">Valuta il quadrante</string>
   <string id="RatePrompt">Vuoi lasciare una valutazione?</string>
   <string id="RateUnavailable">Valutazione non disponibile ora</string>

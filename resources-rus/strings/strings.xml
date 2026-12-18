@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Показать метрики</string>
   <string id="ShowDateTitle">Показать дату</string>
   <string id="ShowSecondsTitle">Показать секунды</string>
+  <string id="ShowStatusTitle">Показать значки состояния</string>
   <string id="SettingsTitle">Настройки</string>
   <string id="ColorsTitle">Цвета</string>
   <string id="FieldsTitle">Поля данных</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Метрики</string>
   <string id="SummaryDate">Дата</string>
   <string id="SummarySeconds">Секунды</string>
+  <string id="SummaryStatus">Состояние</string>
   <string id="RateTitle">Оценить циферблат</string>
   <string id="RatePrompt">Оставить оценку?</string>
   <string id="RateUnavailable">Оценка сейчас недоступна</string>

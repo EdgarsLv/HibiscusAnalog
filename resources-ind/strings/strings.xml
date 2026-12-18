@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Tampilkan Metrik</string>
   <string id="ShowDateTitle">Tampilkan Tanggal</string>
   <string id="ShowSecondsTitle">Tampilkan Detik</string>
+  <string id="ShowStatusTitle">Tampilkan Ikon Status</string>
   <string id="SettingsTitle">Pengaturan</string>
   <string id="ColorsTitle">Warna</string>
   <string id="FieldsTitle">Kolom data</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Metrik</string>
   <string id="SummaryDate">Tanggal</string>
   <string id="SummarySeconds">Detik</string>
+  <string id="SummaryStatus">Status</string>
   <string id="RateTitle">Nilai tampilan jam</string>
   <string id="RatePrompt">Beri penilaian?</string>
   <string id="RateUnavailable">Penilaian tidak tersedia saat ini</string>

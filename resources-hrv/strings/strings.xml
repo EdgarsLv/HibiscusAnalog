@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Prikaži metrike</string>
   <string id="ShowDateTitle">Prikaži datum</string>
   <string id="ShowSecondsTitle">Prikaži sekunde</string>
+  <string id="ShowStatusTitle">Prikaži ikone statusa</string>
   <string id="SettingsTitle">Postavke</string>
   <string id="ColorsTitle">Boje</string>
   <string id="FieldsTitle">Podatkovna polja</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Metrike</string>
   <string id="SummaryDate">Datum</string>
   <string id="SummarySeconds">Sekunde</string>
+  <string id="SummaryStatus">Status</string>
   <string id="RateTitle">Ocijeni brojčanik</string>
   <string id="RatePrompt">Želite li ostaviti ocjenu?</string>
   <string id="RateUnavailable">Ocjenjivanje trenutno nije dostupno</string>

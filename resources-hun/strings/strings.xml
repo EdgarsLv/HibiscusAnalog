@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Mérőszámok megjelenítése</string>
   <string id="ShowDateTitle">Dátum megjelenítése</string>
   <string id="ShowSecondsTitle">Másodpercek megjelenítése</string>
+  <string id="ShowStatusTitle">Állapotikonok megjelenítése</string>
   <string id="SettingsTitle">Beállítások</string>
   <string id="ColorsTitle">Színek</string>
   <string id="FieldsTitle">Adatmezők</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Mérőszámok</string>
   <string id="SummaryDate">Dátum</string>
   <string id="SummarySeconds">Másodpercek</string>
+  <string id="SummaryStatus">Állapot</string>
   <string id="RateTitle">Számlap értékelése</string>
   <string id="RatePrompt">Szeretne értékelést adni?</string>
   <string id="RateUnavailable">Az értékelés most nem érhető el</string>

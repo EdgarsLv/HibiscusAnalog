@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Hiện chỉ số</string>
   <string id="ShowDateTitle">Hiện ngày</string>
   <string id="ShowSecondsTitle">Hiện giây</string>
+  <string id="ShowStatusTitle">Hiện biểu tượng trạng thái</string>
   <string id="SettingsTitle">Cài đặt</string>
   <string id="ColorsTitle">Màu sắc</string>
   <string id="FieldsTitle">Trường dữ liệu</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Chỉ số</string>
   <string id="SummaryDate">Ngày</string>
   <string id="SummarySeconds">Giây</string>
+  <string id="SummaryStatus">Trạng thái</string>
   <string id="RateTitle">Đánh giá mặt đồng hồ</string>
   <string id="RatePrompt">Bạn muốn để lại đánh giá?</string>
   <string id="RateUnavailable">Hiện không thể đánh giá</string>

@@ -107,7 +107,8 @@ class HibiscusThemeSwatch extends WatchUi.Drawable {
 //   Hand style     Classic                       -> hand style list
 //   Data Fields    Calories, Steps, Heart Rate   -> Ring 1, Ring 2, Ring 3
 //   Display        Metrics, Date, Seconds        -> Show Metrics, Show Date,
-//                                                   Show Seconds, Minimalist mode
+//                                                   Show Seconds, Show Status Icons,
+//                                                   Minimalist mode
 //   Custom goals   8.0 km, 2000 kcal             -> Distance goal, Calories goal
 //                                                   (HibiscusGoals.mc)
 //   Rate watch face                                 (until Garmin's rating screen has opened)
@@ -185,6 +186,7 @@ class HibiscusDisplayMenu extends WatchUi.Menu2 {
         addItem(toggleItem(Rez.Strings.ShowMetricsTitle, "ShowMetrics", :showMetrics));
         addItem(toggleItem(Rez.Strings.ShowDateTitle, "ShowDate", :showDate));
         addItem(toggleItem(Rez.Strings.ShowSecondsTitle, "ShowSeconds", :showSeconds));
+        addItem(toggleItem(Rez.Strings.ShowStatusTitle, "ShowStatus", :showStatus));
         addItem(toggleItem(Rez.Strings.MinimalistTitle, "Minimalist", :minimalist));
     }
 
@@ -210,6 +212,7 @@ function groupSummary(group as Symbol) as String? {
             if (isOn("ShowDate")) { parts.add(Rez.Strings.SummaryDate); }
         }
         if (isOn("ShowSeconds")) { parts.add(Rez.Strings.SummarySeconds); }
+        if (isOn("ShowStatus") && !isOn("Minimalist")) { parts.add(Rez.Strings.SummaryStatus); }
         var text = "";
         for (var i = 0; i < parts.size(); i++) {
             text += (i > 0 ? ", " : "") + menuText(parts[i]);
@@ -302,6 +305,8 @@ class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             pushValuePicker(Rez.Strings.Ring3Title, supportedMetricNames(), supportedMetricValues(), "Ring3Metric", item);
         } else if (id == :showSeconds) {
             saveToggle(item, "ShowSeconds");
+        } else if (id == :showStatus) {
+            saveToggle(item, "ShowStatus");
         } else if (id == :showMetrics) {
             saveToggle(item, "ShowMetrics");
         } else if (id == :showDate) {

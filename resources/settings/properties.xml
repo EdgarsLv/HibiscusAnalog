@@ -5,6 +5,7 @@
   <property id="ShowMetrics" type="boolean">true</property>
   <property id="ShowDate" type="boolean">true</property>
   <property id="ShowSeconds" type="boolean">true</property>
+  <property id="ShowStatus" type="boolean">true</property>
   <property id="Theme" type="number">0</property>
   <property id="Accent" type="number">-1</property>
   <property id="HandStyle" type="number">0</property>

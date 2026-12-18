@@ -253,8 +253,6 @@ module Metrics {
     function unitText(id as Number) as String {
         var settings = System.getDeviceSettings();
         switch (id) {
-            case HEART_RATE: return "BPM";
-            case CALORIES: return "KCAL";
             case DISTANCE: return settings.distanceUnits == System.UNIT_STATUTE ? "MI" : "KM";
             case ALTITUDE: return settings.elevationUnits == System.UNIT_STATUTE ? "FT" : "M";
             case FLOORS: return "FL";

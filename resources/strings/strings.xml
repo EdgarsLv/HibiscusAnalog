@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Show Metrics</string>
   <string id="ShowDateTitle">Show Date</string>
   <string id="ShowSecondsTitle">Show Seconds</string>
+  <string id="ShowStatusTitle">Show Status Icons</string>
   <string id="SettingsTitle">Settings</string>
   <string id="ColorsTitle">Colors</string>
   <string id="FieldsTitle">Data Fields</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Metrics</string>
   <string id="SummaryDate">Date</string>
   <string id="SummarySeconds">Seconds</string>
+  <string id="SummaryStatus">Status</string>
   <string id="RateTitle">Rate watch face</string>
   <string id="RatePrompt">Leave a rating?</string>
   <string id="RateUnavailable">Rating not available now</string>

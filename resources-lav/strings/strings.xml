@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Rādīt rādītājus</string>
   <string id="ShowDateTitle">Rādīt datumu</string>
   <string id="ShowSecondsTitle">Rādīt sekundes</string>
+  <string id="ShowStatusTitle">Rādīt statusa ikonas</string>
   <string id="SettingsTitle">Iestatījumi</string>
   <string id="ColorsTitle">Krāsas</string>
   <string id="FieldsTitle">Datu lauki</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Rādītāji</string>
   <string id="SummaryDate">Datums</string>
   <string id="SummarySeconds">Sekundes</string>
+  <string id="SummaryStatus">Statuss</string>
   <string id="RateTitle">Novērtēt ciparnīcu</string>
   <string id="RatePrompt">Vai vēlaties atstāt vērtējumu?</string>
   <string id="RateUnavailable">Vērtēšana pašlaik nav pieejama</string>

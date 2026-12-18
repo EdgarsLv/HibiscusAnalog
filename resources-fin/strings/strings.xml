@@ -7,6 +7,7 @@
   <string id="ShowMetricsTitle">Näytä mittarit</string>
   <string id="ShowDateTitle">Näytä päivämäärä</string>
   <string id="ShowSecondsTitle">Näytä sekunnit</string>
+  <string id="ShowStatusTitle">Näytä tilakuvakkeet</string>
   <string id="SettingsTitle">Asetukset</string>
   <string id="ColorsTitle">Värit</string>
   <string id="FieldsTitle">Tietokentät</string>
@@ -14,6 +15,7 @@
   <string id="SummaryMetrics">Mittarit</string>
   <string id="SummaryDate">Päivämäärä</string>
   <string id="SummarySeconds">Sekunnit</string>
+  <string id="SummaryStatus">Tila</string>
   <string id="RateTitle">Arvioi kellotaulu</string>
   <string id="RatePrompt">Haluatko antaa arvion?</string>
   <string id="RateUnavailable">Arviointi ei ole nyt käytettävissä</string>
