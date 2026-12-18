@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Показване на секунди</string>
   <string id="SettingsTitle">Настройки</string>
   <string id="ColorsTitle">Цветове</string>
-  <string id="StyleTitle">Стил</string>
   <string id="FieldsTitle">Полета с данни</string>
   <string id="DisplayTitle">Дисплей</string>
   <string id="SummaryMetrics">Метрики</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Скелетон</string>
   <string id="HandModern">Модерен</string>
   <string id="MinimalistTitle">Минималистичен режим</string>
-  <string id="CalorieScaleTitle">Скала за калории</string>
+  <string id="GoalsTitle">Персонални цели</string>
+  <string id="DistanceGoalTitle">Цел за разстояние</string>
+  <string id="DistanceGoalPrompt">Дневна цел за разстояние в km (или в мили, ако часовникът ви използва мили)</string>
+  <string id="CaloriesGoalTitle">Цел за калории</string>
+  <string id="CaloriesGoalPrompt">Дневна цел за калории в kcal</string>
   <string id="Selected">Избрано</string>
-  <string id="Kcal1500">1500 ккал</string>
-  <string id="Kcal2000">2000 ккал</string>
-  <string id="Kcal2500">2500 ккал</string>
-  <string id="Kcal3000">3000 ккал</string>
-  <string id="Kcal3500">3500 ккал</string>
-  <string id="Kcal4000">4000 ккал</string>
 
   <string id="Ring1Title">Пръстен 1 (горен)</string>
   <string id="Ring2Title">Пръстен 2 (среден)</string>

@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Tunjuk Saat</string>
   <string id="SettingsTitle">Tetapan</string>
   <string id="ColorsTitle">Warna</string>
-  <string id="StyleTitle">Gaya</string>
   <string id="FieldsTitle">Medan data</string>
   <string id="DisplayTitle">Paparan</string>
   <string id="SummaryMetrics">Metrik</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Rangka</string>
   <string id="HandModern">Moden</string>
   <string id="MinimalistTitle">Mod minimalis</string>
-  <string id="CalorieScaleTitle">Skala kalori</string>
+  <string id="GoalsTitle">Matlamat Tersuai</string>
+  <string id="DistanceGoalTitle">Matlamat Jarak</string>
+  <string id="DistanceGoalPrompt">Matlamat jarak harian, dalam km (atau batu jika jam tangan anda menggunakan batu)</string>
+  <string id="CaloriesGoalTitle">Matlamat Kalori</string>
+  <string id="CaloriesGoalPrompt">Matlamat kalori harian, dalam kcal</string>
   <string id="Selected">Dipilih</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Gelang 1 (Atas)</string>
   <string id="Ring2Title">Gelang 2 (Tengah)</string>

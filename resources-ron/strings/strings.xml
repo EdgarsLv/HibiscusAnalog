@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Afișează secunde</string>
   <string id="SettingsTitle">Setări</string>
   <string id="ColorsTitle">Culori</string>
-  <string id="StyleTitle">Stil</string>
   <string id="FieldsTitle">Câmpuri de date</string>
   <string id="DisplayTitle">Afișaj</string>
   <string id="SummaryMetrics">Metrici</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Schelet</string>
   <string id="HandModern">Modern</string>
   <string id="MinimalistTitle">Mod minimalist</string>
-  <string id="CalorieScaleTitle">Scară calorii</string>
+  <string id="GoalsTitle">Obiective personalizate</string>
+  <string id="DistanceGoalTitle">Obiectiv distanță</string>
+  <string id="DistanceGoalPrompt">Obiectiv zilnic de distanță, în km (sau mile, dacă ceasul folosește mile)</string>
+  <string id="CaloriesGoalTitle">Obiectiv calorii</string>
+  <string id="CaloriesGoalPrompt">Obiectiv zilnic de calorii, în kcal</string>
   <string id="Selected">Selectat</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Inel 1 (sus)</string>
   <string id="Ring2Title">Inel 2 (mijloc)</string>

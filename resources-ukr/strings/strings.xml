@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Показати секунди</string>
   <string id="SettingsTitle">Налаштування</string>
   <string id="ColorsTitle">Кольори</string>
-  <string id="StyleTitle">Стиль</string>
   <string id="FieldsTitle">Поля даних</string>
   <string id="DisplayTitle">Екран</string>
   <string id="SummaryMetrics">Метрики</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Скелетон</string>
   <string id="HandModern">Сучасні</string>
   <string id="MinimalistTitle">Мінімалізм</string>
-  <string id="CalorieScaleTitle">Шкала калорій</string>
+  <string id="GoalsTitle">Власні цілі</string>
+  <string id="DistanceGoalTitle">Ціль відстані</string>
+  <string id="DistanceGoalPrompt">Щоденна ціль відстані, у km (або в милях, якщо годинник використовує милі)</string>
+  <string id="CaloriesGoalTitle">Ціль калорій</string>
+  <string id="CaloriesGoalPrompt">Щоденна ціль калорій, у kcal</string>
   <string id="Selected">Вибрано</string>
-  <string id="Kcal1500">1500 ккал</string>
-  <string id="Kcal2000">2000 ккал</string>
-  <string id="Kcal2500">2500 ккал</string>
-  <string id="Kcal3000">3000 ккал</string>
-  <string id="Kcal3500">3500 ккал</string>
-  <string id="Kcal4000">4000 ккал</string>
 
   <string id="Ring1Title">Кільце 1 (верхнє)</string>
   <string id="Ring2Title">Кільце 2 (середнє)</string>

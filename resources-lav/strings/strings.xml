@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Rādīt sekundes</string>
   <string id="SettingsTitle">Iestatījumi</string>
   <string id="ColorsTitle">Krāsas</string>
-  <string id="StyleTitle">Stils</string>
   <string id="FieldsTitle">Datu lauki</string>
   <string id="DisplayTitle">Displejs</string>
   <string id="SummaryMetrics">Rādītāji</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Dobs</string>
   <string id="HandModern">Moderns</string>
   <string id="MinimalistTitle">Minimālisma režīms</string>
-  <string id="CalorieScaleTitle">Kaloriju skala</string>
+  <string id="GoalsTitle">Pielāgoti mērķi</string>
+  <string id="DistanceGoalTitle">Distances mērķis</string>
+  <string id="DistanceGoalPrompt">Dienas distances mērķis km (vai jūdzēs, ja pulkstenī iestatītas jūdzes)</string>
+  <string id="CaloriesGoalTitle">Kaloriju mērķis</string>
+  <string id="CaloriesGoalPrompt">Dienas kaloriju mērķis kcal</string>
   <string id="Selected">Atlasīts</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">1. riņķis (augšējais)</string>
   <string id="Ring2Title">2. riņķis (vidējais)</string>

@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Seconden tonen</string>
   <string id="SettingsTitle">Instellingen</string>
   <string id="ColorsTitle">Kleuren</string>
-  <string id="StyleTitle">Stijl</string>
   <string id="FieldsTitle">Gegevensvelden</string>
   <string id="DisplayTitle">Weergave</string>
   <string id="SummaryMetrics">Metingen</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Skelet</string>
   <string id="HandModern">Modern</string>
   <string id="MinimalistTitle">Minimalistische modus</string>
-  <string id="CalorieScaleTitle">Calorieschaal</string>
+  <string id="GoalsTitle">Eigen doelen</string>
+  <string id="DistanceGoalTitle">Afstandsdoel</string>
+  <string id="DistanceGoalPrompt">Dagelijks afstandsdoel, in km (of mijlen als je horloge mijlen gebruikt)</string>
+  <string id="CaloriesGoalTitle">Caloriedoel</string>
+  <string id="CaloriesGoalPrompt">Dagelijks caloriedoel, in kcal</string>
   <string id="Selected">Geselecteerd</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Ring 1 (boven)</string>
   <string id="Ring2Title">Ring 2 (midden)</string>

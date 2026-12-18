@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Afficher les secondes</string>
   <string id="SettingsTitle">Paramètres</string>
   <string id="ColorsTitle">Couleurs</string>
-  <string id="StyleTitle">Style</string>
   <string id="FieldsTitle">Champs de données</string>
   <string id="DisplayTitle">Affichage</string>
   <string id="SummaryMetrics">Indicateurs</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Squelette</string>
   <string id="HandModern">Moderne</string>
   <string id="MinimalistTitle">Mode minimaliste</string>
-  <string id="CalorieScaleTitle">Échelle des calories</string>
+  <string id="GoalsTitle">Objectifs perso</string>
+  <string id="DistanceGoalTitle">Objectif de distance</string>
+  <string id="DistanceGoalPrompt">Objectif de distance quotidien, en km (ou en miles si votre montre utilise les miles)</string>
+  <string id="CaloriesGoalTitle">Objectif de calories</string>
+  <string id="CaloriesGoalPrompt">Objectif de calories quotidien, en kcal</string>
   <string id="Selected">Sélectionné</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Anneau 1 (haut)</string>
   <string id="Ring2Title">Anneau 2 (milieu)</string>

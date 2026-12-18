@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Prikaži sekunde</string>
   <string id="SettingsTitle">Nastavitve</string>
   <string id="ColorsTitle">Barve</string>
-  <string id="StyleTitle">Slog</string>
   <string id="FieldsTitle">Podatkovna polja</string>
   <string id="DisplayTitle">Prikaz</string>
   <string id="SummaryMetrics">Metrike</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Votli</string>
   <string id="HandModern">Sodobni</string>
   <string id="MinimalistTitle">Minimalistični način</string>
-  <string id="CalorieScaleTitle">Lestvica kalorij</string>
+  <string id="GoalsTitle">Cilji po meri</string>
+  <string id="DistanceGoalTitle">Cilj razdalje</string>
+  <string id="DistanceGoalPrompt">Dnevni cilj razdalje v km (ali v miljah, če ura uporablja milje)</string>
+  <string id="CaloriesGoalTitle">Cilj kalorij</string>
+  <string id="CaloriesGoalPrompt">Dnevni cilj kalorij v kcal</string>
   <string id="Selected">Izbrano</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Obroč 1 (zgornji)</string>
   <string id="Ring2Title">Obroč 2 (srednji)</string>

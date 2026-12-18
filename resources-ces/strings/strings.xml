@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Zobrazit sekundy</string>
   <string id="SettingsTitle">Nastavení</string>
   <string id="ColorsTitle">Barvy</string>
-  <string id="StyleTitle">Styl</string>
   <string id="FieldsTitle">Datová pole</string>
   <string id="DisplayTitle">Zobrazení</string>
   <string id="SummaryMetrics">Metriky</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Skeletový</string>
   <string id="HandModern">Moderní</string>
   <string id="MinimalistTitle">Minimalistický režim</string>
-  <string id="CalorieScaleTitle">Stupnice kalorií</string>
+  <string id="GoalsTitle">Vlastní cíle</string>
+  <string id="DistanceGoalTitle">Cíl vzdálenosti</string>
+  <string id="DistanceGoalPrompt">Denní cíl vzdálenosti v km (nebo v mílích, pokud hodinky používají míle)</string>
+  <string id="CaloriesGoalTitle">Cíl kalorií</string>
+  <string id="CaloriesGoalPrompt">Denní cíl kalorií v kcal</string>
   <string id="Selected">Vybráno</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Kruh 1 (horní)</string>
   <string id="Ring2Title">Kruh 2 (střední)</string>

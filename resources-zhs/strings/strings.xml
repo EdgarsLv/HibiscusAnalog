@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">显示秒</string>
   <string id="SettingsTitle">设置</string>
   <string id="ColorsTitle">颜色</string>
-  <string id="StyleTitle">样式</string>
   <string id="FieldsTitle">数据字段</string>
   <string id="DisplayTitle">显示</string>
   <string id="SummaryMetrics">指标</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">镂空</string>
   <string id="HandModern">现代</string>
   <string id="MinimalistTitle">极简模式</string>
-  <string id="CalorieScaleTitle">卡路里刻度</string>
+  <string id="GoalsTitle">自定义目标</string>
+  <string id="DistanceGoalTitle">距离目标</string>
+  <string id="DistanceGoalPrompt">每日距离目标，单位为 km（如手表使用英里，则单位为英里）</string>
+  <string id="CaloriesGoalTitle">卡路里目标</string>
+  <string id="CaloriesGoalPrompt">每日卡路里目标，单位为 kcal</string>
   <string id="Selected">已选择</string>
-  <string id="Kcal1500">1500 千卡</string>
-  <string id="Kcal2000">2000 千卡</string>
-  <string id="Kcal2500">2500 千卡</string>
-  <string id="Kcal3000">3000 千卡</string>
-  <string id="Kcal3500">3500 千卡</string>
-  <string id="Kcal4000">4000 千卡</string>
 
   <string id="Ring1Title">第1环（上）</string>
   <string id="Ring2Title">第2环（中）</string>

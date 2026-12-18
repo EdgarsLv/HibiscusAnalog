@@ -14,11 +14,6 @@ const THEME_NAMES = [
 const THEME_VALUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] as Array<Number>;
 const HAND_NAMES = [Rez.Strings.HandClassic, Rez.Strings.HandSkeleton, Rez.Strings.HandModern] as Array<ResourceId>;
 const HAND_VALUES = [0, 1, 2] as Array<Number>;
-const CALORIE_NAMES = [
-    Rez.Strings.Kcal1500, Rez.Strings.Kcal2000, Rez.Strings.Kcal2500,
-    Rez.Strings.Kcal3000, Rez.Strings.Kcal3500, Rez.Strings.Kcal4000
-] as Array<ResourceId>;
-const CALORIE_VALUES = [1500, 2000, 2500, 3000, 3500, 4000] as Array<Number>;
 
 // Build these only while displaying settings.
 function accentNames() as Array<ResourceId> {
@@ -97,15 +92,18 @@ class HibiscusThemeSwatch extends WatchUi.Drawable {
 // On-watch settings menu (long press on the watch face > Settings).
 // Settings are grouped by kind, each group shown with a summary of its
 // current values, so the main menu stays short. Style has only one setting,
-// so it is not a group: the item opens the hand list directly (it becomes a
-// group when a second shape setting is added).
+// so it is not a group: it keeps its own title ("Hand style") and opens the
+// hand list directly (it becomes a Style group when a second shape setting
+// is added).
 //
-//   Colors        Red, Match theme              -> Theme, Accent color
-//   Style         Classic                       -> hand style list
-//   Data Fields   Calories, Steps, Heart Rate   -> Ring 1-3, Calorie scale
-//   Display       Metrics, Date, Seconds        -> Show Metrics, Show Date,
-//                                                  Show Seconds, Minimalist mode
-//   Rate watch face                                (until Garmin's rating screen has opened)
+//   Colors         Red, Match theme              -> Theme, Accent color
+//   Hand style     Classic                       -> hand style list
+//   Data Fields    Calories, Steps, Heart Rate   -> Ring 1, Ring 2, Ring 3
+//   Display        Metrics, Date, Seconds        -> Show Metrics, Show Date,
+//                                                   Show Seconds, Minimalist mode
+//   Custom goals   8.0 km, 2000 kcal             -> Distance goal, Calories goal
+//                                                   (HibiscusGoals.mc)
+//   Rate watch face                                 (until Garmin's rating screen has opened)
 //
 // The same properties, in the same groups and order, are editable in the
 // Garmin Connect app (resources/settings/settings.xml).
@@ -114,9 +112,10 @@ class HibiscusSettingsMenu extends WatchUi.Menu2 {
     function initialize() {
         Menu2.initialize({ :title => Rez.Strings.SettingsTitle });
         addItem(new WatchUi.MenuItem(Rez.Strings.ColorsTitle, groupSummary(:colors), :colors, {}));
-        addItem(valueItem(Rez.Strings.StyleTitle, HAND_NAMES, HAND_VALUES, "HandStyle", :handStyle));
+        addItem(valueItem(Rez.Strings.HandStyleTitle, HAND_NAMES, HAND_VALUES, "HandStyle", :handStyle));
         addItem(new WatchUi.MenuItem(Rez.Strings.FieldsTitle, groupSummary(:fields), :fields, {}));
         addItem(new WatchUi.MenuItem(Rez.Strings.DisplayTitle, groupSummary(:display), :display, {}));
+        addItem(new WatchUi.MenuItem(Rez.Strings.GoalsTitle, groupSummary(:goals), :goals, {}));
         // Last, so it doesn't push the real settings down. Hidden once Garmin's
         // rating screen has opened (see RateConfirmDelegate); the Approach S70
         // has no review API.
@@ -138,7 +137,7 @@ class HibiscusColorsMenu extends WatchUi.Menu2 {
 
 }
 
-// Data Fields group: what each metric ring shows, and the calories goal.
+// Data Fields group: what each metric ring shows.
 class HibiscusFieldsMenu extends WatchUi.Menu2 {
 
     function initialize() {
@@ -148,7 +147,22 @@ class HibiscusFieldsMenu extends WatchUi.Menu2 {
         addItem(valueItem(Rez.Strings.Ring1Title, metricNames, metricValues, "Ring1Metric", :ring1Metric));
         addItem(valueItem(Rez.Strings.Ring2Title, metricNames, metricValues, "Ring2Metric", :ring2Metric));
         addItem(valueItem(Rez.Strings.Ring3Title, metricNames, metricValues, "Ring3Metric", :ring3Metric));
-        addItem(valueItem(Rez.Strings.CalorieScaleTitle, CALORIE_NAMES, CALORIE_VALUES, "CalorieScale", :calorieScale));
+    }
+
+}
+
+// Custom goals group: the targets that fill the distance and calories rings
+// (only those this watch can measure).
+class HibiscusGoalsMenu extends WatchUi.Menu2 {
+
+    function initialize() {
+        Menu2.initialize({ :title => Rez.Strings.GoalsTitle });
+        if (isMetricSupported(4)) { // Distance
+            addItem(Goals.menuItem(Goals.DISTANCE, :distanceGoal));
+        }
+        if (isMetricSupported(2)) { // Calories
+            addItem(Goals.menuItem(Goals.CALORIES, :caloriesGoal));
+        }
     }
 
 }
@@ -190,6 +204,13 @@ function groupSummary(group as Symbol) as String? {
         var text = "";
         for (var i = 0; i < parts.size(); i++) {
             text += (i > 0 ? ", " : "") + menuText(parts[i]);
+        }
+        return text.length() > 0 ? text : null;
+    } else if (group == :goals) {
+        // "8.0 km, 2000 kcal" (only the goals this watch can measure)
+        var text = isMetricSupported(4) ? Goals.format(Goals.DISTANCE, Goals.get(Goals.DISTANCE)) : "";
+        if (isMetricSupported(2)) {
+            text += (text.length() > 0 ? ", " : "") + Goals.format(Goals.CALORIES, Goals.get(Goals.CALORIES));
         }
         return text.length() > 0 ? text : null;
     }
@@ -249,6 +270,8 @@ class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             WatchUi.pushView(new HibiscusFieldsMenu(), new HibiscusSettingsMenuDelegate(item), WatchUi.SLIDE_LEFT);
         } else if (id == :display) {
             WatchUi.pushView(new HibiscusDisplayMenu(), new HibiscusSettingsMenuDelegate(item), WatchUi.SLIDE_LEFT);
+        } else if (id == :goals) {
+            WatchUi.pushView(new HibiscusGoalsMenu(), new HibiscusSettingsMenuDelegate(item), WatchUi.SLIDE_LEFT);
         } else if (id == :rate) {
             WatchUi.pushView(new WatchUi.Confirmation(menuText(Rez.Strings.RatePrompt)),
                 new RateConfirmDelegate(), WatchUi.SLIDE_IMMEDIATE);
@@ -258,8 +281,10 @@ class HibiscusSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             pushValuePicker(Rez.Strings.AccentTitle, accentNames(), accentValues(), "Accent", item);
         } else if (id == :handStyle) {
             pushValuePicker(Rez.Strings.HandStyleTitle, HAND_NAMES, HAND_VALUES, "HandStyle", item);
-        } else if (id == :calorieScale) {
-            pushValuePicker(Rez.Strings.CalorieScaleTitle, CALORIE_NAMES, CALORIE_VALUES, "CalorieScale", item);
+        } else if (id == :distanceGoal) {
+            Goals.pushPicker(Goals.DISTANCE, item);
+        } else if (id == :caloriesGoal) {
+            Goals.pushPicker(Goals.CALORIES, item);
         } else if (id == :ring1Metric) {
             pushValuePicker(Rez.Strings.Ring1Title, supportedMetricNames(), supportedMetricValues(), "Ring1Metric", item);
         } else if (id == :ring2Metric) {

@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Hiện giây</string>
   <string id="SettingsTitle">Cài đặt</string>
   <string id="ColorsTitle">Màu sắc</string>
-  <string id="StyleTitle">Kiểu</string>
   <string id="FieldsTitle">Trường dữ liệu</string>
   <string id="DisplayTitle">Hiển thị</string>
   <string id="SummaryMetrics">Chỉ số</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Rỗng</string>
   <string id="HandModern">Hiện đại</string>
   <string id="MinimalistTitle">Chế độ tối giản</string>
-  <string id="CalorieScaleTitle">Thang calo</string>
+  <string id="GoalsTitle">Mục tiêu tùy chỉnh</string>
+  <string id="DistanceGoalTitle">Mục tiêu quãng đường</string>
+  <string id="DistanceGoalPrompt">Mục tiêu quãng đường hằng ngày, tính bằng km (hoặc dặm nếu đồng hồ của bạn dùng dặm)</string>
+  <string id="CaloriesGoalTitle">Mục tiêu calo</string>
+  <string id="CaloriesGoalPrompt">Mục tiêu calo hằng ngày, tính bằng kcal</string>
   <string id="Selected">Đã chọn</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Vòng 1 (trên)</string>
   <string id="Ring2Title">Vòng 2 (giữa)</string>

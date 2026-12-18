@@ -9,7 +9,9 @@
   <property id="Accent" type="number">-1</property>
   <property id="HandStyle" type="number">0</property>
   <property id="Minimalist" type="boolean">false</property>
-  <property id="CalorieScale" type="number">2000</property>
+  <!-- Custom goals (source/HibiscusGoals.mc): distance in the watch's units (km / mi) -->
+  <property id="DistanceGoal" type="float">8.0</property>
+  <property id="CaloriesGoal" type="number">2000</property>
   <property id="Ring1Metric" type="number">2</property>
   <property id="Ring2Metric" type="number">1</property>
   <property id="Ring3Metric" type="number">0</property>

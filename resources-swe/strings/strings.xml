@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Visa sekunder</string>
   <string id="SettingsTitle">Inställningar</string>
   <string id="ColorsTitle">Färger</string>
-  <string id="StyleTitle">Stil</string>
   <string id="FieldsTitle">Datafält</string>
   <string id="DisplayTitle">Visning</string>
   <string id="SummaryMetrics">Mätvärden</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Skelett</string>
   <string id="HandModern">Modern</string>
   <string id="MinimalistTitle">Minimalistiskt läge</string>
-  <string id="CalorieScaleTitle">Kaloriskala</string>
+  <string id="GoalsTitle">Egna mål</string>
+  <string id="DistanceGoalTitle">Distansmål</string>
+  <string id="DistanceGoalPrompt">Dagligt distansmål i km (eller miles om klockan använder miles)</string>
+  <string id="CaloriesGoalTitle">Kalorimål</string>
+  <string id="CaloriesGoalPrompt">Dagligt kalorimål i kcal</string>
   <string id="Selected">Vald</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Ring 1 (övre)</string>
   <string id="Ring2Title">Ring 2 (mitten)</string>

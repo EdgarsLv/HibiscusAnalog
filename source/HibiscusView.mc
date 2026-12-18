@@ -434,11 +434,13 @@ class HibiscusView extends WatchUi.WatchFace {
             if (info has :stepGoal) { goal = info.stepGoal; }
         } else if (id == METRIC_CALORIES) {
             value = info.calories;
-            goal = Application.Properties.getValue("CalorieScale") as Number;
+            goal = Goals.get(Goals.CALORIES);
         } else if (id == METRIC_ALTITUDE) {
             return [altitudeText(), null];
         } else if (id == METRIC_DISTANCE) {
-            return [distanceText(info.distance), null];
+            var distance = distanceInUnits(info.distance);
+            if (distance == null) { return ["--", null]; }
+            return [distance.format("%.1f"), fraction(distance, Goals.get(Goals.DISTANCE))];
         } else if (id == METRIC_FLOORS) {
             value = info.floorsClimbed;
             if (info has :floorsClimbedGoal) { goal = info.floorsClimbedGoal; }
@@ -482,15 +484,14 @@ class HibiscusView extends WatchUi.WatchFace {
         return isStatute ? (meters * 3.28084).format("%d") : meters.format("%d");
     }
 
-    // Today's distance (ActivityMonitor.Info.distance is centimeters),
-    // converted to miles if the device is set to statute units.
-    private function distanceText(distanceCm as Numeric?) as String {
+    // Today's distance (ActivityMonitor.Info.distance is centimeters) in km,
+    // or miles if the device is set to statute units; null if unknown.
+    private function distanceInUnits(distanceCm as Numeric?) as Float? {
         if (distanceCm == null) {
-            return "--";
+            return null;
         }
-
         var isStatute = System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE;
-        return isStatute ? (distanceCm / 160934.4).format("%.1f") : (distanceCm / 100000.0).format("%.1f");
+        return distanceCm / (isStatute ? 160934.4 : 100000.0);
     }
 
     // Three-line date: day-of-week, then the day-of-month number (much

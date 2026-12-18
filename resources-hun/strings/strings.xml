@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Másodpercek megjelenítése</string>
   <string id="SettingsTitle">Beállítások</string>
   <string id="ColorsTitle">Színek</string>
-  <string id="StyleTitle">Stílus</string>
   <string id="FieldsTitle">Adatmezők</string>
   <string id="DisplayTitle">Kijelző</string>
   <string id="SummaryMetrics">Mérőszámok</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Áttört</string>
   <string id="HandModern">Modern</string>
   <string id="MinimalistTitle">Minimalista mód</string>
-  <string id="CalorieScaleTitle">Kalóriaskála</string>
+  <string id="GoalsTitle">Egyéni célok</string>
+  <string id="DistanceGoalTitle">Távolságcél</string>
+  <string id="DistanceGoalPrompt">Napi távolságcél km-ben (vagy mérföldben, ha az óra mérföldet használ)</string>
+  <string id="CaloriesGoalTitle">Kalóriacél</string>
+  <string id="CaloriesGoalPrompt">Napi kalóriacél kcal-ban</string>
   <string id="Selected">Kiválasztva</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">1. gyűrű (felső)</string>
   <string id="Ring2Title">2. gyűrű (középső)</string>

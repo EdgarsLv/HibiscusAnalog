@@ -9,7 +9,6 @@
   <string id="ShowSecondsTitle">Pokaż sekundy</string>
   <string id="SettingsTitle">Ustawienia</string>
   <string id="ColorsTitle">Kolory</string>
-  <string id="StyleTitle">Styl</string>
   <string id="FieldsTitle">Pola danych</string>
   <string id="DisplayTitle">Wyświetlacz</string>
   <string id="SummaryMetrics">Metryki</string>
@@ -44,14 +43,12 @@
   <string id="HandSkeleton">Szkieletowy</string>
   <string id="HandModern">Nowoczesny</string>
   <string id="MinimalistTitle">Tryb minimalistyczny</string>
-  <string id="CalorieScaleTitle">Skala kalorii</string>
+  <string id="GoalsTitle">Własne cele</string>
+  <string id="DistanceGoalTitle">Cel dystansu</string>
+  <string id="DistanceGoalPrompt">Dzienny cel dystansu w km (lub w milach, jeśli zegarek używa mil)</string>
+  <string id="CaloriesGoalTitle">Cel kalorii</string>
+  <string id="CaloriesGoalPrompt">Dzienny cel kalorii w kcal</string>
   <string id="Selected">Wybrano</string>
-  <string id="Kcal1500">1500 kcal</string>
-  <string id="Kcal2000">2000 kcal</string>
-  <string id="Kcal2500">2500 kcal</string>
-  <string id="Kcal3000">3000 kcal</string>
-  <string id="Kcal3500">3500 kcal</string>
-  <string id="Kcal4000">4000 kcal</string>
 
   <string id="Ring1Title">Pierścień 1 (górny)</string>
   <string id="Ring2Title">Pierścień 2 (środkowy)</string>
