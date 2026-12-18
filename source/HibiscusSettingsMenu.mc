@@ -113,7 +113,9 @@ class HibiscusThemeSwatch extends WatchUi.Drawable {
 //   Rate watch face                                 (until Garmin's rating screen has opened)
 //
 // The same properties, in the same groups and order, are editable in the
-// Garmin Connect app (resources/settings/settings.xml).
+// Garmin Connect app: edit resources-standard/settings/settings.xml, then run
+// tools/make_device_settings.py (per-watch copies without the metrics that
+// watch can't show; this menu hides those at runtime).
 class HibiscusSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {

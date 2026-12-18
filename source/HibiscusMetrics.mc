@@ -71,8 +71,11 @@ function isMetricSupported(metricId as Number) as Boolean {
 // To add a metric: add a NEW id at the end (saved settings keep their
 // numbers), its icon to ICONS at that index, a case in isMetricSupported()
 // and read(), its name in METRIC_NAMES/METRIC_VALUES (HibiscusSettingsMenu.mc,
-// menu order), a listEntry for each ring in settings.xml (same order), the
-// string in every strings.xml, and its Garmin screen in Touch.metricType().
+// menu order), a listEntry for each ring in resources-standard/settings/
+// settings.xml (same order), the string in every strings.xml, and its Garmin
+// screen in Touch.metricType(). Then add it to METRICS/NEEDS in
+// tools/make_device_settings.py and run it, so Garmin Connect only offers it on
+// watches that have it.
 module Metrics {
     // ---- Adjustable settings ----
 

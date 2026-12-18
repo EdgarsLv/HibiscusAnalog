@@ -2,7 +2,9 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd"
 >
-  <!-- Same groups and order as the on-watch menu (HibiscusSettingsMenu.mc).
+  <!-- Edit only resources-standard/settings/settings.xml, then run tools/make_device_settings.py:
+       it writes the resources-no-* copies (metrics that watch can't show removed).
+       Same groups and order as the on-watch menu (HibiscusSettingsMenu.mc).
        Hand style is the only Style setting, so it is a plain setting with its own title. -->
   <group id="colors" title="@Strings.ColorsTitle">
     <setting propertyKey="@Properties.Theme" title="@Strings.ThemeTitle">
