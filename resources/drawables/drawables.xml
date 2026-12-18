@@ -22,23 +22,42 @@
   <bitmap id="ModernShadow" filename="ModernShadow.png" automaticPalette="false" packingFormat="png" />
 
   <!-- Metric icons, tinted at runtime (needs automaticPalette="false" + png).
-       Default 5.8% of the screen; heart/floors/steps/notifications are
+       Default 4.64% of the screen; heart/floors/steps/notifications/intensity are
        optically balanced (smaller/larger) to look the same size. -->
-  <bitmap id="IconHeart" filename="heart.svg" scaleX="5.3%" scaleY="5.3%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconSteps" filename="boot.svg" scaleX="5.5%" scaleY="5.5%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconCalories" filename="fire.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconAltitude" filename="altitude.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconDistance" filename="distance.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconFloors" filename="staircase-up.svg" scaleX="5.3%" scaleY="5.3%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconNotifications" filename="notifications.svg" scaleX="6%" scaleY="6%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconActiveMinutes" filename="intensity.svg" scaleX="5.3%" scaleY="5.3%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconStress" filename="stress.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconBattery" filename="bolt.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconBodyBattery" filename="body.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconRespiration" filename="lungs.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconPulseOx" filename="spo2.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconRecovery" filename="recovery.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconSleepScore" filename="sleep-score.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconSunrise" filename="solar--sunrise.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
-  <bitmap id="IconSunset" filename="solar--sunset.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconHeart" filename="heart.svg" scaleX="4.24%" scaleY="4.24%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSteps" filename="boot.svg" scaleX="4.4%" scaleY="4.4%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconCalories" filename="fire.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconAltitude" filename="altitude.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconDistance" filename="distance.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconFloors" filename="staircase-up.svg" scaleX="4.24%" scaleY="4.24%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconNotifications" filename="notifications.svg" scaleX="4.8%" scaleY="4.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconActiveMinutes" filename="intensity.svg" scaleX="4.24%" scaleY="4.24%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconStress" filename="stress.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconBattery" filename="bolt.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconBodyBattery" filename="body.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconRespiration" filename="lungs.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconPulseOx" filename="spo2.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconRecovery" filename="recovery.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSleepScore" filename="sleep-score.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSunrise" filename="solar--sunrise.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSunset" filename="solar--sunset.svg" scaleX="4.64%" scaleY="4.64%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+
+  <!-- Same icons 25% larger, for rings without a unit line (more room in the ring). -->
+  <bitmap id="IconHeartLarge" filename="heart.svg" scaleX="5.3%" scaleY="5.3%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconStepsLarge" filename="boot.svg" scaleX="5.5%" scaleY="5.5%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconCaloriesLarge" filename="fire.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconAltitudeLarge" filename="altitude.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconDistanceLarge" filename="distance.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconFloorsLarge" filename="staircase-up.svg" scaleX="5.3%" scaleY="5.3%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconNotificationsLarge" filename="notifications.svg" scaleX="6%" scaleY="6%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconActiveMinutesLarge" filename="intensity.svg" scaleX="5.3%" scaleY="5.3%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconStressLarge" filename="stress.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconBatteryLarge" filename="bolt.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconBodyBatteryLarge" filename="body.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconRespirationLarge" filename="lungs.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconPulseOxLarge" filename="spo2.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconRecoveryLarge" filename="recovery.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSleepScoreLarge" filename="sleep-score.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSunriseLarge" filename="solar--sunrise.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
+  <bitmap id="IconSunsetLarge" filename="solar--sunset.svg" scaleX="5.8%" scaleY="5.8%" scaleRelativeTo="screen" automaticPalette="false" packingFormat="png" />
 </drawables>

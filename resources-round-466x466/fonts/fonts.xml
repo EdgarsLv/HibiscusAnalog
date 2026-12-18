@@ -4,4 +4,6 @@
 >
   <font id="DateDayOfMonthFont" filename="ArialBlack78.fnt" antialias="true" />
   <font id="ValueFont" filename="Bahnschrift36.fnt" antialias="true" />
+  <!-- Units under the ring values (BPM, KM, KCAL, ...): Turbine's Arial Bold Units font -->
+  <font id="UnitFont" filename="Units.fnt" antialias="true" />
 </fonts>

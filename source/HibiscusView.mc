@@ -14,6 +14,7 @@ class HibiscusView extends WatchUi.WatchFace {
 
     private var _scale as UiScale?;
     private var _valueFont as FontResource?;
+    private var _unitFont as FontResource?;
     private var _dayOfMonthFont as FontResource?;
     private var _dayOfWeekNames as Array<String>?;
     private var _monthNames as Array<String>?;
@@ -28,8 +29,9 @@ class HibiscusView extends WatchUi.WatchFace {
     private var _overlay as BitmapResource?;
     // Icon of each ring's metric (rings 1-3), loaded only for the metrics
     // shown; reloaded when a ring's metric changes.
+    // _ringIconKeys = metric id * 2 + 1 for the large icon (see ringIcon()).
     private var _ringIcons as Array<BitmapResource?> = [null, null, null] as Array<BitmapResource?>;
-    private var _ringIconIds as Array<Number> = [-1, -1, -1] as Array<Number>;
+    private var _ringIconKeys as Array<Number> = [-1, -1, -1] as Array<Number>;
 
     // ---- Colors ----
     private const COLOR_GRAY_LIGHT = Graphics.COLOR_LT_GRAY; // for gray text on the black half
@@ -65,8 +67,23 @@ class HibiscusView extends WatchUi.WatchFace {
     private const RING_3_Y_OFFSET = 85; // px, lower ring
     private const RING_RADIUS = 36; // px
     private const RING_WIDTH = 4; // px, arc thickness
-    private const RING_ICON_Y_OFFSET = -14; // px, icon center, relative to the ring's own center
-    private const RING_VALUE_Y_OFFSET = -7; // px, value text top, relative to the ring's own center
+    // Inside each ring, top to bottom (px, relative to the ring's own center):
+    // Icon, value and unit are stacked with the same gap between the visible
+    // ink of each (not the font boxes), and the stack is centered in the ring:
+    //   with a unit:                      without a unit:
+    //        ( icon  )                       (  ICON  )   <- 25% larger icon
+    //          GAP                              GAP
+    //        ( 1234  )                       (  1234  )
+    //          GAP
+    //        ( KCAL  )
+    // Icon sizes are in drawables.xml (Icon* and Icon*Large).
+    private const RING_GAP = 3; // px, between icon / value / unit ink
+    private const RING_STACK_Y_OFFSET = 0; // px, moves the whole stack (+ = down)
+    // Ink height of digits / capitals as a share of the font's ascent (all
+    // glyphs sit on the baseline), measured from the .fnt files of every size.
+    private const VALUE_DIGIT_RATIO = 0.70;
+    private const UNIT_CAP_RATIO = 0.79;
+    private const RING_UNIT_COLOR = 0x666B71; // grey, quieter than the value
     // ---- Layout: date ----
     // Three stacked lines: day-of-week, then the day-of-month number (much
     // bigger, accent-colored), then the month. The day-of-month font is a
@@ -96,6 +113,7 @@ class HibiscusView extends WatchUi.WatchFace {
         _cap = WatchUi.loadResource(Rez.Drawables.CenterCap) as BitmapResource;
         _overlay = null;
         _valueFont = WatchUi.loadResource(Rez.Fonts.ValueFont) as FontResource;
+        _unitFont = WatchUi.loadResource(Rez.Fonts.UnitFont) as FontResource;
         _dayOfMonthFont = WatchUi.loadResource(Rez.Fonts.DateDayOfMonthFont) as FontResource;
 
         // Indexed to match Gregorian.info's FORMAT_SHORT numbering (1-based:
@@ -336,29 +354,46 @@ class HibiscusView extends WatchUi.WatchFace {
             dc.fillCircle(ringX, ringY - radius, scale.x(2));
         }
 
-        var icon = ringIcon(slot, metricId);
         var ink = reading[0].equals("--") ? 0x666B71 : 0x11151A;
-        dc.drawBitmap2(ringX - icon.getWidth() / 2,
-            ringY + scale.y(RING_ICON_Y_OFFSET) - icon.getHeight() / 2,
-            icon, { :tintColor => ink });
+        var unit = reading[2];
+        var hasUnit = unit.length() > 0;
+        var icon = ringIcon(slot, metricId, !hasUnit);
+        var valueFont = _valueFont as FontResource;
+        var unitFont = _unitFont as FontResource;
 
+        // Ink heights; text is drawn from its box top, the ink ends on the baseline
+        var gap = scale.y(RING_GAP);
+        var valueAscent = Graphics.getFontAscent(valueFont);
+        var digitHeight = valueAscent * VALUE_DIGIT_RATIO;
+        var unitAscent = Graphics.getFontAscent(unitFont);
+        var capHeight = unitAscent * UNIT_CAP_RATIO;
+        var total = icon.getHeight() + gap + digitHeight + (hasUnit ? gap + capHeight : 0);
+        var top = ringY + scale.y(RING_STACK_Y_OFFSET) - total / 2;
+
+        dc.drawBitmap2(ringX - icon.getWidth() / 2, Math.round(top).toNumber(), icon, { :tintColor => ink });
+
+        var digitTop = top + icon.getHeight() + gap;
         dc.setColor(ink, Graphics.COLOR_TRANSPARENT);
-        var font = _valueFont as FontResource;
-        var valueY = ringY + scale.y(RING_VALUE_Y_OFFSET);
-        if (dc.getTextWidthInPixels(reading[0], font) > scale.x(51)) {
-            valueY -= scale.y(3);
+        dc.drawText(ringX, Math.round(digitTop + digitHeight - valueAscent).toNumber(), valueFont,
+            reading[0], Graphics.TEXT_JUSTIFY_CENTER);
+        if (hasUnit) {
+            var capTop = digitTop + digitHeight + gap;
+            dc.setColor(RING_UNIT_COLOR, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(ringX, Math.round(capTop + capHeight - unitAscent).toNumber(), unitFont,
+                unit, Graphics.TEXT_JUSTIFY_CENTER);
         }
-        dc.drawText(ringX, valueY, font, reading[0], Graphics.TEXT_JUSTIFY_CENTER);
         Touch.addAround(ringX, ringY, radius, radius, Touch.metricType(metricId));
     }
 
-    // Icon for a ring's metric, loaded on first use and when the metric changes.
-    private function ringIcon(slot as Number, metricId as Number) as BitmapResource {
+    // Icon for a ring's metric (large = the 25% larger variant for rings
+    // without a unit), loaded on first use and when the metric or size changes.
+    private function ringIcon(slot as Number, metricId as Number, large as Boolean) as BitmapResource {
+        var key = metricId * 2 + (large ? 1 : 0);
         var icon = _ringIcons[slot];
-        if (icon == null || _ringIconIds[slot] != metricId) {
-            icon = WatchUi.loadResource(Metrics.icon(metricId)) as BitmapResource;
+        if (icon == null || _ringIconKeys[slot] != key) {
+            icon = WatchUi.loadResource(Metrics.icon(metricId, large)) as BitmapResource;
             _ringIcons[slot] = icon;
-            _ringIconIds[slot] = metricId;
+            _ringIconKeys[slot] = key;
         }
         return icon;
     }

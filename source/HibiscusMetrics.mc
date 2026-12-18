@@ -69,7 +69,7 @@ function isMetricSupported(metricId as Number) as Boolean {
 // metrics with a goal or a fixed maximum, the progress that fills the ring.
 //
 // To add a metric: add a NEW id at the end (saved settings keep their
-// numbers), its icon to ICONS at that index, a case in isMetricSupported()
+// numbers), its icon to ICONS and ICONS_LARGE at that index, a case in isMetricSupported()
 // and read(), its name in METRIC_NAMES/METRIC_VALUES (HibiscusSettingsMenu.mc,
 // menu order), a listEntry for each ring in resources-standard/settings/
 // settings.xml (same order), the string in every strings.xml, and its Garmin
@@ -129,15 +129,40 @@ module Metrics {
         Rez.Drawables.IconSunrise,
         Rez.Drawables.IconSunset,
     ] as Array<ResourceId>;
+    // Same, 25% larger: for rings without a unit line
+    const ICONS_LARGE = [
+        Rez.Drawables.IconHeartLarge,
+        Rez.Drawables.IconStepsLarge,
+        Rez.Drawables.IconCaloriesLarge,
+        Rez.Drawables.IconAltitudeLarge,
+        Rez.Drawables.IconDistanceLarge,
+        Rez.Drawables.IconFloorsLarge,
+        Rez.Drawables.IconNotificationsLarge,
+        Rez.Drawables.IconActiveMinutesLarge,
+        Rez.Drawables.IconStressLarge,
+        Rez.Drawables.IconBatteryLarge,
+        Rez.Drawables.IconActiveMinutesLarge,
+        Rez.Drawables.IconBodyBatteryLarge,
+        Rez.Drawables.IconRespirationLarge,
+        Rez.Drawables.IconPulseOxLarge,
+        Rez.Drawables.IconRecoveryLarge,
+        Rez.Drawables.IconSleepScoreLarge,
+        Rez.Drawables.IconSunriseLarge,
+        Rez.Drawables.IconSunsetLarge,
+    ] as Array<ResourceId>;
 
-    function icon(id as Number) as ResourceId {
-        return ICONS[id >= 0 && id < ICONS.size() ? id : HEART_RATE];
+    function icon(id as Number, large as Boolean) as ResourceId {
+        var index = id >= 0 && id < ICONS.size() ? id : HEART_RATE;
+        return large ? ICONS_LARGE[index] : ICONS[index];
     }
 
-    // [value text, progress 0..1 or null for "no goal"]. The displayed text
-    // and the progress always come from the same sample.
-    function read(id as Number, info as ActivityMonitor.Info) as [String, Float?] {
-        if (!isMetricSupported(id)) { return ["--", null]; }
+    // [value text, progress 0..1 or null for "no goal", unit]. The displayed
+    // text and the progress always come from the same sample. Units are short
+    // uppercase abbreviations the same in every language (UnitFont has only
+    // Latin letters and "/"); "" for metrics without one.
+    function read(id as Number, info as ActivityMonitor.Info) as [String, Float?, String] {
+        var unit = unitText(id);
+        if (!isMetricSupported(id)) { return ["--", null, unit]; }
         var value = null as Numeric?;
         var goal = null as Numeric?;
         var suffix = "";
@@ -155,11 +180,11 @@ module Metrics {
                 goal = Goals.get(Goals.CALORIES);
                 break;
             case ALTITUDE:
-                return [altitudeText(), null];
+                return [altitudeText(), null, unit];
             case DISTANCE:
                 var distance = distanceInUnits(info.distance);
-                if (distance == null) { return ["--", null]; }
-                return [distance.format("%.1f"), fraction(distance, Goals.get(Goals.DISTANCE))];
+                if (distance == null) { return ["--", null, unit]; }
+                return [distance.format("%.1f"), fraction(distance, Goals.get(Goals.DISTANCE)), unit];
             case FLOORS:
                 value = info.floorsClimbed;
                 if (info has :floorsClimbedGoal) { goal = info.floorsClimbedGoal; }
@@ -217,10 +242,36 @@ module Metrics {
                 break;
             case SUNRISE:
             case SUNSET:
-                return [timeText(sunTime(id == SUNRISE)), null];
+                var moment = sunTime(id == SUNRISE);
+                return [timeText(moment), null, amPm(moment)];
         }
-        if (value == null || value < 0) { return ["--", null]; }
-        return [value.format("%d") + suffix, fraction(value, goal)];
+        if (value == null || value < 0) { return ["--", null, unit]; }
+        return [value.format("%d") + suffix, fraction(value, goal), unit];
+    }
+
+    // Unit shown under the value (sunrise/sunset: see amPm())
+    function unitText(id as Number) as String {
+        var settings = System.getDeviceSettings();
+        switch (id) {
+            case HEART_RATE: return "BPM";
+            case CALORIES: return "KCAL";
+            case DISTANCE: return settings.distanceUnits == System.UNIT_STATUTE ? "MI" : "KM";
+            case ALTITUDE: return settings.elevationUnits == System.UNIT_STATUTE ? "FT" : "M";
+            case FLOORS: return "FL";
+            case INTENSITY_DAY: return "MIN";
+            case INTENSITY_WEEK: return "MIN/WK";
+            case RESPIRATION: return "BRPM";
+            case RECOVERY: return "H";
+        }
+        return "";
+    }
+
+    // "AM" / "PM" on watches set to 12 h, else ""
+    function amPm(moment as Time.Moment?) as String {
+        if (moment == null || System.getDeviceSettings().is24Hour) {
+            return "";
+        }
+        return (Gregorian.info(moment, Time.FORMAT_SHORT).hour as Number) < 12 ? "AM" : "PM";
     }
 
     // value / goal limited to 0..1, or null when there is no goal
